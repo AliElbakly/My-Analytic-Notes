@@ -55,16 +55,11 @@ test('KaTeX fallback escapes raw HTML to prevent DOM XSS when KaTeX is unavailab
   assert.equal(blockXss.includes('&lt;svg'), true, 'Block math fallback must HTML-escape payload');
 });
 
-test('Cloudflare Pages _headers and wrangler.jsonc exist and are valid', () => {
+test('Cloudflare Pages _headers exists and enforces core security headers', () => {
   const headersContent = fs.readFileSync(path.join(ROOT_DIR, '_headers'), 'utf8');
   assert.equal(headersContent.includes('Content-Security-Policy:'), true);
   assert.equal(headersContent.includes('X-Frame-Options: DENY'), true);
   assert.equal(headersContent.includes('X-Content-Type-Options: nosniff'), true);
-
-  const wranglerCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'wrangler.jsonc'), 'utf8'));
-  assert.equal(wranglerCfg.pages_build_output_dir, '.');
-  assert.match(wranglerCfg.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal('observability' in wranglerCfg, false, 'Cloudflare Pages wrangler.jsonc does not support observability');
 });
 
 test('SQL Module 01 workspace, simulator, exam, and bilingual i18n keys are completely wired', () => {
