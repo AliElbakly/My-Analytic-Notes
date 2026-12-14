@@ -57,7 +57,7 @@ const SECRET_PATTERNS = [
 ];
 
 const SCAN_EXTENSIONS = new Set(['.html', '.js', '.mjs', '.cjs', '.json', '.yml', '.yaml', '.md', '.css']);
-const SKIP_DIRS = new Set(['node_modules', '.git', 'assets']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.agents', '.wrangler', 'assets', '_site']);
 
 function walkFiles(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

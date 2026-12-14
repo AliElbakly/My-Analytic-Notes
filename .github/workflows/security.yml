@@ -41,6 +41,9 @@ jobs:
           npm run check:api
           npm run check:dev
 
+      - name: Run automated unit & security tests
+        run: npm test
+
       - name: Run repository security guardrails
         run: npm run security:check
 

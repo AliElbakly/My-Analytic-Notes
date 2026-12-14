@@ -36,7 +36,14 @@ const BLOCKED_SEGMENTS = new Set([
   '.wrangler',
   'node_modules',
   'functions',
-  'scripts'
+  'scripts',
+  'tests',
+  '_site',
+  'package.json',
+  'package-lock.json',
+  'wrangler.jsonc',
+  'wrangler.toml',
+  '_headers'
 ]);
 
 function loadEnvFile(filename) {
@@ -109,12 +116,12 @@ async function readRequestBodyBuffer(req) {
   for await (const chunk of req) {
     const buf = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk);
     total += buf.length;
-    if (total > MAX_BODY_BYTES + 1024) {
-      break;
+    if (total > MAX_BODY_BYTES) {
+      return { overflow: true, buffer: null };
     }
     chunks.push(buf);
   }
-  return Buffer.concat(chunks);
+  return { overflow: false, buffer: Buffer.concat(chunks) };
 }
 
 async function dispatchPagesFunction(req, res, reqUrl) {
@@ -131,9 +138,21 @@ async function dispatchPagesFunction(req, res, reqUrl) {
   }
 
   const method = (req.method || 'GET').toUpperCase();
-  const bodyBuf = method === 'GET' || method === 'HEAD' || method === 'OPTIONS'
-    ? undefined
-    : await readRequestBodyBuffer(req);
+  let bodyBuf;
+  if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
+    const readResult = await readRequestBodyBuffer(req);
+    if (readResult.overflow) {
+      res.statusCode = 413;
+      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+      res.end(JSON.stringify({
+        error: 'Request payload is too large.',
+        errorAr: 'حجم بيانات الطلب كبير جداً.',
+        code: 'PAYLOAD_TOO_LARGE'
+      }));
+      return;
+    }
+    bodyBuf = readResult.buffer;
+  }
 
   const webRequest = new Request(reqUrl.toString(), {
     method,

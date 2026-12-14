@@ -1,6 +1,6 @@
 # Data Analytic Notes
 
-Live site: https://my-analytic-notes.pages.dev/Data_Analytics_Notes_Platform%20-%20Updated
+Live site: https://my-analytic-notes.pages.dev/Data_Analytics_Notes
 
 This is my personal notebook for data analytics. Whenever I study a new topic in Statistics, Excel, SQL, or Data Cleaning, I write down what I understood here so I can come back and review it later.
 
