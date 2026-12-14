@@ -171,5 +171,16 @@ test('Ctrl+K command palette, compact navbar toolbar, and multi-column footer ar
   }
 });
 
+test('Mizan animated mascot, streaming adapter, mood states, and reset button are wired', () => {
+  assert.equal(appHtml.includes('id="mizanMascot"'), true, 'Mizan animated mascot SVG wrapper must exist');
+  assert.equal(appHtml.includes('id="mizanLoadBar"'), true, 'Streaming progress bar must exist');
+  assert.equal(appHtml.includes('id="mizanMoodLabel"'), true, 'Live mood label must exist');
+  assert.equal(appHtml.includes('id="aiTutorResetBtn"'), true, 'New chat reset button must exist');
+  assert.equal(appHtml.includes('streamText: async (message, observer, extras)'), true, 'NLUX adapter must use streamText');
+  assert.equal(appHtml.includes('stream: true'), true, 'Frontend must request streaming responses');
+  assert.equal(appHtml.includes('mizanReady:'), true, 'Mizan ready i18n key must exist');
+});
+
+
 
 

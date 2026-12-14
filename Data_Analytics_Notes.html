@@ -8,6 +8,7 @@
   <link rel="apple-touch-icon" href="./assets/logo.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@nlux/themes@2.17.1/nova.css" integrity="sha384-yeHXp/4HvOGB8cngEQgEnyFz9QpVwuBCjnQZtH5OsacIQ2iXYw8ZsWeO20vIQ+It" crossorigin="anonymous">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.19.1/dist/katex.min.css" integrity="sha384-WwGtaC6ywCHxA5cstpj/3+xIZvTez8dq2IcBQaXRkenHZ7FVVq1ZROtURwfbtTlG" crossorigin="anonymous">
@@ -2326,38 +2327,153 @@
     }
 
     .tutor-header {
-      background: linear-gradient(135deg, rgba(13, 148, 136, 0.18), rgba(37, 99, 235, 0.10));
+      background: var(--bg-canvas);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 0.85rem 1rem;
+      padding: 0.78rem 0.95rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
+      gap: 0.7rem;
       flex-shrink: 0;
     }
 
     body.day-paper-mode .tutor-header {
-      background: linear-gradient(135deg, rgba(15, 118, 110, 0.09), rgba(37, 99, 235, 0.05));
+      background: #F8FAFC;
     }
 
-    .tutor-badge-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
-      background: var(--brand-cta-bg);
-      color: var(--brand-cta-fg);
+    /* Animated Mascot Character: Mizan (ميزان) */
+    .mizan-avatar-wrap {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: var(--bg-surface);
+      border: 1.5px solid var(--border-strong);
       display: grid;
       place-items: center;
       flex-shrink: 0;
+      overflow: visible;
+      transition: border-color 180ms ease, transform 200ms ease;
+    }
+    body.day-paper-mode .mizan-avatar-wrap {
+      background: #FFFFFF;
+    }
+    .mizan-svg {
+      width: 36px;
+      height: 36px;
+      display: block;
+      overflow: visible;
+    }
+    .mizan-fab-svg {
+      width: 28px;
+      height: 28px;
+      display: block;
+      flex-shrink: 0;
+    }
+    .mizan-body-group {
+      transform-origin: 24px 26px;
+      animation: mizanFloat 3.8s ease-in-out infinite;
+    }
+    .mizan-eyes {
+      transform-origin: 24px 23px;
+      animation: mizanBlink 4.8s ease-in-out infinite;
+    }
+    .mizan-think-dots {
+      opacity: 0;
+      transition: opacity 180ms ease;
+    }
+    .mizan-status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #10B981;
+      display: inline-block;
+      flex-shrink: 0;
+      transition: background-color 180ms ease;
+    }
+
+    /* Mood States */
+    [data-mood="listening"] .mizan-body-group {
+      animation: none;
+      transform: rotate(-4deg) translateY(1px);
+    }
+    [data-mood="listening"] .mizan-pupil {
+      transform: translateY(1.2px);
+    }
+    [data-mood="thinking"] .mizan-avatar-wrap {
+      border-color: #38BDF8;
+    }
+    [data-mood="thinking"] .mizan-body-group {
+      animation: mizanThinkBob 0.9s ease-in-out infinite;
+    }
+    [data-mood="thinking"] .mizan-think-dots {
+      opacity: 1;
+    }
+    [data-mood="thinking"] .mizan-dot-1 { animation: mizanDot 0.9s ease-in-out infinite 0s; }
+    [data-mood="thinking"] .mizan-dot-2 { animation: mizanDot 0.9s ease-in-out infinite 0.2s; }
+    [data-mood="thinking"] .mizan-dot-3 { animation: mizanDot 0.9s ease-in-out infinite 0.4s; }
+    [data-mood="thinking"] .mizan-status-dot { background: #38BDF8; }
+
+    [data-mood="speaking"] .mizan-body-group {
+      animation: mizanSpeak 0.65s ease-in-out infinite;
+    }
+    [data-mood="speaking"] .mizan-status-dot { background: #2DD4BF; }
+
+    [data-mood="guard"] .mizan-avatar-wrap {
+      border-color: #F59E0B;
+    }
+    [data-mood="guard"] .mizan-status-dot { background: #F59E0B; }
+
+    @keyframes mizanFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2.2px); }
+    }
+    @keyframes mizanBlink {
+      0%, 44%, 48%, 100% { transform: scaleY(1); }
+      46% { transform: scaleY(0.12); }
+    }
+    @keyframes mizanThinkBob {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-2.5px) rotate(3deg); }
+    }
+    @keyframes mizanSpeak {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-1.8px) scale(1.03); }
+    }
+    @keyframes mizanDot {
+      0%, 100% { opacity: 0.3; transform: translateY(0); }
+      50% { opacity: 1; transform: translateY(-2.5px); }
+    }
+
+    /* Streaming / Thinking Thin Progress Strip */
+    .mizan-load-bar {
+      height: 2.5px;
+      width: 100%;
+      background: transparent;
+      overflow: hidden;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .mizan-load-bar.active::after {
+      content: '';
+      position: absolute;
+      inset-block: 0;
+      width: 42%;
+      background: linear-gradient(90deg, transparent, var(--brand-teal), #38BDF8, transparent);
+      animation: mizanSweep 1.05s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    @keyframes mizanSweep {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(260%); }
     }
 
     .tutor-close-btn {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-pill);
-      color: var(--text-primary);
+      color: var(--text-muted);
       display: grid;
       place-items: center;
       cursor: pointer;
@@ -6351,43 +6467,87 @@
     </svg>
   </button>
 
-  <!-- Floating AI Tutor Chat Widget (Bottom-Right • @nlux/core + marked + KaTeX) -->
-  <button type="button" id="aiTutorFab" onclick="toggleAiTutorDrawer()" aria-expanded="false" aria-controls="aiTutorDrawer" aria-label="المساعد الذكي" title="المساعد الذكي">
-    <svg class="w-5 h-5 shrink-0 fab-icon-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-      <path d="M9.5 9.5h.01"/><path d="M14.5 9.5h.01"/><path d="M9.5 13a3.5 3.5 0 0 0 5 0"/>
+  <!-- Floating Mizan AI Companion Widget (Bottom-Right • @nlux/core Streaming + KaTeX) -->
+  <button type="button" id="aiTutorFab" onclick="toggleAiTutorDrawer()" aria-expanded="false" aria-controls="aiTutorDrawer" aria-label="اسأل ميزان" title="اسأل ميزان">
+    <svg class="mizan-fab-svg fab-icon-open" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <g class="mizan-body-group">
+        <path d="M13 15 L17 9 L21 14 Z" fill="#0F172A"/>
+        <path d="M35 15 L31 9 L27 14 Z" fill="#0F172A"/>
+        <rect x="9" y="12" width="30" height="27" rx="13" fill="#0F172A"/>
+        <circle cx="18.5" cy="24" r="5.5" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="2"/>
+        <circle cx="29.5" cy="24" r="5.5" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="2"/>
+        <line x1="23.8" y1="24" x2="24.2" y2="24" stroke="#2DD4BF" stroke-width="2"/>
+        <g class="mizan-eyes">
+          <circle class="mizan-pupil" cx="18.8" cy="24" r="2.2" fill="#0F172A"/>
+          <circle class="mizan-pupil" cx="29.8" cy="24" r="2.2" fill="#0F172A"/>
+        </g>
+        <path d="M22.2 30.2 L24 32.6 L25.8 30.2 Z" fill="#FBBF24"/>
+      </g>
     </svg>
     <svg class="w-5 h-5 shrink-0 fab-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
     </svg>
-    <span id="aiTutorFabLabel" data-i18n="tutorFab">المساعد الذكي</span>
+    <span id="aiTutorFabLabel" data-i18n="tutorFab">اسأل ميزان</span>
   </button>
 
-  <section id="aiTutorDrawer" role="dialog" aria-modal="false" aria-labelledby="aiTutorTitle" aria-hidden="true">
+  <section id="aiTutorDrawer" data-mood="idle" role="dialog" aria-modal="false" aria-labelledby="aiTutorTitle" aria-hidden="true">
     <div class="tutor-header">
       <div class="flex items-center gap-2.5 min-w-0">
-        <span class="tutor-badge-icon" aria-hidden="true">
-          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a4 4 0 0 1 4 4v1a3 3 0 0 1 3 3v1a2 2 0 0 1-2 2h-1v3a4 4 0 0 1-8 0v-3H7a2 2 0 0 1-2-2v-1a3 3 0 0 1 3-3V6a4 4 0 0 1 4-4Z"/>
-            <path d="M9.5 10.5h.01"/><path d="M14.5 10.5h.01"/>
+        <div class="mizan-avatar-wrap" id="mizanMascot" aria-hidden="true">
+          <svg class="mizan-svg" viewBox="0 0 48 48" fill="none">
+            <g class="mizan-think-dots">
+              <circle class="mizan-dot-1" cx="17" cy="5.5" r="2.1" fill="#2DD4BF"/>
+              <circle class="mizan-dot-2" cx="24" cy="4" r="2.3" fill="#38BDF8"/>
+              <circle class="mizan-dot-3" cx="31" cy="5.5" r="2.1" fill="#FBBF24"/>
+            </g>
+            <g class="mizan-body-group">
+              <path d="M12 16 L16.5 9.5 L21 15 Z" fill="#0F766E"/>
+              <path d="M36 16 L31.5 9.5 L27 15 Z" fill="#0F766E"/>
+              <rect x="8.5" y="13" width="31" height="27.5" rx="13.5" fill="#13202C" stroke="#2DD4BF" stroke-width="1.6"/>
+              <path d="M15 34.5 Q24 39.5 33 34.5" stroke="#1E293B" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <circle cx="18.2" cy="24.5" r="5.6" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="2"/>
+              <circle cx="29.8" cy="24.5" r="5.6" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="2"/>
+              <line x1="23.7" y1="24.5" x2="24.3" y2="24.5" stroke="#2DD4BF" stroke-width="2.2"/>
+              <g class="mizan-eyes">
+                <circle class="mizan-pupil" cx="18.5" cy="24.5" r="2.3" fill="#0F172A"/>
+                <circle cx="19.3" cy="23.6" r="0.8" fill="#FFFFFF"/>
+                <circle class="mizan-pupil" cx="30.1" cy="24.5" r="2.3" fill="#0F172A"/>
+                <circle cx="30.9" cy="23.6" r="0.8" fill="#FFFFFF"/>
+              </g>
+              <path d="M22.1 30.8 L24 33.4 L25.9 30.8 Z" fill="#FBBF24"/>
+            </g>
           </svg>
-        </span>
+        </div>
         <div class="min-w-0">
-          <h2 id="aiTutorTitle" class="text-[0.95rem] font-black text-[var(--text-primary)] leading-tight truncate" data-i18n="tutorTitle">المساعد الإحصائي الذكي</h2>
-          <div id="aiTutorContextBadge" class="mono text-[0.71rem] font-bold text-[var(--brand-teal)] truncate">TRACK 01 • MICROSOFT EXCEL</div>
+          <div class="flex items-center gap-2">
+            <h2 id="aiTutorTitle" class="text-[0.95rem] font-extrabold text-[var(--text-primary)] leading-tight truncate" data-i18n="tutorTitle">ميزان • Mizan</h2>
+            <span class="inline-flex items-center gap-1 text-[0.68rem] font-bold text-[var(--text-muted)] shrink-0">
+              <span class="mizan-status-dot" aria-hidden="true"></span>
+              <span id="mizanMoodLabel" data-i18n="mizanReady">جاهز</span>
+            </span>
+          </div>
+          <div id="aiTutorContextBadge" class="mono text-[0.7rem] font-bold text-[var(--brand-teal)] truncate mt-0.5">TRACK 01 • MICROSOFT EXCEL</div>
         </div>
       </div>
-      <button type="button" id="aiTutorCloseBtn" class="tutor-close-btn" onclick="toggleAiTutorDrawer(false)" aria-label="إغلاق المساعد الذكي" title="إغلاق المساعد الذكي">
-        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
-        </svg>
-      </button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" id="aiTutorResetBtn" class="tutor-close-btn" onclick="resetAiTutorChat()" aria-label="محادثة جديدة" title="محادثة جديدة">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+          </svg>
+        </button>
+        <button type="button" id="aiTutorCloseBtn" class="tutor-close-btn" onclick="toggleAiTutorDrawer(false)" aria-label="إغلاق ميزان" title="إغلاق ميزان">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
     </div>
+    <div id="mizanLoadBar" class="mizan-load-bar" aria-hidden="true"></div>
 
     <div id="aiTutorMount"></div>
 
     <div class="tutor-footer">
-      <span id="aiTutorFootnote" class="truncate" data-i18n="tutorFootnote">مرتبط بالدرس الحالي • Gemini Flash</span>
+      <span id="aiTutorFootnote" class="truncate" data-i18n="tutorFootnote">ميزان مرتبط بالدرس • Streaming</span>
       <span id="aiTutorCharCounter" class="mono" aria-live="polite">0 / 300</span>
     </div>
   </section>
@@ -6810,10 +6970,11 @@
         skipMain: 'تخطي إلى المحتوى الرئيسي',
         ambientBg: 'خلفية تفاعلية',
         backToTop: 'العودة للأعلى',
-        tutorFab: 'المساعد الذكي',
-        tutorTitle: 'المساعد الإحصائي الذكي',
-        tutorClose: 'إغلاق المساعد الذكي',
-        tutorFootnote: 'مرتبط بالدرس الحالي • Gemini Flash',
+        tutorFab: 'اسأل ميزان',
+        tutorTitle: 'ميزان • Mizan',
+        tutorClose: 'إغلاق ميزان',
+        tutorFootnote: 'ميزان مرتبط بالدرس • Streaming',
+        mizanReady: 'جاهز',
         navStat: 'Statistics',
         navExcel: 'Excel',
         navSql: 'SQL',
@@ -7218,10 +7379,11 @@
         skipMain: 'Skip to main content',
         ambientBg: 'Ambient BG',
         backToTop: 'Back to top',
-        tutorFab: 'AI Tutor',
-        tutorTitle: 'AI Analytics Tutor',
-        tutorClose: 'Close AI Tutor',
-        tutorFootnote: 'Grounded in active lesson • Gemini Flash',
+        tutorFab: 'Ask Mizan',
+        tutorTitle: 'Mizan • Study Companion',
+        tutorClose: 'Close Mizan',
+        tutorFootnote: 'Grounded in lesson • Streaming',
+        mizanReady: 'Ready',
         navStat: 'Statistics',
         navExcel: 'Excel',
         navSql: 'SQL',
@@ -10151,7 +10313,7 @@
     }
 
     /* =========================================
-       FLOATING AI TUTOR WIDGET (@nlux/core + marked + KaTeX)
+       FLOATING MIZAN AI COMPANION (@nlux/core Streaming + KaTeX)
     ========================================= */
     const AI_TUTOR_MAX_CHARS = 300;
     function svgToBase64Uri(svg) {
@@ -10161,7 +10323,7 @@
       return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
     }
     const TUTOR_AVATAR_AI = svgToBase64Uri(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#0D9488"/><path d="M12 27V17l8-5 8 5v10l-8 5-8-5Z" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linejoin="round"/><circle cx="20" cy="20" r="3" fill="#FFFFFF"/></svg>'
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 44 44"><rect width="44" height="44" rx="13" fill="#0F172A"/><path d="M11 15L15.5 9L19.5 14Z" fill="#0F766E"/><path d="M33 15L28.5 9L24.5 14Z" fill="#0F766E"/><rect x="8" y="12" width="28" height="25" rx="12" fill="#13202C" stroke="#2DD4BF" stroke-width="1.6"/><circle cx="17" cy="23" r="5" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="1.8"/><circle cx="27" cy="23" r="5" fill="#F8FAFC" stroke="#2DD4BF" stroke-width="1.8"/><circle cx="17.3" cy="23" r="2" fill="#0F172A"/><circle cx="27.3" cy="23" r="2" fill="#0F172A"/><path d="M20.2 28.8L22 31.2L23.8 28.8Z" fill="#FBBF24"/></svg>'
     );
     const TUTOR_AVATAR_USER = svgToBase64Uri(
       '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#1E293B"/><circle cx="20" cy="15" r="5" fill="#2DD4BF"/><path d="M11 30c1.8-4.8 5.2-7 9-7s7.2 2.2 9 7" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round"/></svg>'
@@ -10171,41 +10333,91 @@
       let chatInstance = null;
       let isOpen = false;
       let mounted = false;
+      let currentMood = 'idle';
+      let typingTimer = null;
+
+      function setMood(nextMood) {
+        currentMood = nextMood || 'idle';
+        const drawer = document.getElementById('aiTutorDrawer');
+        const loadBar = document.getElementById('mizanLoadBar');
+        const moodLabel = document.getElementById('mizanMoodLabel');
+        if (drawer) drawer.setAttribute('data-mood', currentMood);
+        if (loadBar) loadBar.classList.toggle('active', currentMood === 'thinking' || currentMood === 'speaking');
+        if (moodLabel) {
+          const labels = currentLang === 'ar'
+            ? { idle: 'جاهز', listening: 'يستمع...', thinking: 'يفكر...', speaking: 'يكتب الآن...', guard: 'محمي' }
+            : { idle: 'Ready', listening: 'Listening...', thinking: 'Thinking...', speaking: 'Typing...', guard: 'Protected' };
+          moodLabel.textContent = labels[currentMood] || labels.idle;
+        }
+      }
+
+      function getTrackStarters(lang) {
+        const isAr = lang === 'ar';
+        if (currentTrack === 'sql') {
+          return isAr
+            ? [
+                { label: 'الفرق بين DELETE و TRUNCATE', prompt: 'ما الفرق بين DELETE و TRUNCATE و DROP في SQL؟' },
+                { label: 'Primary Key مقابل Foreign Key', prompt: 'اشرح الفرق بين Primary Key و Foreign Key و Unique Key بمثال عملي' },
+                { label: 'لماذا SQL لغة Declarative؟', prompt: 'ما معنى أن SQL لغة Declarative وكيف يعمل الـ Query Optimizer؟' }
+              ]
+            : [
+                { label: 'DELETE vs TRUNCATE vs DROP', prompt: 'Explain the exact difference between DELETE, TRUNCATE, and DROP in SQL' },
+                { label: 'PK vs FK vs Unique Key', prompt: 'Compare Primary Key, Foreign Key, and Unique Key with a quick example' },
+                { label: 'Why SQL Is Declarative', prompt: 'What does Declarative SQL mean and what does the Query Optimizer do?' }
+              ];
+        }
+        if (currentTrack === 'statistics') {
+          return isAr
+            ? [
+                { label: 'التباين والانحراف المعياري', prompt: 'اشرح الفرق بين التباين والانحراف المعياري مع دالة Excel' },
+                { label: 'حساب Z-Score وتفسيره', prompt: 'كيف أحسب Z-Score وأفسره عملياً في تحليل البيانات؟' },
+                { label: 'الفرق بين Z و t-Student', prompt: 'متى أستخدم Z-Score ومتى أستخدم t-Student في فترات الثقة؟' }
+              ]
+            : [
+                { label: 'Variance vs. Std Dev', prompt: 'Explain Variance vs. Standard Deviation with an Excel formula' },
+                { label: 'How Z-Score Works', prompt: 'How do I compute and interpret Z-Score in analytics?' },
+                { label: 'Z vs. t-Student CI', prompt: 'When should I use Z vs. t-Student for Confidence Intervals?' }
+              ];
+        }
+        return isAr
+          ? [
+              { label: 'لصق القيم واختصارات Excel', prompt: 'ما الفرق بين Delete و Clear All، وكيف أستخدم Paste Values؟' },
+              { label: 'Workbook مقابل Sheet', prompt: 'ما الفرق بين Workbook و Worksheet وأهم اختصارات التنقل؟' },
+              { label: 'الفرق بين PK و FK في SQL', prompt: 'اشرح الفرق بين Primary Key و Foreign Key بمثال سريع' }
+            ]
+          : [
+              { label: 'Excel Paste Values & Clear', prompt: 'Explain Delete vs Clear All and how Paste Values works in Excel' },
+              { label: 'Workbook vs. Worksheet', prompt: 'What is the difference between Workbook and Sheet plus top navigation shortcuts?' },
+              { label: 'SQL PK vs. FK', prompt: 'Explain Primary Key vs. Foreign Key with a quick example' }
+            ];
+      }
 
       function getLocaleConfig() {
         if (currentLang === 'ar') {
           return {
-            placeholder: 'اسأل عن الإحصاء أو Excel أو SQL (حد أقصى 300 حرف)...',
-            assistantName: 'المساعد الإحصائي',
-            assistantTagline: 'مثال من الواقع • تطبيق Excel • نقاش تفاعلي',
+            placeholder: 'اسأل ميزان عن الدرس الحالي (حد أقصى 300 حرف)...',
+            assistantName: 'ميزان (Mizan)',
+            assistantTagline: 'رد سريع متدفق • مثال من الواقع • تدريب تفاعلي',
             userName: 'أنت',
-            starters: [
-              { label: 'لصق القيم واختصارات Excel', prompt: 'ما الفرق بين Delete و Clear All، وكيف أستخدم Paste Values؟' },
-              { label: 'التباين والانحراف المعياري', prompt: 'اشرح الفرق بين التباين والانحراف المعياري مع دالة Excel' },
-              { label: 'حساب Z-Score وتفسيره', prompt: 'كيف أحسب Z-Score وأفسره عملياً في تحليل البيانات؟' }
-            ],
+            starters: getTrackStarters('ar'),
             errTooLong: 'الرسالة تتجاوز الحد الأقصى (300 حرف). يرجى اختصار سؤالك.',
-            errFileProtocol: 'المساعد الذكي يحتاج تشغيل الخادم المحلي حتى يعمل المسار `/api/chat`.\n\nشغّل الأمر التالي في مجلد المشروع ثم افتح `http://127.0.0.1:3000`:\n```bash\nnpm run dev\n```\nأو انشر المنصة على **Cloudflare Pages** مع إضافة `GEMINI_API_KEY` في إعدادات البيئة.',
-            errStaticHost: 'خادم المساعد (`/api/chat`) غير متاح على هذه الاستضافة الثابتة (مثل GitHub Pages).\n\nلتشغيل المساعد أونلاين، اربط المستودع بمنصة **Cloudflare Pages** وأضف `GEMINI_API_KEY` في Environment Variables، أو شغّله محلياً عبر `npm run dev`.',
+            errFileProtocol: 'ميزان يحتاج تشغيل الخادم المحلي حتى يعمل المسار `/api/chat`.\n\nشغّل الأمر التالي في مجلد المشروع ثم افتح `http://127.0.0.1:3000`:\n```bash\nnpm run dev\n```\nأو انشر المنصة على **Cloudflare Pages** مع إضافة `GEMINI_API_KEY` في إعدادات البيئة.',
+            errStaticHost: 'خادم المساعد (`/api/chat`) غير متاح على هذه الاستضافة الثابتة (مثل GitHub Pages).\n\nلتشغيل ميزان أونلاين، استخدم **Cloudflare Pages** مع ضبط `GEMINI_API_KEY`، أو شغّله محلياً عبر `npm run dev`.',
             errTimeout: 'استغرق الرد وقتاً أطول من المعتاد. يرجى إعادة إرسال سؤالك مرة أخرى.',
-            errUnavailable: 'تعذّر الاتصال بخادم المساعد (`/api/chat`). تأكد من تشغيل `npm run dev` محلياً أو النشر عبر Cloudflare Pages مع ضبط `GEMINI_API_KEY`.'
+            errUnavailable: 'تعذّر الاتصال بخادم ميزان (`/api/chat`). تأكد من تشغيل `npm run dev` محلياً أو ضبط `GEMINI_API_KEY` على Cloudflare Pages.'
           };
         }
         return {
-          placeholder: 'Ask about Statistics, Excel, SQL, or Cleaning (max 300 chars)...',
-          assistantName: 'AI Analytics Tutor',
-          assistantTagline: 'Everyday analogy • Excel example • Interactive practice',
+          placeholder: 'Ask Mizan about this lesson (max 300 chars)...',
+          assistantName: 'Mizan',
+          assistantTagline: 'Fast streaming • Everyday analogies • Interactive practice',
           userName: 'You',
-          starters: [
-            { label: 'Excel Paste Values & Clear', prompt: 'Explain Delete vs Clear All and how Paste Values works in Excel' },
-            { label: 'Variance vs. Std Dev', prompt: 'Explain Variance vs. Standard Deviation with an Excel formula' },
-            { label: 'How Z-Score Works', prompt: 'How do I compute and interpret Z-Score in analytics?' }
-          ],
+          starters: getTrackStarters('en'),
           errTooLong: 'Your message exceeds the 300-character limit. Please shorten it.',
-          errFileProtocol: 'The AI Tutor needs a local server so `/api/chat` can run (opening the HTML via `file://` cannot run Pages Functions).\n\nRun this in your project folder and open `http://127.0.0.1:3000`:\n```bash\nnpm run dev\n```\nOr deploy on **Cloudflare Pages** with `GEMINI_API_KEY` configured.',
-          errStaticHost: 'The `/api/chat` endpoint is not available on static-only hosting (such as GitHub Pages).\n\nTo enable the live AI Tutor online, deploy this repository to **Cloudflare Pages** with `GEMINI_API_KEY` in Environment Variables, or run `npm run dev` locally.',
-          errTimeout: 'The AI Tutor took too long to respond. Please try sending your question again.',
-          errUnavailable: 'Could not reach `/api/chat`. Run `npm run dev` locally or deploy on Cloudflare Pages with `GEMINI_API_KEY` configured.'
+          errFileProtocol: 'Mizan needs a local server so `/api/chat` can run (opening HTML via `file://` cannot run Pages Functions).\n\nRun this in your project folder and open `http://127.0.0.1:3000`:\n```bash\nnpm run dev\n```\nOr deploy on **Cloudflare Pages** with `GEMINI_API_KEY` configured.',
+          errStaticHost: 'The `/api/chat` endpoint is not available on static-only hosting (such as GitHub Pages).\n\nUse **Cloudflare Pages** with `GEMINI_API_KEY` configured, or run `npm run dev` locally.',
+          errTimeout: 'Mizan took too long to respond. Please try sending your question again.',
+          errUnavailable: 'Could not reach `/api/chat`. Run `npm run dev` locally or check `GEMINI_API_KEY` on Cloudflare Pages.'
         };
       }
 
@@ -10246,8 +10458,9 @@
           : null;
         const title = headingEl ? headingEl.textContent.trim() : moduleLabel;
 
-        // Pick closest visible chapter heading if scrolled inside a workspace
+        // Pick closest visible chapter section to send lean, high-signal context (faster TTFT)
         let activeSection = title;
+        let closestSecEl = null;
         if (activeEl && typeof activeEl.querySelectorAll === 'function') {
           const sections = activeEl.querySelectorAll('section[id]');
           let bestDist = Infinity;
@@ -10257,14 +10470,16 @@
             const dist = Math.abs(rect.top - 110);
             if (dist < bestDist) {
               bestDist = dist;
+              closestSecEl = sec;
               const h2 = sec.querySelector('h2');
               if (h2) activeSection = h2.textContent.trim();
             }
           });
         }
 
-        const rawText = activeEl ? (activeEl.innerText || activeEl.textContent || '') : '';
-        const cleanedText = rawText.replace(/\s+/g, ' ').trim().slice(0, 3500);
+        const primarySource = closestSecEl || activeEl;
+        const rawText = primarySource ? (primarySource.innerText || primarySource.textContent || '') : '';
+        const cleanedText = rawText.replace(/\s+/g, ' ').trim().slice(0, 1600);
 
         return {
           track: trackLabel,
@@ -10524,6 +10739,13 @@
             target.value = target.value.slice(0, AI_TUTOR_MAX_CHARS);
           }
           updateCharCounter(target.value.length);
+          if (currentMood !== 'thinking' && currentMood !== 'speaking') {
+            setMood(target.value.trim().length > 0 ? 'listening' : 'idle');
+            if (typingTimer) clearTimeout(typingTimer);
+            typingTimer = setTimeout(() => {
+              if (currentMood === 'listening') setMood('idle');
+            }, 2200);
+          }
         };
 
         mountEl.addEventListener('input', syncInput, true);
@@ -10550,25 +10772,31 @@
       }
 
       function formatTutorNotice(message) {
-        const label = currentLang === 'ar' ? '**تنبيه المساعد:** ' : '**Tutor Notice:** ';
+        const label = currentLang === 'ar' ? '**تنبيه ميزان:** ' : '**Mizan Notice:** ';
         return `${label}${message}`;
       }
 
       function createAdapter() {
         return {
-          batchText: async (message, extras) => {
+          streamText: async (message, observer, extras) => {
             const loc = getLocaleConfig();
             const trimmed = String(message || '').trim();
             if (!trimmed) {
-              return formatTutorNotice(currentLang === 'ar' ? 'يرجى كتابة سؤالك أولاً.' : 'Please enter a question first.');
+              observer.next(formatTutorNotice(currentLang === 'ar' ? 'يرجى كتابة سؤالك أولاً.' : 'Please enter a question first.'));
+              observer.complete();
+              return;
             }
             if (trimmed.length > AI_TUTOR_MAX_CHARS) {
-              return formatTutorNotice(loc.errTooLong);
+              observer.next(formatTutorNotice(loc.errTooLong));
+              observer.complete();
+              return;
             }
 
             const apiUrl = resolveChatApiEndpoint();
             if (typeof window !== 'undefined' && window.location && window.location.protocol === 'file:' && apiUrl.startsWith('/')) {
-              return formatTutorNotice(loc.errFileProtocol);
+              observer.next(formatTutorNotice(loc.errFileProtocol));
+              observer.complete();
+              return;
             }
 
             const rawHistory = (extras && Array.isArray(extras.conversationHistory))
@@ -10576,11 +10804,14 @@
               : [];
             const history = rawHistory.slice(-6).map(item => ({
               role: item.role === 'assistant' ? 'assistant' : 'user',
-              text: String(item.message || '').slice(-1800)
+              text: String(item.message || '').slice(-1200)
             }));
 
+            setMood('thinking');
+            updateCharCounter(0);
+
             const controller = typeof AbortController === 'function' ? new AbortController() : null;
-            const timeoutId = controller ? setTimeout(() => controller.abort(), 28000) : null;
+            const timeoutId = controller ? setTimeout(() => controller.abort(), 24000) : null;
 
             let response;
             try {
@@ -10593,48 +10824,117 @@
                   lessonContext: collectActiveLessonContext(),
                   history,
                   lang: currentLang,
-                  track: currentTrack
+                  track: currentTrack,
+                  stream: true
                 })
               });
             } catch (err) {
+              setMood('idle');
               if (err && err.name === 'AbortError') {
-                return formatTutorNotice(loc.errTimeout);
+                observer.next(formatTutorNotice(loc.errTimeout));
+              } else {
+                observer.next(formatTutorNotice(loc.errUnavailable));
               }
-              return formatTutorNotice(loc.errUnavailable);
+              observer.complete();
+              return;
             } finally {
               if (timeoutId) clearTimeout(timeoutId);
             }
 
-            let data = null;
-            try {
-              data = await response.json();
-            } catch (_) {
-              data = null;
-            }
-
             if (!response.ok) {
+              setMood('idle');
+              let data = null;
+              try { data = await response.json(); } catch (_) { data = null; }
               if (response.status === 404 || response.status === 405) {
-                return formatTutorNotice(loc.errStaticHost);
+                observer.next(formatTutorNotice(loc.errStaticHost));
+              } else {
+                const serverMsg = data && (currentLang === 'ar' ? (data.errorAr || data.error) : (data.error || data.errorAr));
+                observer.next(formatTutorNotice(serverMsg || loc.errUnavailable));
               }
-              const serverMsg = data && (currentLang === 'ar' ? (data.errorAr || data.error) : (data.error || data.errorAr));
-              return formatTutorNotice(serverMsg || loc.errUnavailable);
+              observer.complete();
+              return;
             }
 
-            updateCharCounter(0);
-            if (data && typeof data.model === 'string' && data.model.trim()) {
+            const modelHdr = response.headers.get('x-tutor-model');
+            const guardHdr = response.headers.get('x-tutor-guard');
+            if (modelHdr) {
               const foot = document.getElementById('aiTutorFootnote');
               if (foot) {
-                const prefix = currentLang === 'ar' ? 'مرتبط بالدرس الحالي' : 'Grounded in active lesson';
-                foot.textContent = `${prefix} • ${data.model.trim()}`;
+                const prefix = currentLang === 'ar' ? 'ميزان مرتبط بالدرس' : 'Mizan • Active lesson';
+                foot.textContent = `${prefix} • ${modelHdr.trim()}`;
               }
             }
-            const rawReply = (data && typeof data.reply === 'string') ? data.reply : '';
-            if (!rawReply.trim()) {
-              return formatTutorNotice(loc.errUnavailable);
+            if (guardHdr === 'prompt-injection') {
+              setMood('guard');
             }
-            return normalizeLatexDelimiters(rawReply);
+
+            const ct = (response.headers.get('content-type') || '').toLowerCase();
+            if (ct.includes('application/json')) {
+              const data = await response.json().catch(() => null);
+              const rawReply = (data && typeof data.reply === 'string') ? data.reply : '';
+              observer.next(rawReply.trim() ? normalizeLatexDelimiters(rawReply) : formatTutorNotice(loc.errUnavailable));
+              observer.complete();
+              setTimeout(() => setMood('idle'), guardHdr ? 2400 : 300);
+              return;
+            }
+
+            if (!response.body || typeof response.body.getReader !== 'function') {
+              const fullText = await response.text().catch(() => '');
+              observer.next(fullText.trim() ? normalizeLatexDelimiters(fullText) : formatTutorNotice(loc.errUnavailable));
+              observer.complete();
+              setTimeout(() => setMood('idle'), guardHdr ? 2400 : 300);
+              return;
+            }
+
+            const reader = response.body.getReader();
+            const decoder = new TextDecoder();
+            let receivedAny = false;
+
+            try {
+              while (true) {
+                const { value, done } = await reader.read();
+                if (done) break;
+                const chunk = decoder.decode(value, { stream: true });
+                if (chunk) {
+                  if (!receivedAny) {
+                    receivedAny = true;
+                    if (guardHdr !== 'prompt-injection') setMood('speaking');
+                  }
+                  observer.next(chunk);
+                }
+              }
+              const tail = decoder.decode();
+              if (tail) {
+                receivedAny = true;
+                observer.next(tail);
+              }
+              if (!receivedAny) {
+                observer.next(formatTutorNotice(loc.errUnavailable));
+              }
+              observer.complete();
+            } catch (_) {
+              if (!receivedAny) {
+                observer.next(formatTutorNotice(loc.errUnavailable));
+              }
+              observer.complete();
+            } finally {
+              setTimeout(() => setMood('idle'), guardHdr === 'prompt-injection' ? 2400 : 450);
+            }
           }
         };
+      }
+
+      function resetChat() {
+        const mountEl = document.getElementById('aiTutorMount');
+        if (chatInstance && typeof chatInstance.unmount === 'function') {
+          try { chatInstance.unmount(); } catch (_) {}
+        }
+        if (mountEl) mountEl.innerHTML = '';
+        chatInstance = null;
+        mounted = false;
+        setMood('idle');
+        updateCharCounter(0);
+        if (isOpen) mountChat();
       }
 
       function mountChat() {
@@ -10730,6 +11030,13 @@
             }
           }
         });
+        const resetBtn = document.getElementById('aiTutorResetBtn');
+        if (resetBtn) {
+          const rLbl = currentLang === 'ar' ? 'محادثة جديدة' : 'New chat';
+          resetBtn.setAttribute('aria-label', rLbl);
+          resetBtn.setAttribute('title', rLbl);
+        }
+        setMood(currentMood);
         setTimeout(enforceComposerLimit, 60);
       }
 
@@ -10779,6 +11086,8 @@
         isOpen: () => isOpen,
         syncTheme,
         syncLanguage,
+        setMood,
+        resetChat,
         updateContextBadge,
         collectActiveLessonContext,
         sanitizeAndRenderKatexHtml
@@ -10787,6 +11096,9 @@
 
     function toggleAiTutorDrawer(force) {
       aiTutorCtrl.toggle(force);
+    }
+    function resetAiTutorChat() {
+      aiTutorCtrl.resetChat();
     }
 
     /* =========================================

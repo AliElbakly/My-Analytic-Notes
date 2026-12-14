@@ -1,6 +1,7 @@
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
+import { Readable } from 'node:stream';
 import { fileURLToPath } from 'node:url';
 import { onRequestPost, onRequestOptions, onRequest } from '../functions/api/chat.js';
 
@@ -179,8 +180,11 @@ async function dispatchPagesFunction(req, res, reqUrl) {
     res.setHeader(key, value);
   });
 
-  const arrayBuf = await webResponse.arrayBuffer();
-  res.end(Buffer.from(arrayBuf));
+  if (webResponse.body) {
+    Readable.fromWeb(webResponse.body).pipe(res);
+  } else {
+    res.end();
+  }
 }
 
 const server = http.createServer(async (req, res) => {
