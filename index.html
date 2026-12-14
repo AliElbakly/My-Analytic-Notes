@@ -186,14 +186,17 @@
               </div>
               <div class="white-sheet !p-3.5">
                 <strong class="text-[#0F172A] block mb-1.5" data-i18n="ex1Cheat3">لصق القيم وتنسيق الخلايا</strong>
-                <div class="kbd-combo mb-1"><span class="text-[#1D4ED8] text-[0.68rem] mr-1">WIN</span><kbd class="kbd-key">Alt</kbd>+<kbd class="kbd-key">E</kbd>+<kbd class="kbd-key">S</kbd>+<kbd class="kbd-key">V</kbd> | <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">1</kbd></div>
-                <div class="kbd-combo"><span class="text-[#0F766E] text-[0.68rem] mr-1">MAC</span><kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">V</kbd> | <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">1</kbd></div>
+                <div class="kbd-combo mb-1"><span class="text-[#1D4ED8] text-[0.68rem] mr-1">WIN</span><kbd class="kbd-key">Alt</kbd>&rarr;<kbd class="kbd-key">E</kbd>&rarr;<kbd class="kbd-key">S</kbd>&rarr;<kbd class="kbd-key">V</kbd> | <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">1</kbd></div>
+                <div class="kbd-combo"><span class="text-[#0F766E] text-[0.68rem] mr-1">MAC</span><kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">V</kbd> | <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">1</kbd></div>
               </div>
               <div class="white-sheet !p-3.5">
                 <strong class="text-[#0F172A] block mb-1.5" data-i18n="ex1Cheat4">تكرار الإجراء، تراجع وإعادة</strong>
                 <div class="kbd-combo mb-1"><span class="text-[#1D4ED8] text-[0.68rem] mr-1">WIN</span><kbd class="kbd-key">F4</kbd> | <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Z</kbd> / <kbd class="kbd-key">Y</kbd></div>
                 <div class="kbd-combo"><span class="text-[#0F766E] text-[0.68rem] mr-1">MAC</span><kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Y</kbd> | <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Z</kbd></div>
               </div>
+            </div>
+            <div class="mt-3 px-3 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[0.75rem] text-[#475569] font-semibold" data-i18n="ex1CheatNote">
+              <strong>ملاحظة سريعة:</strong> علامة <span class="mono">+</span> تعني اضغط الأزرار معاً، بينما السهم <span class="mono">&rarr;</span> مع <span class="mono">Alt</span> يعني اضغط زراً تلو الآخر بالتتابع.
             </div>
           </div>
         </div>
@@ -220,7 +223,7 @@
                   <strong>شرح مبسط:</strong> تخيل شنطة أو كراسة المدرسة السلك كلها على بعضها — دي اسمها <strong>Workbook</strong>! وكل ورقة جوه الكراسة بتكتب فيها مادة مختلفة (ورقة للحساب، ورقة للعلوم، ورقة للرسم) اسمها <strong>Sheet</strong>، وتقدر تحط ستيكر بلون مختلف على كل ورقة عشان توصلها بسرعة.
                 </div>
                 <div class="practical-idea" data-i18n="ex1WbWork">
-                  <strong>تطبيق في الشركات:</strong> محلل الماليات يجهّز ملفاً واحداً شهرياً باسم <span class="mono">Q1_Sales_Model.xlsx</span> (Workbook) يحتوي على 3 أوراق ملونة: تبويب أزرق <span class="mono">Raw_Data</span> للبيانات الخام، تبويب أخضر <span class="mono">KPI_Dashboard</span> لملخص الإدارة، وتبويب أصفر <span class="mono">Notes</span> للافتراضات.
+                  <strong>تطبيق في الشركات:</strong> محلل الماليات يجهّز ملفاً واحداً باسم <span class="mono">Q1_Sales_Model.xlsx</span> (حيث <span class="mono">Q1</span> = الربع الأول من السنة) يحتوي على 3 أوراق ملونة: تبويب أزرق <span class="mono">Raw_Data</span> للبيانات الخام، تبويب أخضر <span class="mono">KPI_Dashboard</span> (مؤشرات الأداء الرئيسية) لملخص الإدارة، وتبويب أصفر <span class="mono">Notes</span> للافتراضات.
                 </div>
               </div>
               <div class="shortcut-pair">
@@ -397,10 +400,10 @@
             <div class="white-sheet" style="border-inline-start: 5px solid #0F766E;">
               <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="ex1FbarH">2. شريط الصيغة (Formula Bar) وإضافة/حذف الصفوف والأعمدة</h3>
               <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="ex1FbarDesc">
-                الخلية تعرض <strong>النتيجة النهائية</strong> (<span class="mono">4,500</span>)، بينما يكشف لك <strong>Formula Bar</strong> الحقيقة الكامنة خلفها: هل هو رقم مكتوب باليد أم معادلة حية مثل <span class="mono">=B2*B3</span>؟
+                الخلية تعرض <strong>النتيجة النهائية</strong> (<span class="mono">4,500</span>)، بينما يكشف لك <strong>Formula Bar</strong> الحقيقة الكامنة خلفها: هل هو رقم مكتوب باليد أم معادلة حية مثل <span class="mono">=B2*B3</span>؟ <strong>قاعدة أساسية:</strong> أي معادلة في إكسل تبدأ دائماً بعلامة <span class="mono">=</span>، وعلامة <span class="mono">*</span> تعني الضرب.
               </p>
               <div class="practical-idea" data-i18n="ex1FbarWork">
-                <strong>تطبيق في الشركات:</strong> قبل اعتماد تقرير مالي للإدارة، يمر المحلل على خلايا الإجماليات ويراقب <strong>Formula Bar</strong> لاكتشاف الأرقام المكتوبة يدوياً بالخطأ (Hardcoded) بدلاً من معادلات <span class="mono">=SUM()</span>.
+                <strong>تطبيق في الشركات:</strong> قبل اعتماد تقرير مالي للإدارة، يمر المحلل على خلايا الإجماليات ويراقب <strong>Formula Bar</strong> لاكتشاف الأرقام المكتوبة يدوياً بالخطأ (Hardcoded) بدلاً من معادلات <span class="mono">=SUM()</span>. <strong>تنبيه الاختصار:</strong> حدّد الصف أولاً بـ <span class="mono">Shift + Space</span> أو العمود بـ <span class="mono">Ctrl + Space</span> قبل ضغط <span class="mono">Ctrl + Shift + +</span> أو <span class="mono">Ctrl + -</span>.
               </div>
               <div class="shortcut-pair">
                 <div class="os-shortcut-box os-win">
@@ -490,20 +493,20 @@
             <div class="white-sheet" style="border-inline-start: 5px solid #6D28D9;">
               <h3 class="text-[#6D28D9] text-[1.03rem] font-extrabold" data-i18n="ex1RibbonMenuH">1. القائمة العلوية (Menu Bar) والشريط (Ribbon)</h3>
               <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="ex1RibbonMenuDesc">
-                التبويبات العلوية (<span class="mono">Home, Insert, Formulas, Data, View</span>) تُفتح تحتها لوحة عريضة تُسمى <strong>Ribbon</strong> مقسّمة لمجموعات أوامر منطقية: <span class="mono">Home</span> للتنسيق، <span class="mono">Insert</span> للرسوم و Pivot Tables، <span class="mono">Data</span> للتنظيف والفلترة، و <span class="mono">View</span> لتثبيت الصفوف (Freeze Panes).
+                التبويبات العلوية (<span class="mono">Home, Insert, Formulas, Data, View</span>) تُفتح تحتها لوحة عريضة تُسمى <strong>Ribbon</strong> مقسّمة لمجموعات أوامر منطقية: <span class="mono">Home</span> للتنسيق، <span class="mono">Insert</span> للرسوم والجداول المحورية (<span class="mono">Pivot Tables</span> لتلخيص آلاف الصفوف)، <span class="mono">Data</span> للتنظيف والفلترة، و <span class="mono">View</span> لتثبيت الصفوف (Freeze Panes).
               </p>
               <div class="kid-story" data-i18n="ex1RibbonKid">
                 <strong>شرح مبسط:</strong> الـ <strong>Ribbon</strong> عامل زي شنطة عدة مرتبة فيها أدراج مسماة؛ درج للتلوين (<span class="mono">Home</span>)، درج للرسوم (<span class="mono">Insert</span>)، ودرج لتنضيف البيانات (<span class="mono">Data</span>) عشان متتوهش وتلاقي الأداة في ثانية!
               </div>
               <div class="practical-idea" data-i18n="ex1RibbonWork">
-                <strong>تطبيق في الشركات:</strong> 80% من وقت المحلل اليومي يتنقل بين تبويب <span class="mono">Data</span> (إزالة التكرارات، Power Query) وتبويب <span class="mono">Insert</span> (Pivot Tables) وتبويب <span class="mono">View</span> (Freeze Panes لإبقاء العناوين ظاهرة أثناء التمرير).
+                <strong>تطبيق في الشركات:</strong> 80% من وقت المحلل اليومي يتنقل بين تبويب <span class="mono">Data</span> (إزالة التكرارات، و<strong>Power Query</strong> لاستيراد وتنظيف البيانات تلقائياً) وتبويب <span class="mono">Insert</span> (Pivot Tables) وتبويب <span class="mono">View</span> (Freeze Panes لإبقاء العناوين ظاهرة أثناء التمرير).
               </div>
             </div>
 
             <div class="white-sheet" style="border-inline-start: 5px solid #0F766E;">
               <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="ex1CustRibbonH">2. تخصيص الشريط (Customize Ribbon) وفائدته للمحلل</h3>
               <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="ex1CustRibbonDesc">
-                يمكنك تعديل الـ Ribbon لتفعيل تبويبات مخفية مهمة مثل <span class="mono">Developer</span> أو إنشاء تبويب خاص بك باسم <span class="mono">My Analytics</span> تجمع فيه أكثر أوامرك تكراراً (مثل Paste Values و Clear Formats و Refresh All) بضغطة زر واحدة.
+                يمكنك تعديل الـ Ribbon لتفعيل تبويبات مخفية مهمة مثل <span class="mono">Developer</span> (لأدوات الأتمتة والماكرو) أو إنشاء تبويب خاص بك باسم <span class="mono">My Analytics</span> تجمع فيه أكثر أوامرك تكراراً (مثل Paste Values و Clear Formats و Refresh All لتحديث كل الجداول) بضغطة زر واحدة.
               </p>
               <div class="practical-idea" data-i18n="ex1CustRibbonWork">
                 <strong>تطبيق في الشركات:</strong> بدلاً من الضغط 4 مرات في قوائم مختلفة كل 5 دقائق أثناء تنظيف تقرير مبيعات أسبوعي، يجمع محلل البيانات أدواته المفضلة في مجموعة مخصصة داخل الـ Ribbon فيوفّر أكثر من 30 دقيقة كل أسبوع.
@@ -543,7 +546,7 @@
                 <strong>شرح مبسط:</strong> زرار <kbd class="kbd-key">Shift</kbd> معناه «امسك وظلّل معايا»، وزرار <kbd class="kbd-key">Ctrl</kbd> (أو <kbd class="kbd-key">Cmd</kbd> على ماك) معناه «اركب القطر السريع لحد آخر الجدول»! ولو ضغطتهم الاتنين مع بعض مع الأسهم، القطر السريع هيظلّل الجدول كله في رمشة عين.
               </div>
               <div class="practical-idea" data-i18n="ex1SelWork">
-                <strong>تطبيق في الشركات:</strong> عند تنسيق عمود الإيرادات في جدول به 80,000 صف، الضغط على <span class="mono">Ctrl + Shift + Down</span> (أو <span class="mono">Cmd + Shift + Down</span>) يحدد كل الأرقام في 0.2 ثانية بدلاً من السحب بالماوس لمدة دقيقة كاملة.
+                <strong>تطبيق في الشركات:</strong> عند تنسيق عمود الإيرادات في جدول به 80,000 صف، الضغط على <span class="mono">Ctrl + Shift + Down</span> (أو <span class="mono">Cmd + Shift + Down</span>) يحدد كل الأرقام في 0.2 ثانية بدلاً من السحب بالماوس. <strong>تحذير مهم:</strong> القطر السريع يتوقف فوراً عند أول خلية فارغة في العمود، فراقب وجود فراغات وسط البيانات!
               </div>
             </div>
             <div class="lg:col-span-5 white-sheet flex flex-col items-center justify-center">
@@ -620,7 +623,7 @@
                   <strong>شرح مبسط:</strong> المربع الصغير (<span class="mono">+</span>) في زاوية الخلية عامل زي ختم ذكي! لو كتبت <span class="mono">Jan</span> وسحبته، هيكمل لوحده <span class="mono">Feb, Mar, Apr</span> — وتقدر بعد السحب تختار يكرر الرقم ولا يكمل التسلسل ولا ينسخ الألوان بس!
                 </div>
                 <div class="practical-idea" data-i18n="ex1AfWork">
-                  <strong>تطبيق في الشركات:</strong> سحب معادلة هامش الربح على 5,000 صف مع اختيار <strong>Fill Without Formatting</strong> يحفظ تلوين الصفوف الزوجية والفردية في الجدول دون تخريب تصميم التقرير.
+                  <strong>تطبيق في الشركات:</strong> سحب معادلة هامش الربح على 5,000 صف ثم الضغط على أيقونة الخيارات الصغيرة أسفل يمين التحديد واختيار <strong>Fill Without Formatting</strong> يحفظ تلوين الصفوف الزوجية والفردية دون تخريب التصميم. <strong>ملاحظة:</strong> لـ <span class="mono">Ctrl + D</span>، ظلّل الخلية الأصلية مع الخلايا الفارغة تحتها أولاً لنسخ نفس القيمة/المعادلة لأسفل.
                 </div>
               </div>
               <div class="shortcut-pair">
@@ -667,14 +670,14 @@
                   <strong>شرح مبسط:</strong> زرار <kbd class="kbd-key">Delete</kbd> بيمسح الكلام من على السبورة بس، لكن اللون الأصفر والبرواز بيفضلوا موجودين! أما <strong>Clear All</strong> فيرجّع الخلية بيضاء جديدة كأن محدش لمسها، و <strong>Clear Formats</strong> يشيل الألوان ويسيب الأرقام زي ما هي.
                 </div>
                 <div class="practical-idea" data-i18n="ex1ClrWork">
-                  <strong>تطبيق في الشركات:</strong> عند نسخ بيانات من نظام ERP أو صفحة ويب، تأتي الخلايا محمّلة بألوان وخطوط وتنسيقات تاريخ معطلة؛ استخدام <strong>Clear Formats</strong> ينظف التصميم فوراً دون فقدان رقم واحد، و <strong>Clear Comments</strong> يزيل الملاحظات القديمة قبل الإرسال.
+                  <strong>تطبيق في الشركات:</strong> عند نسخ بيانات من نظام <strong>ERP</strong> (أنظمة إدارة موارد الشركات مثل SAP/Odoo) أو صفحة ويب، تأتي الخلايا بألوان وتنسيقات معطلة؛ استخدام <strong>Clear Formats</strong> ينظف التصميم فوراً دون فقدان رقم واحد. <strong>قاعدة Alt:</strong> اختصارات <span class="mono">Alt</span> تُضغط <strong>بالتتابع</strong> (زر تلو الآخر) وليس معاً!
                 </div>
               </div>
               <div class="shortcut-pair">
                 <div class="os-shortcut-box os-win">
                   <span class="os-label">Windows</span>
-                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>+<kbd class="kbd-key">H</kbd>+<kbd class="kbd-key">E</kbd>+<kbd class="kbd-key">A</kbd> <span>Clear All</span></div>
-                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>+<kbd class="kbd-key">H</kbd>+<kbd class="kbd-key">E</kbd>+<kbd class="kbd-key">F</kbd> <span>Clear Formats</span></div>
+                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>&rarr;<kbd class="kbd-key">H</kbd>&rarr;<kbd class="kbd-key">E</kbd>&rarr;<kbd class="kbd-key">A</kbd> <span>Clear All</span></div>
+                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>&rarr;<kbd class="kbd-key">H</kbd>&rarr;<kbd class="kbd-key">E</kbd>&rarr;<kbd class="kbd-key">F</kbd> <span>Clear Formats</span></div>
                 </div>
                 <div class="os-shortcut-box os-mac">
                   <span class="os-label">macOS</span>
@@ -709,22 +712,22 @@
                   </svg>
                 </div>
                 <div class="kid-story" data-i18n="ex1PvKid">
-                  <strong>شرح مبسط:</strong> لو نسخت معادلة عادي ونقلتها لمكان تاني ممكن تبوظ وتطلع أخطاء! لكن <strong>Paste Values</strong> بياخد «صورة ثابتة» للرقم النهائي بس (مثلاً <span class="mono">4500</span> بدل <span class="mono">=B2*B3</span>) فميتغيرش أبداً.
+                  <strong>شرح مبسط:</strong> أولاً انسخ الخلايا بـ <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">C</kbd> (أو <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">C</kbd>)، ثم استخدم <strong>Paste Values</strong> لأخذ «صورة ثابتة» للرقم النهائي بس (<span class="mono">4500</span> بدل <span class="mono">=B2*B3</span>) فميتغيرش أبداً. على Windows اضغط <span class="mono">Alt &rarr; E &rarr; S &rarr; V</span> <strong>بالتتابع</strong> وليس معاً!
                 </div>
                 <div class="practical-idea" data-i18n="ex1PvWork">
-                  <strong>تطبيق في الشركات:</strong> قبل إرسال ملف الأرباح النهائي للمديرين أو حذف أعمدة الحسابات المساعدة، يستخدم المحلل لصق القيم لتجميد النتائج ومنع أخطاء <span class="mono">#REF!</span>.
+                  <strong>تطبيق في الشركات:</strong> قبل إرسال ملف الأرباح النهائي للمديرين أو حذف أعمدة الحسابات المساعدة، يستخدم المحلل لصق القيم لتجميد النتائج ومنع أخطاء <span class="mono">#REF!</span> (الخطأ الذي يظهر عند حذف خلايا تعتمد عليها المعادلة).
                 </div>
               </div>
               <div class="shortcut-pair">
                 <div class="os-shortcut-box os-win">
                   <span class="os-label">Windows</span>
-                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>+<kbd class="kbd-key">E</kbd>+<kbd class="kbd-key">S</kbd>+<kbd class="kbd-key">V</kbd></div>
+                  <div class="kbd-combo"><kbd class="kbd-key">Alt</kbd>&rarr;<kbd class="kbd-key">E</kbd>&rarr;<kbd class="kbd-key">S</kbd>&rarr;<kbd class="kbd-key">V</kbd></div>
                   <div class="text-[0.72rem] text-[#475569] font-bold mono">then Enter (Paste Special -&gt; Values)</div>
                 </div>
                 <div class="os-shortcut-box os-mac">
                   <span class="os-label">macOS</span>
-                  <div class="kbd-combo"><kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">V</kbd></div>
-                  <div class="kbd-combo"><span class="text-[0.7rem]">or</span> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">V</kbd></div>
+                  <div class="kbd-combo"><kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">V</kbd> <span class="text-[0.68rem] text-[#475569]">(Paste Special)</span></div>
+                  <div class="kbd-combo"><span class="text-[0.7rem]">or</span> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">V</kbd> <span class="text-[0.68rem] text-[#475569]">(Direct Values)</span></div>
                 </div>
               </div>
             </div>
@@ -742,7 +745,7 @@
                   <strong>شرح مبسط:</strong> زرار واحد سحري يفتحلك غرفة الملابس الكاملة للخلية: تختار شكل الرقم (عملة أو نسبة مئوية أو تاريخ)، نوع الخط، الحدود، ولون الخلفية كلها في مكان واحد!
                 </div>
                 <div class="practical-idea" data-i18n="ex1FcWork">
-                  <strong>تطبيق في الشركات:</strong> فتح Format Cells بسرعة لتنسيق الأرقام المالية بفواصل الآلاف (<span class="mono">#,##0</span>) أو عرض التواريخ بصيغة موحدة (<span class="mono">YYYY-MM-DD</span>) في ثوانٍ.
+                  <strong>تطبيق في الشركات:</strong> فتح Format Cells بسرعة لتنسيق الأرقام المالية بفواصل الآلاف (<span class="mono">#,##0</span> فتحوّل <span class="mono">496000</span> إلى <span class="mono">496,000</span>) أو عرض التواريخ بصيغة موحدة (<span class="mono">YYYY-MM-DD</span>) في ثوانٍ.
                 </div>
               </div>
               <div class="shortcut-pair">
@@ -769,7 +772,7 @@
                   </svg>
                 </div>
                 <div class="kid-story" data-i18n="ex1F4Kid">
-                  <strong>شرح مبسط:</strong> زرار الببغاء السريع! لو لوّنت صفاً بالأصفر أو أضفت صفاً جديداً وعاوز تعمل نفس الحركة في 10 أماكن تانية، اضغط <kbd class="kbd-key">F4</kbd> (أو <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Y</kbd>) وهيقلّد آخر حركة فوراً.
+                  <strong>شرح مبسط:</strong> زرار الببغاء السريع! لو لوّنت صفاً بالأصفر أو أضفت صفاً جديداً وعاوز تكرر نفس الحركة في 10 أماكن تانية، اضغط <kbd class="kbd-key">F4</kbd> (أو <kbd class="kbd-key">Fn</kbd>+<kbd class="kbd-key">F4</kbd> على بعض اللابتوبات) خارج شريط المعادلة (لأن <span class="mono">F4</span> داخل المعادلة يثبّت الخلية بعلامة <span class="mono">$</span> — وسنتعلّمه في وحدة المعادلات). على Mac يعمل <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Y</kbd> كتكرار لآخر إجراء، أو كـ Redo مباشرة بعد Undo.
                 </div>
                 <div class="practical-idea" data-i18n="ex1F4Work">
                   <strong>تطبيق في الشركات:</strong> أثناء مراجعة جدول ميزانية به 15 صفاً شاذاً، تلوّن أول صف يدوياً ثم تضغط <span class="mono">F4</span> على باقي الصفوف فتنهي التدقيق بسرعة مضاعفة 5 مرات.
@@ -848,15 +851,15 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-2 mb-3.5">
             <button type="button" class="sim-action-btn" onclick="exSimAutoFill()">
               <span data-i18n="ex1BtnAutoFill">AutoFill Series</span>
-              <span class="sim-action-kbd" id="kbdBadgeAutoFill">Ctrl+D</span>
+              <span class="sim-action-kbd" id="kbdBadgeAutoFill">Drag (+)</span>
             </button>
             <button type="button" class="sim-action-btn" onclick="exSimPasteValues()">
               <span data-i18n="ex1BtnPasteVal">Paste Values (E3:E7)</span>
-              <span class="sim-action-kbd" id="kbdBadgePasteVal">Alt+E+S+V</span>
+              <span class="sim-action-kbd" id="kbdBadgePasteVal">Alt&rarr;E&rarr;S&rarr;V</span>
             </button>
             <button type="button" class="sim-action-btn" onclick="exSimClearFormats()">
               <span data-i18n="ex1BtnClrFmt">Clear Formats</span>
-              <span class="sim-action-kbd" id="kbdBadgeClrFmt">Alt+H+E+F</span>
+              <span class="sim-action-kbd" id="kbdBadgeClrFmt">Alt&rarr;H&rarr;E&rarr;F</span>
             </button>
             <button type="button" class="sim-action-btn" onclick="exSimClearContents()">
               <span data-i18n="ex1BtnClrCnt">Clear Contents (Del)</span>
@@ -864,7 +867,7 @@
             </button>
             <button type="button" class="sim-action-btn" onclick="exSimClearAll()">
               <span data-i18n="ex1BtnClrAll">Clear All</span>
-              <span class="sim-action-kbd" id="kbdBadgeClrAll">Alt+H+E+A</span>
+              <span class="sim-action-kbd" id="kbdBadgeClrAll">Alt&rarr;H&rarr;E&rarr;A</span>
             </button>
             <button type="button" class="sim-action-btn" id="exSimUndoBtn" onclick="exSimUndo()">
               <span data-i18n="ex1BtnUndo">Undo</span>
@@ -911,7 +914,7 @@
           <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
 
           <div class="kid-story !mt-0 mb-4" data-i18n="ex1SopKid">
-            <strong>شرح مبسط:</strong> قبل ما ترسم لوحة فنية حلوة، بتمسح الورقة وتنضفها وتسيب هامش أبيض شيك على الشمال وتكتب عنوان واضح باللون الأزرق الغامق فوق! ده بالظبط اللي بيعمله المحلل في أول 30 ثانية قبل بناء أي تقرير.
+            <strong>شرح مبسط:</strong> اختصار <strong>SOP</strong> يعني <strong>Standard Operating Procedure</strong> (إجراء عمل قياسي موحّد). قبل ما ترسم لوحة فنية حلوة، بتمسح الورقة وتسيب هامش أبيض شيك على الشمال وتكتب عنوان واضح بالأزرق الغامق فوق! ده بالظبط اللي بيعمله المحلل في أول 30 ثانية قبل بناء أي تقرير.
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
@@ -921,7 +924,7 @@
                 <span class="sop-step-num">1</span>
                 <div class="text-[0.86rem] leading-snug">
                   <div class="font-extrabold text-[#0F172A]" data-i18n="ex1SopS1H">تحديد الشيت بالكامل وتلوين الخلفية بالأبيض النقي</div>
-                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS1D">اضغط <span class="mono font-bold">Ctrl+A / Cmd+A</span> ثم املأ الخلفية بـ <strong>Pure White (#FFFFFF)</strong> لإخفاء خطوط الشبكة الرمادية المشتتة بصرياً.</div>
+                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS1D">اضغط المثلث أعلى يسار الشيت (أو <span class="mono font-bold">Ctrl+A</span> مرتين لو كنت داخل جدول)، ثم من <span class="mono font-bold">Home &rarr; Fill Color</span> اختر الأبيض <strong>Pure White (#FFFFFF)</strong> لإخفاء خطوط الشبكة الرمادية.</div>
                 </div>
               </button>
 
@@ -937,7 +940,7 @@
                 <span class="sop-step-num">3</span>
                 <div class="text-[0.86rem] leading-snug">
                   <div class="font-extrabold text-[#0F172A]" data-i18n="ex1SopS3H">تعديل عرض العمود A إلى 1.25 كهامش جانبي</div>
-                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS3D">حدد <strong>Column A</strong> واضبط عرضه إلى <span class="mono font-bold">1.25</span> ليعمل كهامش مريح للعين يفصل الجدول عن حافة الشاشة.</div>
+                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS3D">اضغط كليك يمين على حرف <strong>Column A</strong> &larr; <span class="mono font-bold">Column Width</span> واكتب <span class="mono font-bold">1.25</span> (بدل الافتراضي <span class="mono">8.43</span>) ليعمل كهامش مريح للعين.</div>
                 </div>
               </button>
 
@@ -945,7 +948,7 @@
                 <span class="sop-step-num">4</span>
                 <div class="text-[0.86rem] leading-snug">
                   <div class="font-extrabold text-[#0F172A]" data-i18n="ex1SopS4H">تنسيق العنوان الرئيسي في B2 بالأزرق الداكن</div>
-                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS4D">اكتب العنوان الرئيسي في <span class="mono font-bold">B2</span> بخط <strong>Arial Bold</strong> بحجم <strong>12 pt</strong> ولون <strong>Dark Blue (#1E3A8A)</strong>.</div>
+                  <div class="text-[#475569] mt-0.5" data-i18n="ex1SopS4D">اكتب العنوان الرئيسي في <span class="mono font-bold">B2</span> بخط <strong>Arial Bold</strong> حجم <strong>12 pt</strong> ولون <strong>Dark Blue</strong> (من <span class="mono">Font Color</span> أو الكود <span class="mono">#1E3A8A</span> في <span class="mono">More Colors &rarr; Custom</span>).</div>
                 </div>
               </button>
 
@@ -1170,8 +1173,11 @@
                 <strong class="text-[#0F172A] block mb-1" data-i18n="m1Cheat4">التغاير ومعامل الارتباط</strong>
                 <div class="eq-block"><span>s<sub>xy</sub> =</span><span class="frac"><span class="num">∑(xᵢ − x̄)(yᵢ − ȳ)</span><span class="den">n − 1</span></span></div>
                 <div class="eq-block"><span>r =</span><span class="frac"><span class="num">s<sub>xy</sub></span><span class="den">s<sub>x</sub> · s<sub>y</sub></span></span></div>
-                <div><span class="excel-pill">=COVARIANCE.S() | =CORREL()</span></div>
+                <div><span class="excel-pill">=COVARIANCE.S(X_range, Y_range) | =CORREL(X_range, Y_range)</span></div>
               </div>
+            </div>
+            <div class="mt-3 px-3 py-2 rounded-lg bg-[#F8FAFC] border border-[#CBD5E1] text-[0.76rem] text-[#334155] leading-relaxed" data-i18n="m1CheatLegend">
+              <strong>مفتاح الرموز السريع:</strong> <span class="mono">&Sigma;</span> = المجموع • <span class="mono">x<sub>i</sub>, y<sub>i</sub></span> = قيم المتغيرين • <span class="mono">x&#772;, y&#772; / &mu;</span> = متوسط العينة / المجتمع (ميو) • <span class="mono">s<sub>x</sub>, s<sub>y</sub> / &sigma;</span> = انحراف العينة / المجتمع (سيجما) • <span class="mono">L, S</span> = أكبر وأصغر قيمة • <span class="mono">k</span> = عدد الفئات • <span class="mono">f</span> = التكرار.
             </div>
           </div>
         </div>
@@ -1302,7 +1308,7 @@
                   <rect x="124" y="20" width="24" height="72" rx="3" fill="#7C3AED"/>
                 </svg>
               </div>
-              <div class="practical-idea text-start" data-i18n="m1BarIdea"><strong>تطبيق عملي:</strong> مقارنة عدد تذاكر الدعم الفني المفتوحة في كل فرع (القاهرة، الإسكندرية، المنصورة).</div>
+              <div class="practical-idea text-start" data-i18n="m1BarIdea"><strong>تطبيق عملي:</strong> مقارنة عدد تذاكر الدعم الفني المفتوحة في كل فرع (القاهرة، الإسكندرية، المنصورة). <strong>ملاحظة:</strong> الأعمدة في <strong>Bar Chart</strong> بينها فراغات لأنها فئات منفصلة، عكس <strong>Histogram</strong> المتلاصق للأرقام المتصلة.</div>
             </div>
             <div class="white-sheet text-center flex flex-col justify-between" style="border-top: 4px solid #DC2626;">
               <div>
@@ -1324,11 +1330,12 @@
             <div class="white-sheet">
               <h4 class="font-black text-[#0F172A] text-[1rem] mb-1.5" data-i18n="m1HistH">4. المدرج التكراري <span class="h-sub-pill">Histogram &amp; Intervals</span></h4>
               <div class="eq-block"><span>W =</span><span class="frac"><span class="num">L − S</span><span class="den">k</span></span><span>| Rel Freq =</span><span class="frac"><span class="num">f</span><span class="den">∑f</span></span></div>
-              <div class="practical-idea" data-i18n="m1HistIdea"><strong>تطبيق عملي:</strong> تقسيم أعمار 10,000 مستخدم (18-68 سنة) إلى 5 فئات بعرض 10 سنوات لتحديد الفئة الأكثر شراءً.</div>
+              <div class="practical-idea" data-i18n="m1HistIdea"><strong>تطبيق عملي:</strong> تقسيم أعمار 10,000 مستخدم (من <span class="mono">S = 18</span> إلى <span class="mono">L = 68</span>) على <span class="mono">k = 5</span> فئات &larr; عرض الفئة <span class="mono">W = (68 &minus; 18) / 5 = 10</span> سنوات؛ وإذا ضمّت فئة <span class="mono">f = 2,000</span> مستخدم فالتكرار النسبي <span class="mono">Rel Freq = 2,000 / 10,000 = 20%</span>.</div>
               <div class="excel-pill">=FREQUENCY(Data_Array, Bins_Array)</div>
             </div>
             <div class="white-sheet">
               <h4 class="font-black text-[#6D28D9] text-[1rem] mb-1.5" data-i18n="m1CrossH">5. الجدول المتقاطع ومخطط التشتت <span class="h-sub-pill">Crosstable &amp; Scatter</span></h4>
+              <p class="text-[0.83rem] text-[#334155] mb-2 leading-relaxed" data-i18n="m1CrossDesc"><strong>الجدول المتقاطع (Crosstable):</strong> يعرض تقاطع متغيرين فئويين معاً (مثل نوع الباقة &times; المدينة) لمعرفة أي توليفة تحقق أكبر عدد أو مبيعات بلمحة واحدة.</p>
               <div class="table-responsive">
                 <table class="calc-table">
                   <thead><tr><th class="text-start">Plan / City</th><th>Cairo</th><th>Alex</th><th>Total</th></tr></thead>
@@ -1339,6 +1346,7 @@
                   </tbody>
                 </table>
               </div>
+              <div class="practical-idea mt-3" data-i18n="m1ScatterIdea"><strong>مخطط التشتت (Scatter Plot):</strong> يعرض نقطتين رقميتين معاً على محوري <span class="mono">X</span> و <span class="mono">Y</span> لاكتشاف العلاقة بينهما فوراً — مثل رسم الإنفاق الإعلاني مقابل المبيعات أو وقت الانتظار مقابل رضا العملاء.</div>
             </div>
           </div>
         </div>
@@ -1354,6 +1362,17 @@
         </div>
         <div class="notebook-card">
           <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <div class="white-sheet mb-4" style="border-inline-start: 5px solid #2563EB;">
+            <h4 class="font-black text-[#1D4ED8] text-[0.98rem]" data-i18n="m1CenterSkewH">مقاييس النزعة المركزية (Mean / Median / Mode) والالتواء (Skewness)</h4>
+            <p class="text-[0.86rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="m1CenterSkewDesc">
+              <strong>المتوسط (Mean &bull; x&#772;):</strong> مجموع القيم مقسوماً على عددها (<span class="mono">&Sigma;</span> تعني المجموع، و<span class="mono">x<sub>i</sub></span> كل قيمة). <strong>الوسيط (Median):</strong> القيمة الوسطى <em>بعد ترتيب البيانات تصاعدياً أولاً</em> (إذا كان <span class="mono">n</span> زوجياً نأخذ متوسط القيمتين الوسطيين). <strong>المنوال (Mode):</strong> القيمة الأكثر تكراراً.
+            </p>
+            <div class="kid-story" data-i18n="m1CenterSkewKid">
+              <strong>متى أختار الوسيط بدل المتوسط؟</strong> عندما توجد <strong>قيم شاذة (Outliers)</strong> أو <strong>التواء (Skewness)</strong> — مثل رواتب شركة فيها 9 موظفين بـ 10 آلاف ومدير واحد بـ 500 ألف! المتوسط ينسحب للأعلى (التواء لليمين <strong>Right-Skewed</strong>)، بينما يبقى <strong>الوسيط</strong> معبّراً بصدق عن الموظف العادي.
+            </div>
+          </div>
+
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="white-sheet">
               <div class="flex justify-between items-center flex-wrap gap-2 mb-1">
@@ -1369,13 +1388,19 @@
               <div class="mt-3 p-2.5 rounded-lg bg-[#F0FDFA] border border-[#99F6E4] font-extrabold text-[#0F766E] text-sm mono" aria-live="polite">
                 s² = <span id="varSampleOut">2.50</span> | s = <span id="stdSampleOut">1.58</span> | CV = <span id="cvOut">15.8%</span>
               </div>
+              <div class="kid-story" data-i18n="m1DispWhy">
+                <strong>لماذا هذه الخطوات؟</strong> (1) نربّع <span class="mono">(x<sub>i</sub> &minus; x&#772;)&sup2;</span> حتى لا تلغي الفروق الموجبة والسالبة بعضها إلى صفر. (2) نقسم على <span class="mono">n &minus; 1</span> في العينة لتجنّب تقليل التباين الحقيقي للمجتمع. (3) نأخذ الجذر <span class="mono">s = &radic;s&sup2;</span> للعودة لوحدة القياس الأصلية. (4) نقسم على المتوسط في <strong>CV</strong> للمقارنة العادلة بين مجموعات بمتوسطات أو عملات مختلفة.
+              </div>
             </div>
 
             <div id="m1-cov-corr" class="white-sheet">
               <h4 class="text-[#0F766E] font-black text-[1rem] mb-1.5" data-i18n="m1CovCorrH">التغاير ومعامل الارتباط <span class="h-sub-pill">Covariance &amp; Correlation</span></h4>
               <div class="eq-block"><span>r =</span><span class="frac"><span class="num">s<sub>xy</sub></span><span class="den">s<sub>x</sub> · s<sub>y</sub></span></span><span>(−1 ≤ r ≤ +1)</span></div>
+              <p class="text-[0.85rem] text-[#334155] mt-2 leading-relaxed" data-i18n="m1CorrScale">
+                <strong>التغاير (<span class="mono">s<sub>xy</sub></span>):</strong> نضرب <span class="mono">(x<sub>i</sub> &minus; x&#772;)(y<sub>i</sub> &minus; y&#772;)</span> فيكون موجباً عند الطردية وسالباً عند العكسية، لكن رقمه يعتمد على وحدة القياس؛ لذا نقسمه على <span class="mono">s<sub>x</sub> &middot; s<sub>y</sub></span> (مثلاً <span class="mono">s<sub>xy</sub> = +40</span> و<span class="mono">s<sub>x</sub> = 5, s<sub>y</sub> = 10</span> &larr; <span class="mono">r = 40 / 50 = +0.80</span> علاقة طردية قوية) لينحصر بين <span class="mono">&minus;1</span> و <span class="mono">+1</span>.
+              </p>
               <div class="practical-idea" data-i18n="m1CovCorrIdea"><strong>تطبيق عملي:</strong> الارتباط يحل مشكلة أرقام التغاير الضخمة، بينما <span class="mono">r = +0.88</span> بين المظلات والقهوة سببه هطول الأمطار (الارتباط لا يثبت السببية).</div>
-              <div class="excel-pill">=COVARIANCE.S() | =CORREL()</div>
+              <div class="excel-pill">=COVARIANCE.S(X_range, Y_range) | =CORREL(X_range, Y_range)</div>
             </div>
           </div>
         </div>
@@ -1602,10 +1627,13 @@
                 <span>N(μ, σ²) → N(0, 1)</span><span>|</span><span>Z =</span><span class="frac"><span class="num">x − μ</span><span class="den">σ</span></span>
               </div>
               <div class="kid-story" data-i18n="m2ZKid">
-                <strong>شرح مبسط:</strong> تخيل أنك جبت 18 من 20 في العلوم، وأخوك جاب 85 من 100 في الرياضة. عشان نعرف مين أشطر مقارنة بباقي فصله، بنحوّل الدرجتين لمسطرة واحدة موحدة تبدأ من الصفر في المنتصف اسمها <strong>Z-Score</strong>!
+                <strong>شرح مبسط:</strong> تخيل أنك جبت <span class="mono">18/20</span> في العلوم (ومتوسط فصلك كان <span class="mono">19/20</span>!)، وأخوك جاب <span class="mono">85/100</span> في الرياضة (ومتوسط فصله كان <span class="mono">60/100</span>!). عشان نعرف مين أشطر فعلاً مقارنة بفصله، بنحوّل الدرجتين لمسطرة موحدة اسمها <strong>Z-Score</strong>: النتيجة <span class="mono">+2.00</span> تعني أعلى من المتوسط بانحرافين معياريين، و<span class="mono">&minus;1.50</span> تعني أقل من المتوسط بـ 1.5 انحراف!
               </div>
               <div class="practical-idea" data-i18n="m2ZWork">
                 <strong>تطبيق في الشركات:</strong> مقارنة أداء موظف مبيعات في فرع القاهرة (متوسط الفرع 100 ألف) بموظف في فرع أسوان (متوسط الفرع 40 ألف) لمعرفة من يتفوق على متوسط منطقته بعدد أكبر من الانحرافات المعيارية (<span class="mono">Z</span>).
+              </div>
+              <div class="mt-2 p-2.5 rounded-lg bg-[#EFF6FF] border border-[#BFDBFE] text-[0.8rem] text-[#1E3A8A] leading-relaxed" data-i18n="m2ZBridge">
+                <strong>من Z إلى نسبة مئوية:</strong> يعني <span class="mono">N(0, 1)</span> توزيعاً قياسياً متوسطه <span class="mono">0</span> وتباينه <span class="mono">1</span>؛ لتحويل <span class="mono">Z = +2.00</span> لنسبة مئوية في Excel نكتب <span class="mono">=NORM.S.DIST(2, TRUE)</span> &larr; يعطي <span class="mono">97.7%</span> (أي أعلى من 97.7% من البيانات)، وتقع <span class="mono">95%</span> من القيم تماماً بين <span class="mono">Z = &minus;1.96</span> و <span class="mono">+1.96</span>!
               </div>
               <div class="excel-pill">=STANDARDIZE(x, mean, standard_dev)</div>
             </div>
@@ -1656,10 +1684,10 @@
             <div class="white-sheet" style="border-top: 4px solid #0F766E;">
               <h4 class="font-black text-[#0F766E] text-[1rem]" data-i18n="m2CltH">1. نظرية النهاية المركزية <span class="h-sub-pill">Central Limit Theorem</span></h4>
               <div class="kid-story" data-i18n="m2CltKid">
-                <strong>شرح مبسط:</strong> لو سألت 3 أطفال بس عن مصروفهم ممكن يطلع رقم شاذ، لكن لو سألت مجموعات كل مجموعة فيها 40 طالب (n ≥ 30)، متوسطات المجموعات هترسم شكل الجرس حول الرقم الحقيقي للمدرسة كلها!
+                <strong>شرح مبسط:</strong> لو سألت 3 أطفال بس عن مصروفهم ممكن يطلع رقم شاذ، لكن لو سألت مجموعات كل مجموعة فيها 40 طالب (<span class="mono">n &ge; 30</span>)، <strong>متوسطات المجموعات</strong> (وليس البيانات الفردية نفسها!) هترسم شكل الجرس حول الرقم الحقيقي للمدرسة كلها!
               </div>
               <div class="practical-idea" data-i18n="m2CltWork">
-                <strong>تطبيق في الشركات:</strong> فواتير التجارة الإلكترونية ملتوية لليمين، لكن بفضل CLT تتوزع متوسطات العينات الكبيرة طبيعياً حول متوسط المجتمع μ.
+                <strong>تطبيق في الشركات:</strong> فواتير التجارة الإلكترونية ملتوية لليمين (<strong>Right-Skewed</strong> بسبب قلة من الطلبات الضخمة)، لكن بفضل CLT تتوزع متوسطات العينات الكبيرة طبيعياً حول متوسط المجتمع <span class="mono">&mu;</span>.
               </div>
             </div>
 
@@ -1668,6 +1696,9 @@
                 <h4 class="font-black text-[#6D28D9] text-[1rem]" data-i18n="m2SeH">2. الخطأ المعياري <span class="h-sub-pill">Standard Error &bull; SE</span></h4>
                 <div class="eq-block !m-0"><span>SE =</span><span class="frac"><span class="num">s</span><span class="den"><span class="sqrt"><span>√</span><span class="sqrt-body">n</span></span></span></span></div>
               </div>
+              <p class="text-[0.84rem] text-[#334155] mt-2 leading-relaxed" data-i18n="m2SeDesc">
+                <strong>الفرق بين <span class="mono">s</span> و <span class="mono">SE</span>:</strong> الانحراف <span class="mono">s</span> يقيس تشتت القيم الفردية عن بعضها، بينما <strong><span class="mono">SE</span></strong> يقيس مقدار تذبذب <em>متوسط العينة</em> لو أعدنا السحب أكثر من مرة (ويصغر كلما زاد <span class="mono">n</span>). نستخدم <span class="mono">&sigma;/&radic;n</span> إذا كان انحراف المجتمع معروفاً، و<span class="mono">s/&radic;n</span> إذا قدرناه من العينة.
+              </p>
               <div class="sim-box mt-3">
                 <div class="flex justify-between text-sm font-extrabold text-[#0F172A]">
                   <label for="seSlider">Sample Size (n) [s = 20]:</label>
@@ -1687,19 +1718,21 @@
               <h4 class="text-[#1D4ED8] font-black text-[1rem]" data-i18n="m2PtH">3. التقدير بنقطة وفترة الثقة <span class="h-sub-pill">Point vs. CI</span></h4>
               <div class="eq-block mt-1.5"><span>CI = x̄ ± Z<sub>α/2</sub> ·</span><span class="frac"><span class="num">σ</span><span class="den"><span class="sqrt"><span>√</span><span class="sqrt-body">n</span></span></span></span></div>
               <div class="kid-story" data-i18n="m2PtKid">
-                <strong>شرح مبسط:</strong> التقدير بنقطة كأنك بتصطاد سمكة برمح واحد رفيع (رقم واحد)، أما فترة الثقة فهي <strong>شبكة صيد واسعة</strong> (من حد أدنى لحد أقصى) تضمن إنك تصطاد القيمة الحقيقية بثقة 95%!
+                <strong>شرح مبسط:</strong> التقدير بنقطة كأنك بتصطاد سمكة برمح واحد رفيع (رقم واحد)، أما فترة الثقة فهي <strong>شبكة صيد واسعة</strong> تمنحك ثقة 95% أن شبكتك ستلتقط القيمة الحقيقية! عند ثقة <span class="mono">95%</span> يكون هامش الخطأ <span class="mono">&alpha; = 0.05</span> و <span class="mono">Z<sub>&alpha;/2</sub> = 1.96</span> (سنشرحها بالتفصيل في الوحدة الثالثة).
               </div>
+              <div class="practical-idea" data-i18n="m2PtExcelNote"><strong>مثال سريع وتنبيه Excel:</strong> لو <span class="mono">x&#772; = 100</span>، <span class="mono">&sigma; = 20</span>، <span class="mono">n = 25</span> &larr; <span class="mono">ME = 1.96 &times; (20 / &radic;25) = 7.84</span> فتصبح <span class="mono">95% CI = [92.16 , 107.84]</span>. لاحظ أن <span class="mono">=CONFIDENCE.NORM(0.05, 20, 25)</span> تُرجع <strong><span class="mono">7.84</span> (هامش الخطأ فقط)</strong> ثم تطرحه وتجمعه مع <span class="mono">x&#772;</span>!</div>
               <div class="excel-pill">=CONFIDENCE.NORM(0.05, sigma, n)</div>
             </div>
 
             <div class="white-sheet" style="border-inline-start: 5px solid #D97706;">
               <h4 class="text-[#B45309] font-black text-[1rem]" data-i18n="m2PropH">4. شروط المقدِّر الجيد: Unbiased &amp; Efficient</h4>
               <p class="text-[0.88rem] text-[#334155] mt-2 leading-relaxed" data-i18n="m2PropD">
+                <strong>المقدِّر (Estimator):</strong> هو الصيغة التي نحسبها من العينة لتقدير قيمة المجتمع (مثل <span class="mono">x&#772;</span> لتقدير <span class="mono">&mu;</span>).<br>
                 <strong>غير متحيز (Unbiased):</strong> متوسط التقديرات يصيب مركز الهدف الحقيقي دون انحراف.<br>
                 <strong>كفء (Efficient):</strong> يمتلك أقل تباين (Variance) وأقل خطأ معياري بين كل المقدرات.
               </p>
               <div class="practical-idea" data-i18n="m2PropWork">
-                <strong>تطبيق عملي:</strong> عند تقدير متوسط إنفاق العملاء في توزيع طبيعي، يكون المتوسط الحسابي (x̄) أكثر كفاءة وأقل تبايناً من الوسيط.
+                <strong>تطبيق عملي:</strong> في التوزيع الطبيعي المتماثل يتساوى المتوسط والوسيط نظرياً، لكن المتوسط الحسابي (<span class="mono">x&#772;</span>) أكثر كفاءة لأن تذبذبه أقل من عينة لأخرى.
               </div>
             </div>
           </div>
@@ -1856,7 +1889,7 @@
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
           <div class="mono text-xs font-extrabold text-[var(--brand-teal)] mb-1">3. SHRINKING WIDTH?</div>
-          <div class="text-[0.84rem] text-[var(--text-secondary)] font-semibold leading-snug" data-i18n="m3Quick3">لتضييق النطاق: زوّد <span class="mono">n</span>، أو تقل <span class="mono">&sigma;/s</span>، أو خفّض <span class="mono">Confidence Level</span>.</div>
+          <div class="text-[0.84rem] text-[var(--text-secondary)] font-semibold leading-snug" data-i18n="m3Quick3">لتضييق النطاق: زوّد <span class="mono">n</span>، أو يكون التشتت <span class="mono">&sigma;/s</span> أصغر، أو خفّض <span class="mono">Confidence Level</span>.</div>
         </div>
         <div class="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)]">
           <div class="mono text-xs font-extrabold text-[var(--brand-teal)] mb-1">4. TWO MEANS?</div>
@@ -1883,7 +1916,7 @@
                 <strong>القاعدة في سطر واحد:</strong> نبدأ بمتوسط العينة <span class="mono">x&#772;</span> في النص، نطرح <span class="mono">ME</span> للحد الأدنى (<span class="mono">Lower Bound</span>)، ونجمع <span class="mono">ME</span> للحد الأقصى (<span class="mono">Upper Bound</span>).
               </div>
               <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="m3AnatLineDesc">
-                تُسمّى القيمة التي نطرحها ونضيفها حول متوسط العينة <span class="mono">Margin of Error (ME)</span>، وتكوّن مع <span class="mono">Point Estimate (PE)</span> الحدين العلميين للفترة: الحد الأدنى (<span class="mono">Lower Bound</span>) والحد الأقصى (<span class="mono">Upper Bound</span>).
+                تُسمّى القيمة التي نطرحها ونضيفها حول متوسط العينة <span class="mono">Margin of Error (ME = RF &times; SE)</span>، حيث <strong><span class="mono">RF</span> (Reliability Factor / معامل الموثوقية)</strong> هو ببساطة القيمة الحرجة <span class="mono">Z</span> أو <span class="mono">t</span>، وتكوّن مع <span class="mono">Point Estimate (PE)</span> الحد الأدنى (<span class="mono">Lower Bound</span>) والحد الأقصى (<span class="mono">Upper Bound</span>).
               </p>
 
               <div class="m3-svg-frame">
@@ -2242,10 +2275,10 @@
               <div>
                 <h4 class="font-black text-[#6D28D9] text-[1.02rem]" data-i18n="m3TH">لماذا ننتقل من <span class="mono">Z</span> إلى <span class="mono">t-Student Distribution</span>؟</h4>
                 <div class="rule-one-liner" data-i18n="m3TRule">
-                  <strong>القاعدة في سطر واحد:</strong> لو <span class="mono">&sigma;</span> مجهول ومعاك انحراف العينة <span class="mono">s</span> بس &rarr; استبدل <span class="mono">Z</span> بـ <span class="mono">t-Student</span> مع <span class="mono">df = n &minus; 1</span>.
+                  <strong>القاعدة في سطر واحد:</strong> لو <span class="mono">&sigma;</span> مجهول ومعاك انحراف العينة <span class="mono">s</span> بس &rarr; استبدل <span class="mono">Z</span> بـ <span class="mono">t-Student</span> مع <strong>درجات الحرية</strong> <span class="mono">df (Degrees of Freedom) = n &minus; 1</span>.
                 </div>
                 <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="m3TDesc">
-                  في واقع الشركات نادراً ما نعرف <span class="mono">&sigma;</span> الحقيقي، فنحسب <span class="mono">s</span> من العينة. ولأن <span class="mono">s</span> فيه نسبة عدم يقين، يعطينا <span class="mono">t-Student</span> <strong>أذيالاً أثقل (Heavier Tails)</strong> لتوسيع الفترة قليلاً كحماية إضافية.
+                  في واقع الشركات نادراً ما نعرف <span class="mono">&sigma;</span> الحقيقي، فنحسب <span class="mono">s</span> من العينة (ونستهلك درجة حرية واحدة لحساب <span class="mono">x&#772;</span> لذلك <span class="mono">df = n &minus; 1</span>). ولأن <span class="mono">s</span> فيه نسبة عدم يقين، يعطينا <span class="mono">t-Student</span> <strong>أذيالاً أثقل (Heavier Tails)</strong> لتوسيع الفترة قليلاً كحماية إضافية.
                 </p>
 
                 <div class="mt-2.5 flex flex-wrap items-center gap-2">
@@ -2258,7 +2291,7 @@
 
                 <div class="mt-2.5 p-3 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[0.83rem] text-[#1E293B]" data-i18n="m3TEx">
                   <strong>مثال سهل خطوة بخطوة:</strong> عينة <span class="mono">n = 16</span> عميلاً بمتوسط <span class="mono">x&#772; = $85</span> وانحراف العينة <span class="mono">s = $12</span> (<span class="mono">&sigma;</span> مجهول):<br>
-                  1) <span class="mono">df = 16 &minus; 1 = 15</span> &rarr; عند <span class="mono">95% CI</span>: <span class="mono">t<sub>15, 0.025</sub> = 2.131</span> (أكبر من <span class="mono">1.96</span>)<br>
+                  1) <span class="mono">df = 16 &minus; 1 = 15</span> &rarr; عند <span class="mono">95% CI</span>: <span class="mono">t<sub>15, 0.025</sub> = 2.131</span> (نجلبها من Excel بـ <span class="mono">=T.INV.2T(0.05, 15)</span>)<br>
                   2) <span class="mono">SE = 12 / &radic;16 = $3.00</span> &rarr; <span class="mono">ME = 2.131 &times; 3 = $6.39</span><br>
                   3) <span class="mono">Lower = $78.61</span> | <span class="mono">Upper = $91.39</span>
                 </div>
@@ -2415,6 +2448,10 @@
                   <div id="m3TmSvg" class="m3-svg-frame !mt-0"></div>
                 </div>
               </div>
+              <div class="rule-one-liner mt-4" data-i18n="m3ZeroRule">
+                <strong>قاعدة الصفر لاتخاذ القرار (Zero Rule) + مثال عملي سريع:</strong> إذا كانت فترة الثقة للفرق <strong>لا تحتوي على الصفر</strong> فهناك فرق حقيقي؛ وإذا <strong>شملت الصفر</strong> فالفرق غير حاسم!<br>
+                <strong>مثال:</strong> متوسط المبيعات للتصميم الجديد <span class="mono">x&#772;<sub>1</sub> = $54</span> مقابل القديم <span class="mono">x&#772;<sub>2</sub> = $48</span> &larr; الفرق <span class="mono">+$6.00</span> ومع <span class="mono">ME = $2.40</span> تصبح <span class="mono">95% CI = [+$3.60 , +$8.40]</span> (لا تشمل الصفر &larr; التصميم الجديد يرفع الإيرادات فعلياً!).
+              </div>
             </div>
           </div>
         </div>
@@ -2439,7 +2476,7 @@
                   <svg class="w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/>
                   </svg>
-                  <span data-i18n="m3SimCtrlH">جرّب عناصر <span class="mono">Margin of Error</span> الأربعة</span>
+                  <span data-i18n="m3SimCtrlH">جرّب عناصر فترة الثقة الأربعة (المركز <span class="mono">x&#772;</span> + عناصر <span class="mono">ME</span> الثلاثة)</span>
                 </h4>
 
                 <!-- Toggle Known Variance (Z) vs Unknown Variance (t-Student) -->
@@ -2748,13 +2785,12 @@
               <div>
                 <h3 class="text-[#0F766E] text-[1.06rem] font-extrabold" data-i18n="sql1IntroH">Structured Query Language (SQL) ولماذا تنطبق مهاراتها على كل المحركات؟</h3>
                 <p class="text-[0.9rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1IntroDesc">
-                  <strong><bdi dir="ltr">SQL (Structured Query Language)</bdi></strong> هي اللغة القياسية المصممة للاستعلام (<bdi dir="ltr">Querying</bdi>) عن قواعد البيانات العلائقية وإدارتها. سواء كانت شركتك تستخدم <bdi dir="ltr">MySQL</bdi> أو <bdi dir="ltr">Oracle</bdi> أو <bdi dir="ltr">PostgreSQL</bdi> أو <bdi dir="ltr">SQL Server</bdi> حسب طبيعة العمل، فإن فهم <strong>المفاهيم العلائقية الأساسية</strong> يجعلك تنتقل بين أي منصة منها بسهولة تامة.
+                  <strong><bdi dir="ltr">SQL (Structured Query Language)</bdi></strong> هي اللغة القياسية للاستعلام (<bdi dir="ltr">Querying</bdi>) عن قواعد البيانات العلائقية وإدارتها عبر أنظمة <strong><bdi dir="ltr">RDBMS</bdi></strong> (<bdi dir="ltr">Relational Database Management System</bdi> — مثل <bdi dir="ltr">MySQL</bdi> و<bdi dir="ltr">Oracle</bdi> و<bdi dir="ltr">PostgreSQL</bdi> و<bdi dir="ltr">SQL Server</bdi>). فهم <strong>المفاهيم العلائقية الأساسية</strong> يجعلك تنتقل بين أي برنامج منها بسهولة تامة.
                 </p>
                 <div class="mt-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[0.86rem] text-[#1E293B] space-y-1.5" data-i18n="sql1AnatomyList">
-                  <div><strong>• الكيان (<bdi dir="ltr">Entity</bdi>):</strong> أصغر وحدة يمكن أن تحتوي على مجموعة بيانات ذات معنى.</div>
-                  <div><strong>• الجدول (<bdi dir="ltr">Table / Database Object</bdi>):</strong> كيان بيانات أكبر مستقل بذاته (مثل جدول <bdi dir="ltr">Customers</bdi>)، وعدة جداول مترابطة تكوّن <strong>قاعدة بيانات علائقية (<bdi dir="ltr">Relational Database</bdi>)</strong>.</div>
-                  <div><strong>• الصف (<bdi dir="ltr">Row = Record = Entity Instance</bdi>):</strong> يمثل الكيان الأفقي في الجدول؛ كل صف واحد هو سجل كامل أو <strong>حالة واحدة (<bdi dir="ltr">Single Occurrence</bdi>)</strong> من ذلك الكيان.</div>
-                  <div><strong>• العمود (<bdi dir="ltr">Column = Field</bdi>):</strong> يمثل الكيان الرأسي في الجدول، ويحمل معلومة محددة وثابتة النوع لكل سجل (مثل البريد الإلكتروني أو المدينة).</div>
+                  <div><strong>• الكيان / الجدول (<bdi dir="ltr">Entity = Table / Database Object</bdi>):</strong> موضوع مستقل نخزّن بياناته في جدول واحد (مثل جدول <bdi dir="ltr">customers</bdi>)، وعدة جداول مترابطة تكوّن <strong>قاعدة بيانات علائقية (<bdi dir="ltr">Relational Database</bdi>)</strong>.</div>
+                  <div><strong>• الصف (<bdi dir="ltr">Row = Record = Entity Instance</bdi>):</strong> سجل أفقي واحد يمثل <strong>حالة واحدة (<bdi dir="ltr">Single Occurrence</bdi>)</strong> من ذلك الكيان (مثلاً بيانات العميل رقم 102 وحده).</div>
+                  <div><strong>• العمود (<bdi dir="ltr">Column = Field / Attribute</bdi>):</strong> خانة رأسية تحمل خاصية واحدة ثابتة النوع لكل سجل (مثل البريد الإلكتروني أو المدينة).</div>
                 </div>
                 <div class="kid-story" data-i18n="sql1IntroKid">
                   <strong>شرح مبسط:</strong> تخيل دولاب ملفات المدرسة: الدولاب كله هو <strong>قاعدة البيانات</strong>، وكل درج مخصص لموضوع واحد (درج الطلاب، درج الدرجات) هو <strong>Table (Entity)</strong>، وكل ورقة طالب داخل الدرج هي <strong>Row (Record / Entity Instance)</strong>، وكل خانة ثابتة في الورقة (الاسم، السن، الفصل) هي <strong>Column (Field)</strong>!
@@ -2830,17 +2866,17 @@
             <div class="white-sheet !p-4">
               <span class="mono text-[0.72rem] font-bold text-[#475569]">01 • HOW STEP-BY-STEP</span>
               <h3 class="text-[#0F172A] font-extrabold text-[0.98rem] mt-1" data-i18n="sql1Par1H">إجرائية (Procedural)</h3>
-              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par1D">تكتب خطوات التنفيذ واحدة تلو الأخرى (حلقات <bdi dir="ltr">for</bdi> وشروط <bdi dir="ltr">if</bdi>) مثل <bdi dir="ltr">C</bdi>.</p>
+              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par1D">تشرح للكمبيوتر <strong>كيف</strong> ينفّذ المهمة خطوة بخطوة (مثل وصفة طبخ مفصّلة) كما في لغة <bdi dir="ltr">C</bdi>.</p>
             </div>
             <div class="white-sheet !p-4">
               <span class="mono text-[0.72rem] font-bold text-[#475569]">02 • CLASSES &amp; OBJECTS</span>
               <h3 class="text-[#0F172A] font-extrabold text-[0.98rem] mt-1" data-i18n="sql1Par2H">كائنية التوجه (OOP)</h3>
-              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par2D">تجمع البيانات والسلوك داخل كائنات (<bdi dir="ltr">Objects</bdi>) وفئات مثل <bdi dir="ltr">Java</bdi> و <bdi dir="ltr">C#</bdi>.</p>
+              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par2D">تبني البرنامج كقوالب جاهزة (<bdi dir="ltr">Objects</bdi> مثل «عميل» أو «سيارة») لها بياناتها وأفعالها كما في <bdi dir="ltr">Java</bdi>.</p>
             </div>
             <div class="white-sheet !p-4">
               <span class="mono text-[0.72rem] font-bold text-[#475569]">03 • PURE FUNCTIONS</span>
               <h3 class="text-[#0F172A] font-extrabold text-[0.98rem] mt-1" data-i18n="sql1Par3H">وظيفية (Functional)</h3>
-              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par3D">تعتمد على دوال رياضية نقية وتحويل البيانات دون تعديل الحالة مثل <bdi dir="ltr">Haskell</bdi>.</p>
+              <p class="text-[0.83rem] text-[#475569] mt-1.5 leading-relaxed" data-i18n="sql1Par3D">تُحوّل البيانات عبر دوال رياضية متسلسلة تعطي نفس النتيجة دائماً لنفس المدخلات.</p>
             </div>
             <div class="white-sheet !p-4" style="border: 2px solid #0F766E; background: #F0FDFA;">
               <span class="mono text-[0.72rem] font-extrabold text-[#0F766E]">04 • WHAT YOU WANT (SQL)</span>
@@ -2853,7 +2889,7 @@
             <div class="lg:col-span-7 white-sheet" style="border-inline-start: 5px solid #2563EB;">
               <h3 class="text-[#1D4ED8] text-[1.02rem] font-extrabold" data-i18n="sql1OptH">كيف يعمل محرك التحسين (Query Optimizer) خلف الكواليس؟</h3>
               <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1OptDesc">
-                عندما تكتب جملة <bdi dir="ltr">SELECT</bdi> تطلب مبيعات القاهرة لعام 2026، أنت لا تكتب حلقة تمر على 10 ملايين صف. محرك قاعدة البيانات يمرر استعلامك إلى <strong><bdi dir="ltr">Query Optimizer</bdi></strong> الذي يفحص الفهارس (<bdi dir="ltr">Indexes</bdi>) وحجم الجداول ويختار أسرع خطة تنفيذ (<bdi dir="ltr">Execution Plan</bdi>) بأقل زمن واستهلاك للذاكرة.
+                عندما تكتب جملة <bdi dir="ltr">SELECT</bdi> تطلب مبيعات القاهرة لعام 2026، أنت لا تكتب خطوات تمر على 10 ملايين صف. محرك قاعدة البيانات يمرر استعلامك إلى <strong><bdi dir="ltr">Query Optimizer</bdi></strong> الذي يفحص <strong>الفهارس (<bdi dir="ltr">Indexes</bdi> — مثل فهرس الكتاب للوصول السريع للصفحة)</strong> ويختار أسرع خطة تنفيذ (<bdi dir="ltr">Execution Plan</bdi>) تلقائياً.
               </p>
               <div class="kid-story" data-i18n="sql1OptKid">
                 <strong>شرح مبسط:</strong> في المطعم أنت تقول للنادل «أريد بيتزا مارجريتا ساخنة» (<strong>Declarative</strong> — تطلب النتيجة)، ولا تدخل المطبخ لتشرح للطباخ كيف يعجن الدقيق أو يشعل الفرن (<strong>Procedural</strong>)! الشيف الخبير هنا هو الـ <strong>Optimizer</strong>.
@@ -2866,6 +2902,9 @@
 <span class="skw">SELECT</span> full_name, city
 <span class="skw">FROM</span> <span class="stbl">customers</span>
 <span class="skw">WHERE</span> city = <span class="sstr">'Cairo'</span>;</div>
+                <div class="mt-2 text-[0.76rem] text-[#475569] font-semibold" data-i18n="sql1FirstCodeNote">
+                  ملاحظة قراءة الكود: <span class="mono">--</span> تعليق للتوضيح يتجاهله المحرك • <span class="mono">'Cairo'</span> تنصيص مفرد للنصوص • <span class="mono">;</span> نهاية الأمر.
+                </div>
               </div>
               <div class="practical-idea mt-3" data-i18n="sql1OptWork">
                 <strong>تطبيق في الشركات:</strong> لهذا السبب يركّز محلل البيانات على <strong>صحة المنطق التحليلي</strong> بدلاً من خوارزميات التخزين منخفضة المستوى، بينما يتولى الـ <bdi dir="ltr">Optimizer</bdi> تسريع الاستعلام تلقائياً.
@@ -2909,6 +2948,11 @@
                 GOOD: CREATE TABLE sales_orders (qty INT);
               </div>
             </div>
+          </div>
+
+          <!-- Beginner SQL Syntax Quick Key -->
+          <div class="mb-4 p-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[0.84rem] text-[#1E3A8A] leading-relaxed" data-i18n="sql1CodeKey">
+            <strong>مفتاح سريع لقراءة كود SQL لأول مرة:</strong> <span class="mono font-bold">INT</span> = عدد صحيح • <span class="mono font-bold">VARCHAR(100)</span> = نص حتى 100 حرف • <span class="mono font-bold">'Cairo'</span> = علامات تنصيص مفردة للنصوص فقط (وليس للأرقام) • <span class="mono font-bold">--</span> = تعليق للتوضيح يتجاهله المحرك • <span class="mono font-bold">NULL</span> = قيمة مفقودة/غير معروفة (ليست صفراً ولا نصاً فارغاً). <em>(سنشرح قيود <span class="mono">PRIMARY KEY / NOT NULL / UNIQUE</span> بالتفصيل في القسم 07).</em>
           </div>
 
           <!-- 5 DDL Statements with Concrete Examples -->
@@ -2963,7 +3007,7 @@
                 <strong class="mono text-[#1E40AF] text-sm">5. TRUNCATE</strong>
                 <span class="sql-pill-tag sql-pill-ddl">Empty Table Fast</span>
               </div>
-              <p class="text-[0.83rem] text-[#475569] mt-1.5" data-i18n="sql1DdlTruncate">إفراغ جميع صفوف الجدول دفعة واحدة بسرعة فائقة مع <strong>الإبقاء على هيكل الجدول والأعمدة فارغاً</strong> وجاهزاً للاستخدام من جديد (وإعادة تصفير العداد التلقائي).</p>
+              <p class="text-[0.83rem] text-[#475569] mt-1.5" data-i18n="sql1DdlTruncate">إفراغ جميع صفوف الجدول دفعة واحدة بسرعة فائقة مع <strong>الإبقاء على هيكل الجدول والأعمدة فارغاً</strong> وجاهزاً للاستخدام من جديد (مع إعادة تصفير عداد الترقيم التلقائي مثل 1, 2, 3).</p>
               <div class="sql-code-box"><span class="skw">TRUNCATE TABLE</span> <span class="stbl">daily_staging_sales</span>;</div>
             </div>
           </div>
@@ -2987,7 +3031,7 @@
               <h3 class="text-[#0F766E] text-[1.04rem] font-extrabold" data-i18n="sql1DmlH">1. لغة معالجة البيانات — DML (Data Manipulation Language)</h3>
               <span class="sql-pill-tag sql-pill-dml">SELECT • INSERT • UPDATE • DELETE</span>
             </div>
-            <p class="text-[0.88rem] text-[#334155] mt-1.5" data-i18n="sql1DmlDesc">تتعامل مباشرة مع <strong>الصفوف والبيانات داخل الجداول</strong>: قراءة، إضافة، تعديل، أو حذف سجلات محددة.</p>
+            <p class="text-[0.88rem] text-[#334155] mt-1.5" data-i18n="sql1DmlDesc">تتعامل مباشرة مع <strong>الصفوف والبيانات داخل الجداول</strong>: قراءة، إضافة، تعديل، أو حذف سجلات محددة. <strong>تحذير ذهبي:</strong> نسيان شرط <span class="mono font-bold">WHERE</span> مع <span class="mono">UPDATE</span> أو <span class="mono">DELETE</span> يعدّل أو يحذف <strong>جميع صفوف الجدول بالكامل!</strong></p>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 mt-3">
               <div>
                 <div class="mono text-xs font-bold text-[#0F766E]">SELECT &amp; INSERT</div>
@@ -3025,7 +3069,7 @@
                     <td class="mono font-bold text-[#0F766E]">DELETE</td>
                     <td><span class="sql-pill-tag sql-pill-dml">DML</span></td>
                     <td data-i18n="sql1DelRow1">يحذف صفوفاً محددة (صفاً بصف) مع بقاء الجدول سليماً.</td>
-                    <td data-i18n="sql1DelRow1b">يدعم <bdi dir="ltr">WHERE</bdi> ويمكن التراجع عنه بـ <bdi dir="ltr">ROLLBACK</bdi> قبل الـ <bdi dir="ltr">COMMIT</bdi>.</td>
+                    <td data-i18n="sql1DelRow1b">يدعم <bdi dir="ltr">WHERE</bdi> ويمكن التراجع عنه بـ <bdi dir="ltr">ROLLBACK</bdi> قبل الـ <bdi dir="ltr">COMMIT</bdi> (راجع قسم <bdi dir="ltr">TCL</bdi> أدناه).</td>
                   </tr>
                   <tr>
                     <td class="mono font-bold text-[#1E40AF]">TRUNCATE</td>
@@ -3048,11 +3092,11 @@
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="white-sheet" style="border-inline-start: 5px solid #D97706;">
               <div class="flex items-center justify-between flex-wrap gap-2">
-                <h3 class="text-[#92400E] text-[1.02rem] font-extrabold" data-i18n="sql1DclH">2. لغة التحكم في الصلاحيات — DCL</h3>
+                <h3 class="text-[#92400E] text-[1.02rem] font-extrabold" data-i18n="sql1DclH">2. لغة التحكم في الصلاحيات — DCL (Data Control Language)</h3>
                 <span class="sql-pill-tag sql-pill-dcl">GRANT • REVOKE</span>
               </div>
               <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1DclDesc">
-                تتحكم في <strong>حقوق المستخدمين (<bdi dir="ltr">User Privileges</bdi>)</strong> ومن يحق له القراءة أو التعديل على كل جدول؛ ويستخدمها غالباً <strong>مديرو قواعد البيانات (<bdi dir="ltr">Database Administrators / DBAs</bdi>)</strong> لحماية البيانات الحساسة.
+                تتحكم في <strong>حقوق المستخدمين (<bdi dir="ltr">User Privileges</bdi>)</strong> ومن يحق له القراءة أو التعديل؛ ويستخدمها غالباً <strong>مديرو قواعد البيانات (<bdi dir="ltr">DBAs</bdi>)</strong>. في المثال أدناه: <span class="mono">sales.orders</span> تعني <span class="mono">قاعدة_البيانات.الجدول</span>، و<span class="mono">'analyst_sara'@'localhost'</span> تعني اسم المستخدم ومكان اتصاله.
               </p>
               <div class="sql-code-box"><span class="scom">-- Grant read-only permission to an analyst</span>
 <span class="skw">GRANT SELECT ON</span> <span class="stbl">sales.orders</span>
@@ -3065,19 +3109,22 @@
 
             <div class="white-sheet" style="border-inline-start: 5px solid #7C3AED;">
               <div class="flex items-center justify-between flex-wrap gap-2">
-                <h3 class="text-[#5B21B6] text-[1.02rem] font-extrabold" data-i18n="sql1TclH">3. لغة التحكم في المعاملات — TCL</h3>
+                <h3 class="text-[#5B21B6] text-[1.02rem] font-extrabold" data-i18n="sql1TclH">3. لغة التحكم في المعاملات — TCL (Transaction Control Language)</h3>
                 <span class="sql-pill-tag sql-pill-tcl">COMMIT • ROLLBACK</span>
               </div>
               <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1TclDesc">
-                تحفظ أو تلغي تغييرات <bdi dir="ltr">DML</bdi> كوحدة واحدة متكاملة (<bdi dir="ltr">Transaction</bdi>): أمر <strong><bdi dir="ltr">COMMIT</bdi></strong> يثبّت التغييرات نهائياً في قاعدة البيانات، وأمر <strong><bdi dir="ltr">ROLLBACK</bdi></strong> يتراجع عن التغييرات غير المثبّتة عند حدوث خطأ!
+                تجمع التعديلات في عملية واحدة متكاملة (<bdi dir="ltr">Transaction</bdi> — مثل تحويل بنكي يخصم من حساب ويضيف لآخر): أمر <strong><bdi dir="ltr">COMMIT</bdi></strong> يحفظها نهائياً، أما <strong><bdi dir="ltr">ROLLBACK</bdi></strong> فيلغي كل الخطوات إذا حدث خطأ <em>قبل</em> تنفيذ <bdi dir="ltr">COMMIT</bdi> (بعد <bdi dir="ltr">COMMIT</bdi> لا يمكن التراجع!).
               </p>
-              <div class="sql-code-box"><span class="skw">START TRANSACTION</span>;
+              <div class="sql-code-box"><span class="scom">-- Case A: Success -> save permanently</span>
+<span class="skw">START TRANSACTION</span>;
 <span class="skw">INSERT INTO</span> <span class="stbl">orders</span> (order_id, customer_id, total)
   <span class="skw">VALUES</span> (5001, 102, 2400);
-<span class="skw">COMMIT</span>;   <span class="scom">-- Saves changes permanently</span>
+<span class="skw">COMMIT</span>;
 
-<span class="scom">-- Or undo before COMMIT if an error happened:</span>
-<span class="skw">ROLLBACK</span>; <span class="scom">-- Reverts uncommitted changes</span></div>
+<span class="scom">-- Case B: Error happened BEFORE COMMIT -> undo</span>
+<span class="skw">START TRANSACTION</span>;
+<span class="skw">DELETE FROM</span> <span class="stbl">orders</span> <span class="skw">WHERE</span> order_id = 5001;
+<span class="skw">ROLLBACK</span>;</div>
             </div>
           </div>
         </div>
@@ -3098,7 +3145,7 @@
             <div class="lg:col-span-7 white-sheet" style="border-inline-start: 5px solid #0F766E;">
               <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql1RelH">قواعد البيانات العلائقية (Relational) مقابل غير العلائقية (Non-Relational)</h3>
               <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1RelDesc">
-                تأسس النموذج العلائقي (<bdi dir="ltr">RDBMS</bdi>) على <strong>رياضيات جادة ونظرية المجموعات (<bdi dir="ltr">Set Theory &amp; Relational Algebra</bdi>)</strong>؛ تخيل كل جدول كدائرة منظمة تتقاطع مع جداول أخرى عبر مفاتيح مشتركة دون تكرار فوضوي للبيانات. لذلك تعتمد الشركات على <strong>قواعد البيانات العلائقية</strong> لكونها محكمة البنية (<bdi dir="ltr">Well-Structured</bdi>) وعالية الكفاءة، بينما تُستخدم <strong>غير العلائقية (<bdi dir="ltr">NoSQL</bdi>)</strong> للبيانات غير المهيكلة أو المرنة مثل مستندات <bdi dir="ltr">JSON</bdi> والرسوم البيانية.
+                تأسس النموذج العلائقي على <strong>نظرية المجموعات (<bdi dir="ltr">Set Theory &amp; Relational Algebra</bdi>)</strong>؛ تخيل كل جدول كدائرة منظمة تتقاطع مع جداول أخرى عبر مفاتيح مشتركة دون تكرار فوضوي. لذلك تعتمد الشركات على <strong>قواعد البيانات العلائقية (<bdi dir="ltr">RDBMS</bdi>)</strong> لكونها محكمة البنية وكفؤة، بينما تُستخدم <strong>غير العلائقية (<bdi dir="ltr">NoSQL</bdi>)</strong> للبيانات المرنة مثل مستندات <bdi dir="ltr">JSON</bdi> (ملفات نصية مرنة لتطبيقات الويب) و<strong>قواعد البيانات الشبكية/العقدية (<bdi dir="ltr">Graph Databases</bdi> مثل شبكة الأصدقاء)</strong>.
               </p>
               <div class="practical-idea" data-i18n="sql1RelWork">
                 <strong>لماذا العلائقية هي العمود الفقري للشركات؟</strong> لأن فصل «العملاء» في جدول و«الطلبات» في جدول مرتبط به يمنع تكرار عنوان العميل في 500 فاتورة، ويضمن تحديثه من مكان واحد بدقة مطلقة.
@@ -3139,7 +3186,7 @@
                   <tr>
                     <td class="font-bold text-[#0F172A]" data-i18n="sql1VsR1a">التنسيق والحسابات (Formatting &amp; Calculations)</td>
                     <td data-i18n="sql1VsR1b">مصممة للتنسيق البصري، الألوان، والعمليات الحسابية السريعة خلية بخلية (<bdi dir="ltr">Cell Formulas</bdi>).</td>
-                    <td data-i18n="sql1VsR1c">تركّز على التخزين المنظم والاستعلامات المجموعية (<bdi dir="ltr">Set-Based Queries</bdi>) بدون تزيين خلايا.</td>
+                    <td data-i18n="sql1VsR1c">تركّز على التخزين المنظم والاستعلامات المجموعية (<bdi dir="ltr">Set-Based Queries</bdi> — معالجة آلاف الصفوف كمجموعة دفعة واحدة) بدون تزيين خلايا.</td>
                   </tr>
                   <tr>
                     <td class="font-bold text-[#0F172A]" data-i18n="sql1VsR2a">تخزين أنواع مختلفة في نفس الحقل</td>
@@ -3203,6 +3250,55 @@
               <p class="text-[0.86rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql1SchemaD">الترجمة الهندسية الدقيقة للـ <bdi dir="ltr">ER Diagram</bdi>: جداول محددة، أسماء أعمدة وأنواع بيانات، <strong>تسطير (<bdi dir="ltr">Underline</bdi>) تحت كل <bdi dir="ltr">Primary Key</bdi></strong>، وخطوط ربط واضحة من كل <bdi dir="ltr">Foreign Key</bdi> إلى الـ <bdi dir="ltr">Primary Key</bdi> المقابل.</p>
             </div>
           </div>
+
+          <!-- Visual Comparison: ER Diagram vs Relational Schema -->
+          <div class="white-sheet !p-4 mt-4">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <strong class="text-[#0F172A] text-[0.9rem]" data-i18n="sql1ErVsSchemaH">مقارنة بصرية مباشرة: شكل ER Diagram مقابل Relational Schema لنفس الجدولين</strong>
+              <span class="mono text-[0.72rem] font-bold text-[#0F766E] bg-[#F0FDFA] border border-[#99F6E4] px-2 py-0.5 rounded-md">CONCEPTUAL &rarr; LOGICAL</span>
+            </div>
+            <div class="overflow-x-auto w-full">
+              <svg viewBox="0 0 720 132" direction="ltr" class="w-full min-w-[540px] h-auto" role="img" aria-label="Side-by-side comparison of ER Diagram conceptual shapes versus Relational Schema tables with underlined PK and FK link">
+                <!-- Left: ER Diagram -->
+                <rect x="8" y="8" width="328" height="116" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+                <text x="172" y="26" fill="#0F766E" font-family="IBM Plex Mono" font-size="9.5" font-weight="800" text-anchor="middle">1. ER DIAGRAM (Conceptual)</text>
+                <rect x="24" y="48" width="90" height="36" rx="6" fill="#CCFBF1" stroke="#0F766E" stroke-width="1.8"/>
+                <text x="69" y="70" fill="#115E59" font-family="IBM Plex Mono" font-size="9.5" font-weight="800" text-anchor="middle">Customer</text>
+                <polygon points="172,44 210,66 172,88 134,66" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/>
+                <text x="172" y="70" fill="#92400E" font-family="IBM Plex Mono" font-size="8.5" font-weight="800" text-anchor="middle">Places</text>
+                <rect x="230" y="48" width="90" height="36" rx="6" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.8"/>
+                <text x="275" y="70" fill="#1E3A8A" font-family="IBM Plex Mono" font-size="9.5" font-weight="800" text-anchor="middle">Order</text>
+                <line x1="114" y1="66" x2="134" y2="66" stroke="#475569" stroke-width="1.8"/>
+                <text x="124" y="59" fill="#0F172A" font-family="IBM Plex Mono" font-size="8.5" font-weight="800" text-anchor="middle">1</text>
+                <line x1="210" y1="66" x2="230" y2="66" stroke="#475569" stroke-width="1.8"/>
+                <text x="220" y="59" fill="#0F172A" font-family="IBM Plex Mono" font-size="8.5" font-weight="800" text-anchor="middle">N</text>
+                <text x="172" y="110" fill="#64748B" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">Entities + Relationship Diamond (No FK yet)</text>
+
+                <!-- Arrow between -->
+                <line x1="342" y1="66" x2="374" y2="66" stroke="#0F766E" stroke-width="2.4"/>
+                <polygon points="378,66 370,61 370,71" fill="#0F766E"/>
+
+                <!-- Right: Relational Schema -->
+                <rect x="384" y="8" width="328" height="116" rx="10" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.4"/>
+                <text x="548" y="26" fill="#1D4ED8" font-family="IBM Plex Mono" font-size="9.5" font-weight="800" text-anchor="middle">2. RELATIONAL SCHEMA (Tables &amp; Keys)</text>
+                <rect x="398" y="38" width="132" height="58" rx="6" fill="#FFFFFF" stroke="#0F766E" stroke-width="1.6"/>
+                <rect x="398" y="38" width="132" height="18" rx="5" fill="#0F172A"/>
+                <text x="464" y="50" fill="#5EEAD4" font-family="IBM Plex Mono" font-size="8.2" font-weight="800" text-anchor="middle">customers</text>
+                <text x="408" y="70" fill="#0F766E" font-family="IBM Plex Mono" font-size="8" font-weight="800" text-decoration="underline">customer_id (PK)</text>
+                <text x="408" y="86" fill="#334155" font-family="IBM Plex Mono" font-size="8">full_name</text>
+
+                <rect x="566" y="38" width="134" height="58" rx="6" fill="#FFFFFF" stroke="#2563EB" stroke-width="1.6"/>
+                <rect x="566" y="38" width="134" height="18" rx="5" fill="#0F172A"/>
+                <text x="633" y="50" fill="#93C5FD" font-family="IBM Plex Mono" font-size="8.2" font-weight="800" text-anchor="middle">orders</text>
+                <text x="576" y="70" fill="#0F766E" font-family="IBM Plex Mono" font-size="8" font-weight="800" text-decoration="underline">order_id (PK)</text>
+                <text x="576" y="86" fill="#1D4ED8" font-family="IBM Plex Mono" font-size="8" font-weight="800">customer_id (FK)</text>
+
+                <path d="M566 82 C548 82, 548 67, 533 67" fill="none" stroke="#2563EB" stroke-width="2" stroke-dasharray="3,2"/>
+                <polygon points="530,67 537,63 537,71" fill="#2563EB"/>
+                <text x="548" y="112" fill="#64748B" font-family="IBM Plex Mono" font-size="8" text-anchor="middle">Underlined PKs + Explicit FK Arrow Ready for SQL</text>
+              </svg>
+            </div>
+          </div>
           <div class="mt-3 text-center mono text-xs font-extrabold text-[#0F766E] bg-[#F0FDFA] border border-[#99F6E4] rounded-xl py-2.5 px-4">
             DATABASE MANAGEMENT = DESIGN (ER &amp; Schema) &rarr; CREATION (DDL) &rarr; MANIPULATION (DML / DCL / TCL)
           </div>
@@ -3227,7 +3323,7 @@
                 <span class="ktag ktag-pk">PK • UNDERLINED</span>
               </div>
               <p class="text-[0.85rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1PkD">
-                عمود (أو مجموعة أعمدة تكوّن أزواجاً فريدة <strong><bdi dir="ltr">Composite PK</bdi></strong>) يُعرّف كل صف في الجدول بشكل فريد تماماً. <strong>لا يقبل التكرار ولا يقبل قيماً فارغة (<bdi dir="ltr">NOT NULL</bdi>)</strong>، ويُميز دائماً في المخططات <strong>بخط تحته (<bdi dir="ltr">Underline</bdi>)</strong>.
+                عمود (أو زوج أعمدة <strong><bdi dir="ltr">Composite PK</bdi></strong>) يُعرّف كل صف بشكل فريد: <strong>لا يقبل التكرار ولا <bdi dir="ltr">NULL</bdi></strong> ويُسطّر تحته دائماً (<bdi dir="ltr">Underline</bdi>). نحتاج <bdi dir="ltr">Composite PK</bdi> عندما يتكرر رقم الطلب لعدة منتجات ويتكرر المنتج في طلبات أخرى، لكن اجتماعهما معاً <span class="mono">(order_id, product_id)</span> فريد!
               </p>
               <div class="mt-2.5 mono text-xs bg-[#F0FDFA] border border-[#99F6E4] rounded-lg p-2.5 text-[#0F172A]" dir="ltr">
                 Single: <span class="sql-col-name pk-underline">customer_id</span><br>
@@ -3241,10 +3337,11 @@
                 <span class="ktag ktag-fk">FK • LINK</span>
               </div>
               <p class="text-[0.85rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql1FkD">
-                عمود في جدول يشير ويرتبط بـ <strong><bdi dir="ltr">Primary Key</bdi></strong> في جدول آخر. وظيفته الأساسية هي <strong>تحديد العلاقة بين الجداول وليس تعريف الجدول نفسه</strong>، ويمنع إضافة سجلات يتيمة لا مرجع لها (<bdi dir="ltr">Referential Integrity</bdi>).
+                عمود يشير إلى <strong><bdi dir="ltr">Primary Key</bdi></strong> في جدول آخر ليربط بينهما (وليس لتعريف الجدول نفسه). يحمي السلامة المرجعية (<bdi dir="ltr">Referential Integrity</bdi>) فيمنع «السجلات اليتيمة» — مثل رفض إضافة طلب للعميل رقم <span class="mono">999</span> غير الموجود في جدول العملاء!
               </p>
-              <div class="mt-2.5 mono text-xs bg-[#EFF6FF] border border-[#BFDBFE] rounded-lg p-2.5 text-[#0F172A]" dir="ltr">
-                orders.<span class="sql-col-name fk-underline">customer_id</span> &rarr; customers.<span class="sql-col-name pk-underline">customer_id</span>
+              <div class="mt-2.5 mono text-xs bg-[#EFF6FF] border border-[#BFDBFE] rounded-lg p-2.5 text-[#0F172A] leading-relaxed" dir="ltr">
+                orders.<span class="sql-col-name fk-underline">customer_id</span> &rarr; customers.<span class="sql-col-name pk-underline">customer_id</span><br>
+                <span class="text-[#1D4ED8] text-[0.72rem]">FOREIGN KEY (customer_id) REFERENCES customers(customer_id)</span>
               </div>
             </div>
 
@@ -3266,7 +3363,7 @@
           <div class="white-sheet">
             <h3 class="text-[#0F172A] text-[1.02rem] font-extrabold mb-2" data-i18n="sql1CardH">أنواع العلاقات وقيود التعددية (Relationships &amp; Cardinality Constraints)</h3>
             <p class="text-[0.87rem] text-[#334155] mb-3 leading-relaxed" data-i18n="sql1CardDesc">
-              توضح <strong><bdi dir="ltr">Cardinality Constraints</bdi></strong> الحد الأدنى والأقصى لعدد السجلات التي يمكن أن يرتبط بها كل صف عبر الـ <bdi dir="ltr">Foreign Key</bdi> عند النظر إلى الـ <bdi dir="ltr">Primary Key</bdi>:
+              توضح <strong><bdi dir="ltr">Cardinality Constraints</bdi></strong> <strong>الحد الأدنى</strong> (هل العلاقة اختيارية <span class="mono">0</span> أم إجبارية <span class="mono">1</span>؟ مثل عميل جديد قد يكون لديه 0 طلبات) و<strong>الحد الأقصى</strong> (<span class="mono">1</span> أم متعدد <span class="mono">N</span>) لعدد السجلات المرتبطة عبر الـ <bdi dir="ltr">FK</bdi>:
             </p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 text-[0.84rem]">
               <div class="p-3.5 rounded-xl bg-[#F0FDFA] border border-[#99F6E4]">
@@ -3282,7 +3379,7 @@
               <div class="p-3.5 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
                 <div class="mono font-extrabold text-[#6D28D9]">M : N</div>
                 <strong class="text-[#0F172A] block mt-1" data-i18n="sql1RelMnH">متعدد إلى متعدد (Many-to-Many)</strong>
-                <p class="text-[#334155] mt-1" data-i18n="sql1RelMnD">الطلب الواحد يضم منتجات كثيرة والمنتج يظهر في طلبات كثيرة؛ تُفكك عبر <strong>جدول وسيط (<bdi dir="ltr">Bridge Table</bdi>)</strong> يحمل <bdi dir="ltr">Composite PK</bdi> ومفتاحين <bdi dir="ltr">FK</bdi>.</p>
+                <p class="text-[#334155] mt-1" data-i18n="sql1RelMnD">الطلب الواحد يضم منتجات كثيرة والمنتج يظهر في طلبات كثيرة؛ تُفكك عبر <strong>جدول وسيط (<bdi dir="ltr">Bridge Table</bdi> مثل <span class="mono">order_items</span>)</strong> يحفظ كل زوج <span class="mono">(order_id, product_id)</span> كـ <bdi dir="ltr">Composite PK</bdi> ومفتاحين <bdi dir="ltr">FK</bdi>.</p>
               </div>
             </div>
           </div>
@@ -3316,7 +3413,7 @@
           </div>
 
           <p class="text-[0.85rem] text-[#475569] mb-3" id="sqlSimHint" data-i18n="sql1SimHint">
-            اضغط على أي عمود لتغيير نوع المفتاح ومراقبة <strong>التسطير المتصل (<bdi dir="ltr">PK</bdi>)</strong> و<strong>التسطير المتقطع (<bdi dir="ltr">FK</bdi>)</strong> وشارة <strong><bdi dir="ltr">UK</bdi></strong>. فعّل زر «ربط FK &rarr; PK» ثم اختر عمود <bdi dir="ltr">FK</bdi> متبوعاً بعمود <bdi dir="ltr">PK</bdi> في جدول آخر لرسم خط العلاقة وتحديث كود SQL تلقائياً!
+            اضغط على أي عمود لتغيير نوع المفتاح ومراقبة <strong>التسطير المتصل (<bdi dir="ltr">PK</bdi>)</strong> و<strong>التسطير المتقطع (<bdi dir="ltr">FK</bdi>)</strong> وشارة <strong><bdi dir="ltr">UK</bdi></strong>. فعّل زر «ربط FK &rarr; PK» لرسم علاقة وتحديث الـ SQL تلقائياً، ثم <strong>جرّب أزرار اختبار سلامة البيانات الأربعة بالأسفل</strong> لترى أي عملية يقبلها النظام وأيها يرفضها ولماذا!
           </p>
 
           <!-- Legend -->

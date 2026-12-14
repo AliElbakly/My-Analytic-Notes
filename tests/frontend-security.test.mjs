@@ -217,3 +217,19 @@ test('Mizan animated mascot, streaming adapter, mood states, and reset button ar
   assert.equal(appJs.includes('stream: true'), true, 'Frontend must request streaming responses');
   assert.equal(appJs.includes('mizanReady:'), true, 'Mizan ready i18n key must exist');
 });
+
+test('every data-i18n key in index.html exists in both i18n.ar and i18n.en', () => {
+  const allKeys = [...new Set([...appHtml.matchAll(/data-i18n="([A-Za-z0-9_]+)"/g)].map(m => m[1]))];
+  assert.ok(allKeys.length >= 250, `Expected 250+ bilingual i18n keys, found ${allKeys.length}`);
+
+  const i18nStart = appJs.indexOf('const i18n = {');
+  const enStart = appJs.indexOf('\n  en: {', i18nStart);
+  const i18nEnd = appJs.indexOf('const treeNodes = {', enStart);
+  const arBlock = appJs.slice(i18nStart, enStart);
+  const enBlock = appJs.slice(enStart, i18nEnd);
+
+  const missingAr = allKeys.filter(k => !new RegExp(`\\b${k}:`).test(arBlock));
+  const missingEn = allKeys.filter(k => !new RegExp(`\\b${k}:`).test(enBlock));
+  assert.deepEqual(missingAr, [], `Missing Arabic i18n keys: ${missingAr.join(', ')}`);
+  assert.deepEqual(missingEn, [], `Missing English i18n keys: ${missingEn.join(', ')}`);
+});
