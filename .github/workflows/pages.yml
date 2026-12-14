@@ -27,10 +27,12 @@ jobs:
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
       - name: Stage public static files only
         run: |
-          mkdir -p _site/assets
+          mkdir -p _site/assets/css _site/assets/js
           cp index.html Data_Analytics_Notes.html .nojekyll _site/
           if [ -f assets/favicon.png ]; then cp assets/favicon.png _site/assets/; fi
           if [ -f assets/logo.png ]; then cp assets/logo.png _site/assets/; fi
+          cp -r assets/css/. _site/assets/css/
+          cp -r assets/js/. _site/assets/js/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:

@@ -36,9 +36,10 @@ jobs:
       - name: Run npm audit (moderate+)
         run: npm audit --audit-level=moderate
 
-      - name: Syntax check API and dev server
+      - name: Syntax check API, app, and dev server
         run: |
           npm run check:api
+          npm run check:app
           npm run check:dev
 
       - name: Run automated unit & security tests
@@ -71,4 +72,4 @@ jobs:
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
       - name: Run Semgrep scan
-        run: semgrep scan --config auto --error --exclude node_modules --exclude assets
+        run: semgrep scan --config auto --error --exclude node_modules --exclude assets/screenshots --exclude assets/css/tailwind.css

@@ -57,7 +57,7 @@ const SECRET_PATTERNS = [
 ];
 
 const SCAN_EXTENSIONS = new Set(['.html', '.js', '.mjs', '.cjs', '.json', '.yml', '.yaml', '.md', '.css']);
-const SKIP_DIRS = new Set(['node_modules', '.git', '.agents', '.wrangler', 'assets', '_site']);
+const SKIP_DIRS = new Set(['node_modules', '.git', '.agents', '.wrangler', 'screenshots', '_site']);
 
 function walkFiles(dir, acc = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -132,7 +132,7 @@ function tryOptionalCli(cmd, args, installHint) {
 }
 
 tryOptionalCli('gitleaks', ['detect', '--source', '.', '--no-banner'], 'winget install Gitleaks.Gitleaks');
-tryOptionalCli('semgrep', ['scan', '--config', 'auto', '--exclude', 'node_modules', '--exclude', 'assets'], 'pip install semgrep');
+tryOptionalCli('semgrep', ['scan', '--config', 'auto', '--exclude', 'node_modules', '--exclude', 'assets/screenshots', '--exclude', 'assets/css/tailwind.css'], 'pip install semgrep');
 
 console.log(`\n=== Security Summary: ${issues} error(s), ${warnings} warning(s) ===`);
 process.exit(issues > 0 ? 1 : 0);

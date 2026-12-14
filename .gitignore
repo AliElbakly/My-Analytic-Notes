@@ -1,18 +1,29 @@
 # Exclude Hashnode blog post from GitHub repository
 HASHNODE_BLOG.md
 
-# Local environment secrets (NEVER commit API keys)
+# Local environment secrets & private keys (NEVER commit API keys or certs)
 .env
 .env.*
 .env.local
 .env*.local
+!.env.example
 .dev.vars
 .dev.vars.*
 !.dev.vars.example
+*.pem
+*.key
+*.p12
+*.pfx
 
-# Node dependencies & Cloudflare Wrangler local state
+# Node dependencies, test coverage, staging output & Cloudflare Wrangler local state
 node_modules/
 .wrangler/
+_site/
+coverage/
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
 
 # OS generated files
 .DS_Store
@@ -21,10 +32,15 @@ Desktop.ini
 
 # Editor, local AI agent configs, and temporary artifacts
 .agents/
+.claude/
+.cursor/
+.gemini/
 .vscode/
+.idea/
 *.swp
 *.tmp
 *.bak
 *.log
 __pycache__/
+*.py[cod]
 design-system/

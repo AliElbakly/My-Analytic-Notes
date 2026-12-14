@@ -38,10 +38,12 @@ const BLOCKED_SEGMENTS = new Set([
   'node_modules',
   'functions',
   'scripts',
+  'src',
   'tests',
   '_site',
   'package.json',
   'package-lock.json',
+  'tailwind.config.js',
   'wrangler.jsonc',
   'wrangler.toml',
   '_headers'

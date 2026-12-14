@@ -7,30 +7,66 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
-const APP_HTML_PATH = path.join(ROOT_DIR, 'Data_Analytics_Notes.html');
-const appHtml = fs.readFileSync(APP_HTML_PATH, 'utf8');
+const APP_HTML_PATH = path.join(ROOT_DIR, 'index.html');
+const LEGACY_REDIRECT_PATH = path.join(ROOT_DIR, 'Data_Analytics_Notes.html');
+const APP_JS_PATH = path.join(ROOT_DIR, 'assets', 'js', 'app.js');
+const MAIN_CSS_PATH = path.join(ROOT_DIR, 'assets', 'css', 'main.css');
+const TAILWIND_CSS_PATH = path.join(ROOT_DIR, 'assets', 'css', 'tailwind.css');
 
-test('inline JavaScript in main HTML compiles with zero syntax errors', () => {
-  const matches = [...appHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
-  assert.ok(matches.length >= 2, 'Expected inline Tailwind config and main app scripts');
-  for (const [idx, m] of matches.entries()) {
-    assert.doesNotThrow(() => {
-      new vm.Script(m[1], { filename: `inline-script-${idx}.js` });
-    }, `Inline script #${idx} failed to compile`);
-  }
+const appHtml = fs.readFileSync(APP_HTML_PATH, 'utf8');
+const legacyRedirectHtml = fs.readFileSync(LEGACY_REDIRECT_PATH, 'utf8');
+const appJs = fs.readFileSync(APP_JS_PATH, 'utf8');
+const mainCss = fs.readFileSync(MAIN_CSS_PATH, 'utf8');
+
+test('extracted application JavaScript compiles with zero syntax errors', () => {
+  assert.doesNotThrow(() => {
+    new vm.Script(appJs, { filename: 'assets/js/app.js' });
+  }, 'assets/js/app.js failed to compile');
+});
+
+test('canonical index.html loads pre-compiled Tailwind, extracted CSS/JS, and removes Play CDN', () => {
+  assert.equal(appHtml.includes('cdn.tailwindcss.com'), false, 'Render-blocking Tailwind Play CDN must be removed');
+  assert.equal(appHtml.includes('nosemgrep'), false, 'Tailwind Play CDN nosemgrep bypass comment must be removed');
+  assert.equal(appHtml.includes('./assets/css/tailwind.css'), true, 'Pre-compiled Tailwind CSS must be linked');
+  assert.equal(appHtml.includes('./assets/css/main.css'), true, 'Extracted main.css must be linked');
+  assert.equal(appHtml.includes('./assets/js/app.js'), true, 'Extracted app.js must be linked');
+  assert.equal(fs.existsSync(TAILWIND_CSS_PATH), true, 'Pre-compiled assets/css/tailwind.css must exist');
+  assert.ok(fs.statSync(TAILWIND_CSS_PATH).size > 2000, 'Pre-compiled tailwind.css should contain compiled utilities');
+  assert.ok(mainCss.length > 5000, 'Extracted main.css should contain design tokens and component styles');
+
+  const inlineScripts = [...appHtml.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert.equal(inlineScripts.length, 0, 'Canonical index.html should not contain large inline script blocks');
+});
+
+test('legacy Data_Analytics_Notes.html redirects to canonical root while preserving URL hash', () => {
+  assert.equal(legacyRedirectHtml.includes('http-equiv="refresh"'), true);
+  assert.equal(legacyRedirectHtml.includes("window.location.replace('./' + (window.location.hash || ''))"), true);
+  assert.equal(legacyRedirectHtml.length < 4000, true, 'Legacy alias should be a lightweight redirect stub');
+});
+
+test('lazy per-module initialization avoids rendering hidden modules on boot or language switch', () => {
+  assert.equal(appJs.includes('function ensureModuleRendered(modId'), true, 'ensureModuleRendered helper must exist');
+  assert.equal(appJs.includes('ensureModuleRendered(modId);'), true, 'openModuleWorkspace must call ensureModuleRendered');
+  assert.equal(appJs.includes('ensureModuleRendered(activeModuleId);'), true, 'applyLanguage must only re-render activeModuleId');
+
+  const bootStart = appJs.indexOf('// Initial Load:');
+  assert.ok(bootStart > 0, 'Could not locate initial boot section');
+  const bootSection = appJs.slice(bootStart);
+  assert.equal(bootSection.includes("renderExam('sql1')"), false, 'Initial boot should not eagerly render hidden exams');
+  assert.equal(bootSection.includes('renderCaseTables()'), false, 'Initial boot should not eagerly render hidden module tables');
 });
 
 test('dead marked CDN script and renderMarkdownWithKatex are removed', () => {
   assert.equal(appHtml.includes('marked.umd.js'), false, 'Unused marked CDN script should be removed');
-  assert.equal(appHtml.includes('function renderMarkdownWithKatex'), false, 'Dead renderMarkdownWithKatex should be removed');
+  assert.equal(appJs.includes('function renderMarkdownWithKatex'), false, 'Dead renderMarkdownWithKatex should be removed');
 });
 
 test('KaTeX fallback escapes raw HTML to prevent DOM XSS when KaTeX is unavailable', () => {
-  const start = appHtml.indexOf('function escapeHtml(raw)');
-  const end = appHtml.indexOf('function updateCharCounter(len)');
+  const start = appJs.indexOf('function escapeHtml(raw)');
+  const end = appJs.indexOf('function updateCharCounter(len)');
   assert.ok(start > 0 && end > start, 'Could not locate KaTeX rendering block');
 
-  const snippet = appHtml.slice(start, end);
+  const snippet = appJs.slice(start, end);
   const sandbox = {
     window: {},
     sanitizeHtml: (html) =>
@@ -55,9 +91,10 @@ test('KaTeX fallback escapes raw HTML to prevent DOM XSS when KaTeX is unavailab
   assert.equal(blockXss.includes('&lt;svg'), true, 'Block math fallback must HTML-escape payload');
 });
 
-test('Cloudflare Pages _headers exists and enforces core security headers', () => {
+test('Cloudflare Pages _headers exists, enforces security headers, and drops Tailwind Play CDN from CSP', () => {
   const headersContent = fs.readFileSync(path.join(ROOT_DIR, '_headers'), 'utf8');
   assert.equal(headersContent.includes('Content-Security-Policy:'), true);
+  assert.equal(headersContent.includes('cdn.tailwindcss.com'), false, 'CSP should no longer allow cdn.tailwindcss.com');
   assert.equal(headersContent.includes('X-Frame-Options: DENY'), true);
   assert.equal(headersContent.includes('X-Content-Type-Options: nosniff'), true);
 });
@@ -66,7 +103,7 @@ test('SQL Module 01 workspace, simulator, exam, and bilingual i18n keys are comp
   assert.equal(appHtml.includes('id="workspace-sql1"'), true, 'workspace-sql1 container must exist');
   assert.equal(appHtml.includes('id="sqlSimStage"'), true, 'SQL schema simulator stage must exist');
   assert.equal(appHtml.includes('id="sql1ExamContainer"'), true, 'SQL Module 01 exam container must exist');
-  assert.equal(appHtml.includes('function setSqlSimPreset('), true, 'SQL simulator preset controller must exist');
+  assert.equal(appJs.includes('function setSqlSimPreset('), true, 'SQL simulator preset controller must exist');
   assert.equal(appHtml.includes("submitExam('sql1')"), true, 'SQL exam submit handler must be wired');
 
   // Verify every sql1* data-i18n key used in workspace-sql1 exists in both i18n.ar and i18n.en
@@ -76,11 +113,11 @@ test('SQL Module 01 workspace, simulator, exam, and bilingual i18n keys are comp
   const usedKeys = [...new Set([...wsHtml.matchAll(/data-i18n="(sql1[A-Za-z0-9]+)"/g)].map(m => m[1]))];
   assert.ok(usedKeys.length >= 60, `Expected 60+ SQL i18n keys, found ${usedKeys.length}`);
 
-  const i18nStart = appHtml.indexOf('const i18n = {');
-  const enStart = appHtml.indexOf('\n      en: {', i18nStart);
-  const i18nEnd = appHtml.indexOf('const treeNodes = {', enStart);
-  const arBlock = appHtml.slice(i18nStart, enStart);
-  const enBlock = appHtml.slice(enStart, i18nEnd);
+  const i18nStart = appJs.indexOf('const i18n = {');
+  const enStart = appJs.indexOf('\n  en: {', i18nStart);
+  const i18nEnd = appJs.indexOf('const treeNodes = {', enStart);
+  const arBlock = appJs.slice(i18nStart, enStart);
+  const enBlock = appJs.slice(enStart, i18nEnd);
 
   const missingAr = usedKeys.filter(k => !new RegExp(`\\b${k}:`).test(arBlock));
   const missingEn = usedKeys.filter(k => !new RegExp(`\\b${k}:`).test(enBlock));
@@ -89,8 +126,8 @@ test('SQL Module 01 workspace, simulator, exam, and bilingual i18n keys are comp
 });
 
 test('SQL Keys & Relationship Simulator state machine, FK->PK linking, and DDL generation run cleanly', () => {
-  const start = appHtml.indexOf('const SQL_SIM_PRESETS = {');
-  const end = appHtml.indexOf('function renderExam(modKey)', start);
+  const start = appJs.indexOf('const SQL_SIM_PRESETS = {');
+  const end = appJs.indexOf('function renderExam(modKey)', start);
   assert.ok(start > 0 && end > start, 'Could not locate SQL simulator block');
 
   const els = new Map();
@@ -117,7 +154,7 @@ test('SQL Keys & Relationship Simulator state machine, FK->PK linking, and DDL g
   };
   vm.createContext(sandbox);
   vm.runInContext(
-    `${appHtml.slice(start, end)}
+    `${appJs.slice(start, end)}
      globalThis.__sim = { setSqlSimPreset, toggleSqlConnectMode, handleSqlColClick, runSqlIntegrityTest, buildSqlSimDdl, getState: () => sqlSimState };`,
     sandbox
   );
@@ -152,11 +189,11 @@ test('Ctrl+K command palette, compact navbar toolbar, and multi-column footer ar
   assert.equal(appHtml.includes('id="eyeLabel"'), false, 'Wide text label inside theme button should be removed');
   assert.equal(appHtml.includes('id="ambientLabel"'), false, 'Wide text label inside ambient button should be removed');
 
-  const i18nStart = appHtml.indexOf('const i18n = {');
-  const enStart = appHtml.indexOf('\n      en: {', i18nStart);
-  const i18nEnd = appHtml.indexOf('const treeNodes = {', enStart);
-  const arBlock = appHtml.slice(i18nStart, enStart);
-  const enBlock = appHtml.slice(enStart, i18nEnd);
+  const i18nStart = appJs.indexOf('const i18n = {');
+  const enStart = appJs.indexOf('\n  en: {', i18nStart);
+  const i18nEnd = appJs.indexOf('const treeNodes = {', enStart);
+  const arBlock = appJs.slice(i18nStart, enStart);
+  const enBlock = appJs.slice(enStart, i18nEnd);
 
   const requiredKeys = [
     'cmdSearchBtn', 'cmdFootNav', 'footerBio', 'footerQuickJump',
@@ -176,11 +213,7 @@ test('Mizan animated mascot, streaming adapter, mood states, and reset button ar
   assert.equal(appHtml.includes('id="mizanLoadBar"'), true, 'Streaming progress bar must exist');
   assert.equal(appHtml.includes('id="mizanMoodLabel"'), true, 'Live mood label must exist');
   assert.equal(appHtml.includes('id="aiTutorResetBtn"'), true, 'New chat reset button must exist');
-  assert.equal(appHtml.includes('streamText: async (message, observer, extras)'), true, 'NLUX adapter must use streamText');
-  assert.equal(appHtml.includes('stream: true'), true, 'Frontend must request streaming responses');
-  assert.equal(appHtml.includes('mizanReady:'), true, 'Mizan ready i18n key must exist');
+  assert.equal(appJs.includes('streamText: async (message, observer, extras)'), true, 'NLUX adapter must use streamText');
+  assert.equal(appJs.includes('stream: true'), true, 'Frontend must request streaming responses');
+  assert.equal(appJs.includes('mizanReady:'), true, 'Mizan ready i18n key must exist');
 });
-
-
-
-
