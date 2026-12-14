@@ -28,13 +28,13 @@
 
   <!-- TOP STICKY NAVIGATION BAR -->
   <header class="navbar">
-    <div class="max-w-[1320px] mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3 flex-wrap">
+    <div class="nav-inner max-w-[1320px] mx-auto px-4 sm:px-5 py-3 flex items-center justify-between gap-3 flex-wrap">
       <!-- Brand Button -->
-      <button type="button" onclick="openTrackDirectory('excel')" class="flex items-center gap-2.5 bg-transparent border-0 p-1 rounded-xl cursor-pointer text-start group">
+      <button type="button" onclick="openTrackDirectory('excel')" class="nav-brand flex items-center gap-2.5 bg-transparent border-0 p-1 rounded-xl cursor-pointer text-start group">
         <span class="brand-logo shrink-0 block" aria-hidden="true">
           <img src="./assets/logo.png" alt="" width="38" height="38" class="w-full h-full object-cover block" decoding="async">
         </span>
-        <span class="font-sans font-extrabold text-[1.08rem] tracking-tight text-[var(--text-primary)] group-hover:text-[var(--brand-teal)] transition-colors">Data Analytic Notes</span>
+        <span class="nav-brand-text font-sans font-extrabold text-[1.08rem] tracking-tight text-[var(--text-primary)] group-hover:text-[var(--brand-teal)] transition-colors">Data Analytic Notes</span>
       </button>
 
       <!-- 4 Track Tabs (Excel First by Default) -->
@@ -66,7 +66,7 @@
       </nav>
 
       <!-- Compact Command Search (Ctrl+K) & Utility Toolbar -->
-      <div class="flex items-center gap-2 shrink-0">
+      <div class="nav-utils flex items-center gap-2 shrink-0">
         <button type="button" class="cmd-trigger" id="cmdPaletteTrigger" onclick="openCommandPalette()" aria-label="بحث سريع (Ctrl+K)" title="Ctrl+K">
           <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
