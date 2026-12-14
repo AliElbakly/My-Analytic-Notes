@@ -64,8 +64,7 @@ test('Cloudflare Pages _headers and wrangler.jsonc exist and are valid', () => {
   const wranglerCfg = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'wrangler.jsonc'), 'utf8'));
   assert.equal(wranglerCfg.pages_build_output_dir, '.');
   assert.match(wranglerCfg.compatibility_date, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(wranglerCfg.observability?.enabled, true);
-  assert.equal(wranglerCfg.observability?.traces?.enabled, true);
+  assert.equal('observability' in wranglerCfg, false, 'Cloudflare Pages wrangler.jsonc does not support observability');
 });
 
 test('SQL Module 01 workspace, simulator, exam, and bilingual i18n keys are completely wired', () => {
