@@ -233,3 +233,139 @@ test('every data-i18n key in index.html exists in both i18n.ar and i18n.en', () 
   assert.deepEqual(missingAr, [], `Missing Arabic i18n keys: ${missingAr.join(', ')}`);
   assert.deepEqual(missingEn, [], `Missing English i18n keys: ${missingEn.join(', ')}`);
 });
+
+test('SQL Module 02 workspace, real Workbench screenshots, exam, and bilingual i18n keys are wired', () => {
+  assert.equal(appHtml.includes('id="workspace-sql2"'), true, 'workspace-sql2 container must exist');
+  assert.equal(appHtml.includes('id="sql2PanelTypes"'), true, 'SQL Module 02 Data Type lab must exist');
+  assert.equal(appHtml.includes('id="sql2PanelConstraints"'), true, 'SQL Module 02 Constraints lab must exist');
+  assert.equal(appHtml.includes('id="sql2ExamContainer"'), true, 'SQL Module 02 exam container must exist');
+  assert.equal(appHtml.includes("submitExam('sql2')"), true, 'SQL Module 02 exam submit handler must be wired');
+
+  for (const shot of ['sql2-wb-schemas.png', 'sql2-wb-info.png', 'sql2-wb-output.png', 'sql2-wb-editor.png']) {
+    const shotPath = path.join(ROOT_DIR, 'assets', 'screenshots', shot);
+    assert.equal(fs.existsSync(shotPath), true, `Missing MySQL Workbench screenshot: ${shot}`);
+    assert.ok(fs.statSync(shotPath).size > 2000, `Screenshot looks empty: ${shot}`);
+  }
+
+  const wsStart = appHtml.indexOf('id="workspace-sql2"');
+  const wsEnd = appHtml.indexOf('</main>', wsStart);
+  const wsHtml = appHtml.slice(wsStart, wsEnd);
+  const usedKeys = [...new Set([...wsHtml.matchAll(/data-i18n="(sql2[A-Za-z0-9_]+)"/g)].map(m => m[1]))];
+  assert.ok(usedKeys.length >= 100, `Expected 100+ SQL Module 02 i18n keys, found ${usedKeys.length}`);
+
+  const i18nStart = appJs.indexOf('const i18n = {');
+  const enStart = appJs.indexOf('\n  en: {', i18nStart);
+  const i18nEnd = appJs.indexOf('const treeNodes = {', enStart);
+  const arBlock = appJs.slice(i18nStart, enStart);
+  const enBlock = appJs.slice(enStart, i18nEnd);
+
+  const missingAr = usedKeys.filter(k => !new RegExp(`\\b${k}:`).test(arBlock));
+  const missingEn = usedKeys.filter(k => !new RegExp(`\\b${k}:`).test(enBlock));
+  assert.deepEqual(missingAr, [], `Missing SQL02 Arabic i18n keys: ${missingAr.join(', ')}`);
+  assert.deepEqual(missingEn, [], `Missing SQL02 English i18n keys: ${missingEn.join(', ')}`);
+});
+
+test('SQL Module 02 interactive lab validates data types, byte storage, Error 1364, UNIQUE+NULL, and CASCADE vs RESTRICT', () => {
+  const start = appJs.indexOf('const sql2LabState = {');
+  const end = appJs.indexOf('/* =========================================\r\n   LANGUAGE & THEME SWITCHERS', start);
+  const endUnix = end > start ? end : appJs.indexOf('/* =========================================\n   LANGUAGE & THEME SWITCHERS', start);
+  assert.ok(start > 0 && endUnix > start, 'Could not locate SQL Module 02 lab block');
+
+  const els = new Map();
+  const makeEl = (id) => ({
+    id,
+    value: '',
+    innerHTML: '',
+    textContent: '',
+    className: '',
+    attrs: {},
+    classList: { toggle() {} },
+    setAttribute(k, v) { this.attrs[k] = v; }
+  });
+  const sandbox = {
+    currentLang: 'en',
+    document: {
+      getElementById: (id) => {
+        if (!els.has(id)) els.set(id, makeEl(id));
+        return els.get(id);
+      }
+    }
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(
+    `${appJs.slice(start, endUnix)}
+     globalThis.__sql2 = { initSql2Lab, applySql2TypePreset, toggleSql2Constraint, cycleSql2FkAction, runSql2ConstraintAction, resetSql2ConstraintLab, buildSql2LabDdl, getState: () => sql2LabState };`,
+    sandbox
+  );
+
+  const lab = sandbox.__sql2;
+  lab.initSql2Lab();
+
+  // 1. VARCHAR(5) 'Ali' -> 3 + 1 = 4 B, Arabic 'علي' -> 6 + 1 = 7 B, CHAR(5) -> 5 B fixed
+  lab.applySql2TypePreset('varchar5', 'Ali');
+  assert.equal(els.get('sql2TypeBytes').textContent.includes('4 B'), true);
+  lab.applySql2TypePreset('varchar5', 'علي');
+  assert.equal(els.get('sql2TypeBytes').textContent.includes('7 B'), true);
+  lab.applySql2TypePreset('char5', 'Ali');
+  assert.equal(els.get('sql2TypeBytes').textContent.includes('5 B'), true);
+
+  // 2. TINYINT SIGNED rejects 200; UNSIGNED accepts 200; invalid calendar DATE rejected; DATETIME accepted
+  lab.applySql2TypePreset('tinyint_s', '200');
+  assert.equal(els.get('sql2TypeStatus').className.includes('err'), true);
+  lab.applySql2TypePreset('tinyint_u', '200');
+  assert.equal(els.get('sql2TypeStatus').className.includes('ok'), true);
+  lab.applySql2TypePreset('date', '2026-02-31');
+  assert.equal(els.get('sql2TypeStatus').className.includes('err'), true);
+  lab.applySql2TypePreset('datetime', '2026-12-15 14:30:00');
+  assert.equal(els.get('sql2TypeStatus').className.includes('ok'), true);
+  lab.applySql2TypePreset('timestamp', '2026-02-31');
+  assert.equal(els.get('sql2TypeStatus').className.includes('err'), true);
+  lab.applySql2TypePreset('timestamp', '2038-01-10 12:00:00');
+  assert.equal(els.get('sql2TypeStatus').className.includes('ok'), true);
+
+  // 3. Error 1364 when DEFAULT is OFF and NOT NULL is ON
+  lab.resetSql2ConstraintLab();
+  assert.equal(lab.buildSql2LabDdl().includes('date_of_purchase DATE NOT NULL'), true);
+  assert.equal(lab.buildSql2LabDdl().includes('item_code        VARCHAR(10) NOT NULL'), true);
+  lab.toggleSql2Constraint('default0');
+  lab.runSql2ConstraintAction('insert_no_complaints');
+  assert.equal(lab.getState().logs[0].kind, 'err');
+  assert.equal(lab.getState().logs[0].msg.includes('1364'), true);
+
+  // 4. UNIQUE blocks duplicate email, allows NULL email; orphan FK triggers Error 1452
+  lab.runSql2ConstraintAction('insert_dup_email');
+  assert.equal(lab.getState().logs[0].kind, 'err');
+  lab.runSql2ConstraintAction('insert_null_email');
+  assert.equal(lab.getState().logs[0].kind, 'ok');
+  lab.runSql2ConstraintAction('insert_orphan_sale');
+  assert.equal(lab.getState().logs[0].kind, 'err');
+  assert.equal(lab.getState().logs[0].msg.includes('1452'), true);
+
+  // 5. RESTRICT blocks deleting parent (Error 1451); SET NULL preserves child with NULL; CASCADE deletes child
+  lab.cycleSql2FkAction(); // restrict
+  lab.runSql2ConstraintAction('delete_parent');
+  assert.equal(lab.getState().logs[0].kind, 'err');
+  assert.equal(lab.getState().logs[0].msg.includes('1451'), true);
+  lab.cycleSql2FkAction(); // set_null
+  lab.runSql2ConstraintAction('delete_parent');
+  assert.equal(lab.getState().sales.some(s => s.custId === null), true);
+  lab.resetSql2ConstraintLab(); // back to cascade
+  lab.runSql2ConstraintAction('delete_parent');
+  assert.equal(lab.getState().logs[0].kind, 'ok');
+  assert.equal(lab.getState().sales.filter(s => s.custId === 1).length, 0);
+
+  // 6. Verify Module 02 exam answers are distributed across options 0, 1, 2, 3
+  const sql2ExamStart = appJs.indexOf('  sql2: {\r\n    submitted: false') > -1
+    ? appJs.indexOf('  sql2: {\r\n    submitted: false')
+    : appJs.indexOf('  sql2: {\n    submitted: false');
+  const sql2ExamEnd = appJs.indexOf('const SQL_SIM_PRESETS', sql2ExamStart);
+  const ansMatches = [...appJs.slice(sql2ExamStart, sql2ExamEnd).matchAll(/ans:\s*(\d)/g)].map(m => Number(m[1]));
+  assert.equal(ansMatches.length, 10, 'SQL Module 02 exam must have 10 questions');
+  assert.equal(new Set(ansMatches).size, 4, 'SQL Module 02 exam answers must span all 4 option indices (0-3)');
+
+  // 7. Every case-table in index.html must also carry calc-table, and no stray sql2WbFlags outside workspace-sql2
+  assert.equal(/<table\s+class="case-table/.test(appHtml), false, 'All case-table elements must include calc-table base class');
+  assert.equal((appHtml.match(/data-i18n="sql2WbFlags"/g) || []).length, 1, 'sql2WbFlags must appear exactly once inside workspace-sql2');
+  assert.equal(appJs.includes('function syncTableMobileLabels('), true, 'Automatic mobile table data-label sync must exist');
+  assert.equal(appJs.includes('function openWbLightbox('), true, 'Workbench screenshot click-to-zoom lightbox must exist');
+});

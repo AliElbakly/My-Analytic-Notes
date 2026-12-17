@@ -4,7 +4,7 @@
 let currentLang = 'ar';
 let currentTrack = 'excel';
 let activeModuleId = null;
-const moduleInitState = { ex1: null, m1: null, m2: null, m3: null, sql1: null };
+const moduleInitState = { ex1: null, m1: null, m2: null, m3: null, sql1: null, sql2: null };
 let currentTreeKey = 'nominal';
 let currentDispMode = 'tight';
 let currentDistKey = 'normal';
@@ -196,14 +196,39 @@ const tracksDirectory = {
         </svg>`
       },
       {
-        id: 'sql2', ready: false, code: 'SQL • MODULE 02',
+        id: 'sql2',
+        ready: true,
+        code: 'SQL • MODULE 02',
+        arTitle: 'الوحدة الثانية: بيئة MySQL Workbench، أنواع البيانات، القيود (Constraints)، وقواعد كتابة SQL النظيفة',
+        enTitle: 'Module 02: MySQL Workbench, Data Types, Constraints & Clean SQL',
+        arDesc: 'تثبيت وواجهة MySQL Workbench بلقطات حقيقية، CREATE DATABASE و USE ومُعامل النقطة، أنواع البيانات (CHAR, VARCHAR, ENUM, INT, DECIMAL, FLOAT, DATE, TIMESTAMP, BLOB)، القيود الخمسة (Primary Key, Foreign Key + ON DELETE CASCADE, Unique Key & Indexes, DEFAULT, NOT NULL)، وقواعد الكود النظيف ومختبر تفاعلي.',
+        enDesc: 'MySQL Workbench setup & real GUI (Graphical User Interface) walkthrough, CREATE DATABASE/USE/Dot Operator, Data Types (CHAR, VARCHAR, ENUM, INT, DECIMAL, FLOAT, DATE, TIMESTAMP, BLOB), the 5 Constraints (Primary Key, Foreign Key + ON DELETE CASCADE, Unique Key & Indexes, DEFAULT, NOT NULL), Clean SQL style, plus an interactive lab.',
+        svg: `<svg viewBox="0 0 220 110" direction="ltr" class="w-[196px] h-[98px]" aria-hidden="true">
+          <rect x="14" y="14" width="192" height="82" rx="8" fill="#0F172A" stroke="#2DD4BF" stroke-width="2"/>
+          <rect x="14" y="14" width="192" height="17" rx="7" fill="#134E4A"/>
+          <text x="24" y="25.5" fill="#5EEAD4" font-family="IBM Plex Mono" font-size="6.6" font-weight="700">MySQL Workbench • sales</text>
+          <rect x="22" y="37" width="84" height="51" rx="5" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+          <text x="27" y="48" fill="#38BDF8" font-family="IBM Plex Mono" font-size="5.4" font-weight="700">INT PRIMARY KEY</text>
+          <text x="27" y="59" fill="#5EEAD4" font-family="IBM Plex Mono" font-size="5.4">VARCHAR NOT NULL</text>
+          <text x="27" y="70" fill="#FBBF24" font-family="IBM Plex Mono" font-size="5.4">DECIMAL(6, 2)</text>
+          <text x="27" y="81" fill="#C4B5FD" font-family="IBM Plex Mono" font-size="5.4">DATE • DEFAULT 0</text>
+          <rect x="114" y="37" width="84" height="22" rx="5" fill="#064E3B" stroke="#10B981" stroke-width="1"/>
+          <text x="156" y="47" fill="#6EE7B7" font-family="IBM Plex Mono" font-size="5.8" font-weight="700" text-anchor="middle">ON DELETE</text>
+          <text x="156" y="55" fill="#A7F3D0" font-family="IBM Plex Mono" font-size="6" font-weight="800" text-anchor="middle">CASCADE</text>
+          <rect x="114" y="64" width="84" height="24" rx="5" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1"/>
+          <text x="156" y="74" fill="#BAE6FD" font-family="IBM Plex Mono" font-size="5.6" font-weight="700" text-anchor="middle">Ctrl+B • Clean SQL</text>
+          <text x="156" y="83" fill="#E0F2FE" font-family="IBM Plex Mono" font-size="5.4" text-anchor="middle">UNIQUE = INDEX</text>
+        </svg>`
+      },
+      {
+        id: 'sql3', ready: false, code: 'SQL • MODULE 03',
         arTitle: 'أساسيات الاستعلام والتجميع', enTitle: 'SELECT, WHERE, GROUP BY & HAVING',
         arDesc: 'فلترة السجلات وحساب مؤشرات الأداء لكل فرع أو فئة منتجات.',
         enDesc: 'Filtering records and computing KPIs across branches and product lines.',
         svg: `<svg viewBox="0 0 220 110" class="w-[196px] h-[98px]" aria-hidden="true"><ellipse cx="110" cy="30" rx="50" ry="12" fill="none" stroke="#38BDF8" stroke-width="2"/><path d="M60 30 V75 C60 82 160 82 160 75 V30" fill="none" stroke="#38BDF8" stroke-width="2"/></svg>`
       },
       {
-        id: 'sql3', ready: false, code: 'SQL • MODULE 03',
+        id: 'sql4', ready: false, code: 'SQL • MODULE 04',
         arTitle: 'ربط الجداول والدوال التحليلية', enTitle: 'JOINS, CTEs & Window Functions',
         arDesc: 'دمج جداول العملاء والطلبات وحساب الترتيب والمجاميع التراكمية.',
         enDesc: 'Joining customer and order tables and computing rankings and running totals.',
@@ -293,6 +318,47 @@ function scrollToTopSmooth() {
   window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
 }
 
+function syncTableMobileLabels(rootEl) {
+  const scope = rootEl || document;
+  if (!scope || typeof scope.querySelectorAll !== 'function') return;
+  scope.querySelectorAll('table.case-table').forEach(tbl => {
+    const headers = [...tbl.querySelectorAll('thead th')].map(th => th.textContent.replace(/\s+/g, ' ').trim());
+    if (!headers.length) return;
+    tbl.querySelectorAll('tbody tr').forEach(tr => {
+      [...tr.children].forEach((cell, idx) => {
+        if (cell.tagName === 'TD' && headers[idx] && !cell.hasAttribute('colspan')) {
+          cell.setAttribute('data-label', headers[idx]);
+        }
+      });
+    });
+  });
+}
+
+function openWbLightbox(imgEl) {
+  const overlay = document.getElementById('wbLightboxOverlay');
+  const img = document.getElementById('wbLightboxImg');
+  const cap = document.getElementById('wbLightboxCaption');
+  if (!overlay || !img || !imgEl) return;
+  img.src = imgEl.getAttribute('src') || '';
+  img.alt = imgEl.getAttribute('alt') || '';
+  if (cap) cap.textContent = imgEl.getAttribute('alt') || 'MySQL Workbench Preview';
+  overlay.classList.add('open');
+  overlay.setAttribute('aria-hidden', 'false');
+}
+
+function closeWbLightbox() {
+  const overlay = document.getElementById('wbLightboxOverlay');
+  if (!overlay) return;
+  overlay.classList.remove('open');
+  overlay.setAttribute('aria-hidden', 'true');
+}
+
+if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeWbLightbox();
+  });
+}
+
 function ensureModuleRendered(modId, force = false) {
   if (!Object.prototype.hasOwnProperty.call(moduleInitState, modId)) return;
   const prevLang = moduleInitState[modId];
@@ -325,12 +391,19 @@ function ensureModuleRendered(modId, force = false) {
     } else if (typeof renderSqlSimulator === 'function') {
       renderSqlSimulator();
     }
+  } else if (modId === 'sql2') {
+    if (isFirstInit) {
+      initSql2Lab();
+    } else if (typeof renderSql2Lab === 'function') {
+      renderSql2Lab();
+    }
   }
 
   if (examsStore[modId]) {
     renderExam(modId);
     if (examsStore[modId].submitted) submitExam(modId, true);
   }
+  syncTableMobileLabels(document.getElementById('workspace-' + modId));
   moduleInitState[modId] = currentLang;
 }
 
@@ -864,6 +937,176 @@ const i18n = {
     sql1DdlOutH: 'كود SQL DDL المولّد لحظياً من المخطط:',
     sql1ExamSectionTitle: 'اختبار الوحدة الأولى في SQL (8 أسئلة تطبيقية)',
     sql1ExamTag: 'اختبار SQL Module 01 (8 أسئلة تطبيقية)',
+    sql2HeroTitle: 'الوحدة الثانية: بيئة MySQL Workbench، أنواع البيانات، القيود (Constraints)، وقواعد كتابة SQL النظيفة',
+    sql2HeroSub: 'دليل عملي متكامل يأخذك داخل <bdi dir="ltr">MySQL Workbench</bdi> بلقطات حقيقية من البرنامج: إنشاء قواعد البيانات، أهمية الفاصلة المنقوطة (<bdi dir="ltr">;</bdi>) وأمر <bdi dir="ltr">USE</bdi> ومُعامل النقطة (<bdi dir="ltr">Dot Operator</bdi>)، اختيار أنواع البيانات بدقة (<bdi dir="ltr">CHAR, VARCHAR, ENUM, INT, DECIMAL, FLOAT, DATE, DATETIME, TIMESTAMP, BLOB</bdi>)، بناء الجداول وتطبيق القيود الخمسة (<bdi dir="ltr">PRIMARY KEY, FOREIGN KEY + ON DELETE CASCADE, UNIQUE KEY &amp; Indexes, DEFAULT, NOT NULL</bdi>)، وأصول كتابة كود <bdi dir="ltr">SQL (Structured Query Language)</bdi> نظيف وقابل للصيانة.',
+    sql2CheatTitle: 'SQL Module 02 — خريطة الأنواع والقيود و MySQL Workbench',
+    sql2Cheat1: 'أوامر البدء و MySQL Workbench',
+    sql2Cheat2: 'أنواع البيانات الأساسية',
+    sql2Cheat3: 'القيود الخمسة (SQL Constraints)',
+    sql2Cheat4: 'قواعد الكود النظيف والتنصيص',
+    sql2Ch1Title: 'تثبيت MySQL وإنشاء قاعدة البيانات وتشريح واجهة MySQL Workbench <span class="h-sub-pill">CREATE DATABASE • USE • Schemas • Output</span>',
+    sql2WbSetupH: '1. تثبيت MySQL من الصفر حتى أول استعلام (Zero-to-First-Query)',
+    sql2WbSetupDesc: 'عند تثبيت <strong><bdi dir="ltr">MySQL Installer</bdi></strong> تحصل على مكوّنين يعملان معاً: <strong><bdi dir="ltr">MySQL Server</bdi></strong> (المحرك الخلفي لنظام إدارة قواعد البيانات العلائقية <bdi dir="ltr">RDBMS — Relational Database Management System</bdi> الذي يخزّن الجداول وينفّذ الاستعلامات) و<strong><bdi dir="ltr">MySQL Workbench</bdi></strong> (الواجهة الرسومية <bdi dir="ltr">GUI — Graphical User Interface</bdi> التي نكتب فيها كود <bdi dir="ltr">SQL — Structured Query Language</bdi> ونفحص الجداول).',
+    sql2InstallSteps: '<div><strong>خطوة 1 (التحميل):</strong> حمّل <strong><bdi dir="ltr">MySQL Community Server + MySQL Workbench</bdi></strong> (عبر <bdi dir="ltr">MySQL Installer</bdi> على <bdi dir="ltr">Windows</bdi> أو ملفات <bdi dir="ltr">DMG (Disk Image)</bdi> على <bdi dir="ltr">macOS</bdi>).</div><div><strong>خطوة 2 (الإعداد):</strong> أثناء التثبيت أنشئ كلمة مرور لحساب المدير <strong><bdi dir="ltr">root</bdi></strong> واحتفظ بالمنفذ الافتراضي <strong><bdi dir="ltr">localhost:3306</bdi></strong>.</div><div><strong>خطوة 3 (الاتصال):</strong> افتح <bdi dir="ltr">MySQL Workbench</bdi> واضغط على <strong><bdi dir="ltr">Local instance MySQL80</bdi></strong> (رقم <bdi dir="ltr">80</bdi> يشير للإصدار <bdi dir="ltr">MySQL 8.0</bdi>) ثم أدخل كلمة مرور <bdi dir="ltr">root</bdi>.</div><div><strong>خطوة 4 (أول تبويب):</strong> افتح تبويب كود جديد عبر <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">T</kbd> (<bdi dir="ltr">macOS:</bdi> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">T</kbd>)، اكتب كودك، ثم شغّله بـ <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Enter</kbd>.</div>',
+    sql2SchemaSynNote: '<strong>توضيح مهم للمبتدئين:</strong> في <bdi dir="ltr">MySQL</bdi> كلمة <strong><bdi dir="ltr">SCHEMA</bdi></strong> مرادفة تماماً لكلمة <strong><bdi dir="ltr">DATABASE</bdi></strong> (<bdi dir="ltr">CREATE SCHEMA</bdi> = <bdi dir="ltr">CREATE DATABASE</bdi>)؛ وقاعدة البيانات <strong><bdi dir="ltr">sys</bdi></strong> الظاهرة في اللقطة هي قاعدة نظام مدمجة خاصة بـ <bdi dir="ltr">MySQL</bdi> — <strong>لا تحذفها أبداً</strong>! كما يمكنك تسمية قاعدة البيانات <bdi dir="ltr">sales</bdi> وبداخلها جدول اسمه أيضاً <bdi dir="ltr">sales</bdi> (<bdi dir="ltr">sales.sales</bdi>) دون أي تعارض.',
+    sql2CreateDbH: '2. إنشاء قاعدة البيانات، أهمية الفاصلة المنقوطة (; )، وأمر USE',
+    sql2WbBullets: '<div><strong>• أهمية الفاصلة المنقوطة (<bdi dir="ltr">; — Statement Terminator</bdi>):</strong> تُخبر محرك <bdi dir="ltr">MySQL</bdi> أين ينتهي الأمر الحالي بالضبط. إذا كتبت أمرين متتاليين بدون <bdi dir="ltr">;</bdi> بينهما سيعتبرهما المحرك جملة واحدة ويعرض خطأ نحوياً (<bdi dir="ltr">Syntax Error</bdi>)!</div><div><strong>• لماذا نضيف <bdi dir="ltr">IF NOT EXISTS</bdi>؟</strong> تحمي السكربت من التوقف بخطأ إذا كانت قاعدة البيانات <bdi dir="ltr">sales</bdi> موجودة مسبقاً (تعطي تحذيراً لطيفاً بدلاً من إيقاف التنفيذ).</div><div><strong>• تحديث قسم <bdi dir="ltr">SCHEMAS</bdi> (<bdi dir="ltr">Refresh</bdi>):</strong> بعد تشغيل <bdi dir="ltr">CREATE DATABASE</bdi> اضغط أيقونة السهمين الدائريين في أعلى يمين لوحة <bdi dir="ltr">SCHEMAS</bdi> ليظهر اسم قاعدة البيانات الجديدة، وبعد تشغيل <bdi dir="ltr">USE sales;</bdi> سيظهر اسمها <strong>بخط عريض (<bdi dir="ltr">Bold</bdi>)</strong> دلالةً على أنها القاعدة النشطة.</div><div><strong>• العناصر الأربعة داخل كل Schema:</strong> <strong><bdi dir="ltr">Tables</bdi></strong> (الجداول التي تخزن البيانات)، <strong><bdi dir="ltr">Views</bdi></strong> (جداول افتراضية محفوظة من استعلامات)، <strong><bdi dir="ltr">Stored Procedures</bdi></strong> (إجراءات SQL محفوظة قابلة لإعادة التشغيل)، و<strong><bdi dir="ltr">Functions</bdi></strong> (دوال مخصصة ترجع قيمة).</div><div><strong>• أيقونة التفاصيل (<bdi dir="ltr">i — Schema / Table Inspector</bdi>):</strong> عند الوقوف بالماوس على اسم القاعدة أو الجدول تظهر أيقونة <strong><bdi dir="ltr">i</bdi></strong>؛ الضغط عليها يفتح تفاصيل كاملة: الأعمدة (<bdi dir="ltr">Columns</bdi>)، الفهارس (<bdi dir="ltr">Indexes</bdi>)، المفاتيح الأجنبية (<bdi dir="ltr">Foreign Keys</bdi>)، وكود <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> المولّد فعلياً.</div>',
+    sql2WbKid: '<strong>شرح مبسط:</strong> تخيل <bdi dir="ltr">MySQL Server</bdi> كأمين مكتبة سريع داخل مخزن ضخم، و<bdi dir="ltr">MySQL Workbench</bdi> هو مكتب الاستقبال الذي تتحدث معه منه. أمر <bdi dir="ltr">USE sales;</bdi> يشبه قولك له: «افتح لي غرفة المبيعات الآن»، والفاصلة المنقوطة <bdi dir="ltr">;</bdi> مثل النقطة في نهاية الجملة ليعرف أن طلبك الأول انتهى قبل أن يبدأ بالثاني!',
+    sql2ShotSchemasCap: '<strong>لوحة <bdi dir="ltr">SCHEMAS</bdi> الحقيقية:</strong> لاحظ أيقونة التحديث (<bdi dir="ltr">Refresh</bdi>) في الأعلى، واسم <strong><bdi dir="ltr">sales</bdi></strong> بالخط العريض بعد <bdi dir="ltr">USE sales;</bdi>، والأقسام الأربعة: <bdi dir="ltr">Tables, Views, Stored Procedures, Functions</bdi>.',
+    sql2ShotInfoCap: '<strong>لوحة <bdi dir="ltr">Object Info</bdi> الحقيقية:</strong> تعرض فوراً تفاصيل الجدول المحدد وأعمدته مع تسطير المفتاح الأساسي (<bdi dir="ltr">Primary Key</bdi>)؛ وللتفاصيل الكاملة اضغط أيقونة <bdi dir="ltr">i</bdi> بجانب الجدول.',
+    sql2ShotOutputCap: '<strong>لوحة المخرجات (<bdi dir="ltr">Action Output</bdi>) الحقيقية (معاينة تمهيدية للدرس 06):</strong> تعرض كل عملية برقمها ووقتها ونتيجتها ومدتها. <strong>العلامة الخضراء</strong> تعني نجاح الأمر (مثل <bdi dir="ltr">1 row(s) affected</bdi>)، بينما <strong>الدائرة الحمراء</strong> في الصف 39 تعرض مثالاً واقعياً من جدول <bdi dir="ltr">companies</bdi> لخطأ <bdi dir="ltr">Error Code: 1364 (Field \'company_name\' doesn\'t have a default value)</bdi> الذي سنشرحه بالتفصيل في الدرس 06 وتم حله في الصف 40 بأمر <bdi dir="ltr">ALTER TABLE</bdi>!',
+    sql2Ch2Title: 'أنواع البيانات النصية وتخزين البايتات <span class="h-sub-pill">CHAR • VARCHAR • ENUM</span>',
+    sql2StrH: 'كيف يحسب MySQL طول النص (Length) وحجم التخزين بالبايت (Size in Bytes)؟',
+    sql2StrDesc: 'كل عمود في الجدول يجب أن يحدد <strong>نوع البيانات (<bdi dir="ltr">Data Type</bdi>)</strong> الذي سيحمله. في النصوص والأحرف والأرقام غير الحسابية (<bdi dir="ltr">Alphanumerics</bdi> مثل كود الصنف <bdi dir="ltr">\'A-104\'</bdi> أو الاسم <bdi dir="ltr">\'Ali\'</bdi>) نحدد الحد الأقصى لعدد الأحرف بين قوسين مثل <bdi dir="ltr">VARCHAR(50)</bdi>. في ترميز <strong><bdi dir="ltr">ASCII (American Standard Code for Information Interchange)</bdi></strong> والحروف الإنجليزية داخل <strong><bdi dir="ltr">utf8mb4 (Unicode Transformation Format — 8-bit, 4-byte)</bdi></strong>، كلمة <strong><bdi dir="ltr">\'Ali\'</bdi></strong> تتكون من <strong>3 رموز = 3 بايت</strong> (ملاحظة دقيقة: الحرف العربي يأخذ <strong>2 بايت</strong> والرموز التعبيرية 4 بايت في <bdi dir="ltr">utf8mb4</bdi>، لكن الرقم داخل <bdi dir="ltr">CHAR(N)</bdi> و<bdi dir="ltr">VARCHAR(N)</bdi> يحدد دائماً <strong>عدد الأحرف</strong> لا البايتات!).',
+    sql2StrCol1: 'نوع البيانات (بالاسم الكامل)',
+    sql2StrCol2: 'طريقة التخزين والحد الأقصى',
+    sql2StrCol3: 'حساب التخزين لكلمة \'Ali\' في حجم (5)',
+    sql2StrCol4: 'متى نستخدمه عملياً؟',
+    sql2CharSub: 'Fixed-Length Character (نص ثابت الطول)',
+    sql2VarcharSub: 'Variable-Length Character (نص متغير الطول)',
+    sql2EnumSub: 'Enumeration (قائمة خيارات محددة)',
+    sql2CharStore: '<strong>تخزين ثابت (<bdi dir="ltr">Fixed Storage</bdi>):</strong> يحجز دائماً <bdi dir="ltr">N</bdi> خانة كاملة حتى لو أدخلت نصاً أقصر. الحد الأقصى <strong>255 حرفاً</strong>.',
+    sql2CharEx: 'في <bdi dir="ltr">CHAR(5)</bdi> يحجز <strong>5 بايت</strong> كاملة دائماً (<bdi dir="ltr">3</bdi> لـ <bdi dir="ltr">Ali</bdi> + <bdi dir="ltr">2</bdi> فراغ محجوز).',
+    sql2CharUse: 'الأكواد ذات الطول الثابت دائماً: رمز الدولة القياسي (<bdi dir="ltr">ISO — International Organization for Standardization</bdi> مثل <bdi dir="ltr">\'EG\', \'SA\'</bdi>)، الجنس (<bdi dir="ltr">\'M\', \'F\'</bdi>)، كود منتج ثابت من 4 خانات.',
+    sql2VarcharStore: '<strong>تخزين متغير (<bdi dir="ltr">Variable Storage</bdi>):</strong> يحجز طول النص الفعلي فقط + <strong>1 أو 2 بايت</strong> لتسجيل طول النص. حتى <strong>65,535 بايت</strong> لحد الصف.',
+    sql2VarcharEx: 'في <bdi dir="ltr">VARCHAR(5)</bdi> يستهلك <strong>3 + 1 = 4 بايت</strong> فقط! ولو خزّنت <bdi dir="ltr">\'A\'</bdi> يستهلك <strong>1 + 1 = 2 بايت</strong> فقط.',
+    sql2VarcharUse: 'الأكثر شيوعاً للنصوص المتفاوتة الطول: الأسماء (<bdi dir="ltr">first_name</bdi>)، البريد الإلكتروني (<bdi dir="ltr">email_address</bdi>)، والعناوين.',
+    sql2EnumStore: '<strong>قائمة قيم محددة مسبقاً:</strong> يقبل قيمة واحدة فقط من القائمة المسموحة ويخزنها داخلياً كرقم صغير جداً (<strong>1–2 بايت</strong>).',
+    sql2EnumEx: 'في <bdi dir="ltr">ENUM(\'M\', \'F\')</bdi>: قبول <bdi dir="ltr">\'M\'</bdi> أو <bdi dir="ltr">\'F\'</bdi> فقط (1 بايت). إدخال <bdi dir="ltr">\'Male\'</bdi> أو <bdi dir="ltr">\'X\'</bdi> يرفع <strong>خطأ (Error)</strong> فوراً في الوضع الصارم!',
+    sql2EnumUse: 'حقول الخيارات الثابتة النادرة التغيير: النوع (<bdi dir="ltr">\'M\', \'F\'</bdi>)، حالة الطلب (<bdi dir="ltr">\'pending\', \'paid\', \'canceled\'</bdi>).',
+    sql2StrKid: '<strong>شرح مبسط:</strong> <strong><bdi dir="ltr">CHAR(10)</bdi></strong> مثل صندوق شحن صلب يتسع لـ 10 كتب؛ حتى لو وضعت فيه 3 كتب (<bdi dir="ltr">\'Ali\'</bdi>) سيأخذ نفس المساحة في المخزن! أما <strong><bdi dir="ltr">VARCHAR(10)</bdi></strong> فمثل حقيبة قماشية مرنة تنكمش على مقاس الكتب الثلاثة بالضبط (مع بطاقة صغيرة بوزن 1 بايت مكتوب عليها «عدد الكتب = 3»). أما <strong><bdi dir="ltr">ENUM(\'M\',\'F\')</bdi></strong> فقائمة منسدلة مقفولة تمنع أي شخص من كتابة قيمة غير موجودة فيها!',
+    sql2StrWork: '<strong>تطبيق في الشركات:</strong> لماذا نستخدم <bdi dir="ltr">VARCHAR</bdi> للأرقام مثل أرقام الهواتف (<bdi dir="ltr">\'+2010...\'</bdi>) والرموز البريدية (<bdi dir="ltr">ZIP — Zone Improvement Plan</bdi>) وأكواد المنتجات (<bdi dir="ltr">\'0045\'</bdi>) بدلاً من <bdi dir="ltr">INT (Integer)</bdi>؟ لأننا لا نجري عليها عمليات جمع وطرح، ولأن <bdi dir="ltr">INT</bdi> سيحذف الصفر البادئ (<bdi dir="ltr">0045 &rarr; 45</bdi>) ويرفض علامة <bdi dir="ltr">+</bdi>!',
+    sql2StrictModeNote: '<strong>ما هو الوضع الصارم (<bdi dir="ltr">Strict Mode — STRICT_TRANS_TABLES</bdi>)؟</strong> هو الإعداد الافتراضي في <bdi dir="ltr">MySQL 8.0</bdi>؛ وظيفته رفض أي بيانات غير صالحة فوراً برسالة خطأ واضحة (مثل إدخال <bdi dir="ltr">\'X\'</bdi> في <bdi dir="ltr">ENUM(\'M\',\'F\')</bdi> أو نص أطول من <bdi dir="ltr">VARCHAR(5)</bdi>) بدلاً من قص النص بصمت وإفساد بياناتك! وتذكّر: <strong>1 بايت (<bdi dir="ltr">Byte</bdi>) = 8 بت (<bdi dir="ltr">Bits — Binary Digits</bdi>)</strong>.',
+    sql2Ch3Title: 'أنواع البيانات الرقمية: الأعداد الصحيحة، الدقة الثابتة (DECIMAL)، والعائمة (FLOAT) <span class="h-sub-pill">Signed/Unsigned • Precision &amp; Scale</span>',
+    sql2IntH: '1. الأعداد الصحيحة — Integers (بدون فاصلة عشرية) و Signed مقابل Unsigned',
+    sql2IntDesc: 'تُخزّن الأعداد الصحيحة فقط دون أي كسور. افتراضياً تكون كل أنواع <strong><bdi dir="ltr">INT (Integer)</bdi></strong> من نوع <strong><bdi dir="ltr">SIGNED</bdi> (موقّعة — الافتراضي، تسمح بالأرقام السالبة والموجبة)</strong>. أما إضافة كلمة <strong><bdi dir="ltr">UNSIGNED</bdi> (غير موقّعة — صفر وموجب فقط)</strong> فتضاعف الحد الأقصى الموجب بنفس حجم التخزين! مثلاً في <bdi dir="ltr">TINYINT</bdi> (1 بايت فقط = 256 قيمة ممكنة): من <bdi dir="ltr">-128</bdi> إلى <bdi dir="ltr">127</bdi> (<bdi dir="ltr">SIGNED</bdi>) أو من <bdi dir="ltr">0</bdi> إلى <bdi dir="ltr">255</bdi> (<bdi dir="ltr">UNSIGNED</bdi>) — مثالي لعمود العمر (<bdi dir="ltr">age</bdi>) أو عدد الشكاوى!',
+    sql2IntCol1: 'النوع',
+    sql2IntCol2: 'الحجم',
+    sql2IntCol3: 'النطاق الافتراضي (Signed: سالب وموجب)',
+    sql2IntCol4: 'النطاق الموجب (Unsigned: 0 فأكثر)',
+    sql2DecH: '2. الأعداد ذات النقطة الثابتة — Fixed-Point (DECIMAL / NUMERIC)',
+    sql2DecDesc: 'تخزّن <strong>قيماً دقيقة 100% بدون أي خطأ تقريب</strong>؛ وتُعد <bdi dir="ltr">NUMERIC(p, s)</bdi> مرادفاً مطابقاً لـ <bdi dir="ltr">DECIMAL(p, s)</bdi> في <bdi dir="ltr">MySQL</bdi>. يعتمد تعريفها على مفهومين أساسيين:',
+    sql2PrecScale: '<div><strong>• الدقة (<bdi dir="ltr">Precision — p</bdi>):</strong> <strong>إجمالي عدد الأرقام</strong> في العدد بالكامل (قبل الفاصلة العشرية وبعدها). في العدد <span class="mono font-extrabold">99.999</span> الدقة <strong><bdi dir="ltr">p = 5</bdi></strong>.</div><div><strong>• المقياس (<bdi dir="ltr">Scale — s</bdi>):</strong> عدد الأرقام <strong>بعد الفاصلة العشرية فقط</strong> (ويجب دائماً أن يكون <bdi dir="ltr">s &le; p</bdi>). في العدد <span class="mono font-extrabold">99.999</span> المقياس <strong><bdi dir="ltr">s = 3</bdi></strong>، إذن نوعه <span class="mono font-bold">DECIMAL(5, 3)</span>.</div><div><strong>• أمثلة عملية مهمة:</strong> <span class="mono font-bold">DECIMAL(6, 2)</span> يخزّن حتى <span class="mono">9999.99</span> (مثالي للأسعار والرواتب الصغيرة)، واختصار <span class="mono font-bold">DECIMAL(6)</span> يساوي تلقائياً <span class="mono font-bold">DECIMAL(6, 0)</span> (6 أرقام صحيحة دون كسور)!</div>',
+    sql2FloatH: '3. الأعداد ذات النقطة العائمة — Floating-Point (FLOAT &amp; DOUBLE)',
+    sql2FloatDesc: 'تخزّن <strong>قيماً تقريبية (<bdi dir="ltr">Approximate Values</bdi>)</strong> بالنظام الثنائي لتمثيل أرقام ضخمة جداً أو صغيرة جداً بسرعة ومساحة أقل، لكنها قد <strong>تقرّب الرقم بصمت دون إظهار أي تحذير (<bdi dir="ltr">No Warning</bdi>)</strong>!',
+    sql2FloatList: '<div><strong>• <bdi dir="ltr">FLOAT</bdi> (دقة أحادية — <bdi dir="ltr">Single Precision</bdi>):</strong> حجمه <strong>4 بايت (32 بت)</strong>، يخصص <strong>23 بت</strong> للأرقام المعنوية (دقة تقريبية حتى <strong>~7 أرقام عشرية</strong>).</div><div><strong>• <bdi dir="ltr">DOUBLE</bdi> (دقة مزدوجة — <bdi dir="ltr">Double Precision</bdi>):</strong> حجمه <strong>8 بايت (64 بت)</strong>، يخصص <strong>53 بت</strong> للأرقام المعنوية (دقة تقريبية حتى <strong>~15–17 رقماً عشرياً</strong>).</div><div><strong>• القاعدة الذهبية لمحلل البيانات:</strong> <strong>لا تستخدم <bdi dir="ltr">FLOAT</bdi> أو <bdi dir="ltr">DOUBLE</bdi> أبداً مع الأموال أو الرواتب أو الفواتير</strong> لأن <span class="mono">0.1 + 0.2</span> قد تُخزّن كـ <span class="mono">0.30000000000000004</span>؛ استخدم <strong><bdi dir="ltr">DECIMAL(Precision, Scale)</bdi></strong> للمال، واحتفظ بـ <bdi dir="ltr">FLOAT/DOUBLE</bdi> للقياسات العلمية وإحداثيات <strong><bdi dir="ltr">GPS (Global Positioning System)</bdi></strong> والحساسات!</div>',
+    sql2NumKid: '<strong>شرح مبسط:</strong> <strong><bdi dir="ltr">DECIMAL</bdi></strong> مثل ميزان الصائغ للذهب (يحسب كل جرام بدقة تامة)، بينما <strong><bdi dir="ltr">FLOAT / DOUBLE</bdi></strong> مثل مقياس المسافات بين الكواكب (يقيس ملايين الكيلومترات بسهولة لكنه لا يهتم بفرق سنتيمتر واحد!).',
+    sql2Ch4Title: 'التواريخ (DATE/DATETIME/TIMESTAMP)، ملفات BLOB، تشريح CREATE TABLE، ومُعامل النقطة <span class="h-sub-pill">Quotes Rule • Dot Operator</span>',
+    sql2DateH: '1. أنواع التواريخ والأوقات (Temporal Data Types) وقاعدة علامات التنصيص',
+    sql2DateCol1: 'النوع',
+    sql2DateCol2: 'الصيغة القياسية ومثال',
+    sql2DateCol3: 'الفرق الجوهري والمنطقة الزمنية (Time Zone)',
+    sql2DateR1: 'تاريخ فقط بدون وقت (3 بايت، من عام <bdi dir="ltr">1000</bdi> إلى <bdi dir="ltr">9999</bdi>). مثالي لتاريخ الشراء أو الميلاد.',
+    sql2DateR2: 'تاريخ + وقت دقيق (ساعات:دقائق:ثوانٍ). <strong>لا يتحول حسب المنطقة الزمنية</strong> — يعرض دائماً نفس الوقت كما كُتب (نطاق <bdi dir="ltr">1000–9999</bdi>).',
+    sql2DateR3: 'يُخزّن بتوقيت <strong><bdi dir="ltr">UTC (Coordinated Universal Time)</bdi></strong> ويتحول تلقائياً للمنطقة الزمنية لكل مستخدم (نطاق <bdi dir="ltr">1970-01-01</bdi> حتى <bdi dir="ltr">2038-01-19</bdi>) — مثالي لأعمدة <bdi dir="ltr">created_at</bdi> و<bdi dir="ltr">updated_at</bdi>.',
+    sql2QuotesRule: '<div><strong>قاعدة التنصيص الذهبية (Quotes Rule):</strong> جميع القيم النصية (<bdi dir="ltr">\'Ali\'</bdi>, <bdi dir="ltr">\'M\'</bdi>) وقيم التواريخ والأوقات (<bdi dir="ltr">\'2026-12-15\'</bdi> — حيث <bdi dir="ltr">YYYY</bdi> = السنة من 4 أرقام، <bdi dir="ltr">MM</bdi> = الشهر، <bdi dir="ltr">DD</bdi> = اليوم، <bdi dir="ltr">HH:MM:SS</bdi> = ساعات بنظام 24 ساعة:دقائق:ثوانٍ) <strong>يجب كتابتها داخل علامات تنصيص مفردة (<bdi dir="ltr">\'...\'</bdi>)</strong>. <strong>القيم الرقمية فقط</strong> (<bdi dir="ltr">105, 99.50</bdi>) تُكتب <strong>بدون</strong> علامات تنصيص!</div><div><strong>الفرق بين <bdi dir="ltr">\'Single Quotes\'</bdi> و <bdi dir="ltr">`Backticks`</bdi>:</strong> علامات التنصيص المفردة (<bdi dir="ltr">\'Ali\'</bdi>) مخصصة <strong>للقيم والبيانات</strong> فقط، أما علامات <strong><bdi dir="ltr">Backticks (`sales`.`customers`)</bdi></strong> التي يضيفها <bdi dir="ltr">MySQL Workbench</bdi> فهي مخصصة <strong>لأسماء القواعد والجداول والأعمدة</strong> فقط (خاصةً لو احتوى الاسم على مسافة أو كلمة محجوزة).</div>',
+    sql2BlobH: '2. النوع الثنائي — BLOB (Binary Large Object)',
+    sql2BlobDesc: 'كلمة <strong><bdi dir="ltr">BLOB</bdi></strong> (وليس <bdi dir="ltr">Blop</bdi>!) اختصار لـ <strong><bdi dir="ltr">Binary Large Object</bdi></strong> (كائن ثنائي كبير). يُستخدم لحفظ الملفات الخام مثل الصور (عمود <bdi dir="ltr">photo</bdi>) أو ملفات <strong><bdi dir="ltr">PDF (Portable Document Format)</bdi></strong> أو الصوتيات داخل حقل بالجدول، ويأتي بأربعة أحجام: <bdi dir="ltr">TINYBLOB</bdi> (255 بايت — <bdi dir="ltr">Bytes</bdi>)، <bdi dir="ltr">BLOB</bdi> (64 كيلوبايت — <bdi dir="ltr">KB — Kilobytes</bdi>)، <bdi dir="ltr">MEDIUMBLOB</bdi> (16 ميجابايت — <bdi dir="ltr">MB — Megabytes</bdi>)، و<bdi dir="ltr">LONGBLOB</bdi> (4 جيجابايت — <bdi dir="ltr">GB — Gigabytes</bdi>).',
+    sql2BlobWork: '<strong>ممارسة احترافية في الشركات:</strong> بدلاً من تضخيم حجم قاعدة البيانات وبطء النسخ الاحتياطي بتخزين آلاف الصور داخل <bdi dir="ltr">BLOB</bdi>، ترفع الفرق الملفات إلى تخزين سحابي (مثل <strong><bdi dir="ltr">Amazon S3 (Simple Storage Service)</bdi></strong> أو <strong><bdi dir="ltr">Cloudflare R2 (Cloudflare Object Storage)</bdi></strong>) وتحفظ رابط الملف <strong><bdi dir="ltr">URL (Uniform Resource Locator)</bdi></strong> فقط في عمود <bdi dir="ltr">VARCHAR(500)</bdi>!',
+    sql2DotH: '3. مُعامل النقطة — Dot Operator (database.table)',
+    sql2DotDesc: 'بدلاً من تشغيل <bdi dir="ltr">USE sales;</bdi> أولاً، يمكنك ربط اسم قاعدة البيانات باسم الجدول بنقطة (<bdi dir="ltr">.</bdi>) للوصول للجدول مباشرةً أو الربط بين قاعدتي بيانات مختلفتين في استعلام واحد:',
+    sql2CreateTblH: '4. إنشاء الجداول (<bdi dir="ltr">CREATE TABLE</bdi>) — تشريح كل كلمة في السطر الأول',
+    sql2DissectH: 'شرح تفصيلي لكل جزء في السطر: <span class="mono text-[#0F766E]" dir="ltr">purchase_number INT NOT NULL PRIMARY KEY AUTO_INCREMENT</span>',
+    sql2Tok1: 'اسم العمود (<bdi dir="ltr">Column Name</bdi>) مكتوب بصيغة <bdi dir="ltr">snake_case</bdi> واضحة بدون مسافات.',
+    sql2Tok2: 'نوع البيانات (<bdi dir="ltr">Integer</bdi> — عدد صحيح من 4 بايت بدون كسور عشرية).',
+    sql2Tok3: 'قيد يمنع ترك الخانة فارغة (<bdi dir="ltr">NULL</bdi>) — يجب وجود قيمة لكل فاتورة.',
+    sql2Tok4: 'المفتاح الأساسي: يضمن تفرد رقم الفاتورة (ويفرض <bdi dir="ltr">NOT NULL</bdi> تلقائياً حتى لو لم نكتبها!).',
+    sql2Tok5: 'الترقيم التلقائي: يولّد <bdi dir="ltr">MySQL</bdi> الأرقام <bdi dir="ltr">1, 2, 3, ...</bdi> تلقائياً مع كل <bdi dir="ltr">INSERT</bdi> جديد دون الحاجة لكتابتها يدوياً!',
+    sql2PickerH: 'دليل الاختيار السريع لأنواع البيانات في مشاريع العمل الحقيقية (Data Type Quick-Picker)',
+    sql2PickCol1: 'العمود في الواقع العملي',
+    sql2PickCol2: 'أفضل نوع في MySQL',
+    sql2PickCol3: 'لماذا هذا النوع بالتحديد (وليس غيره)؟',
+    sql2PickR1a: 'رقم الهاتف أو كود المنتج',
+    sql2PickR1b: 'ليس <bdi dir="ltr">INT</bdi> — لأن <bdi dir="ltr">INT</bdi> يحذف الصفر البادئ (<bdi dir="ltr">010 &rarr; 10</bdi>) ويرفض علامة <bdi dir="ltr">+</bdi> أو الشرطات.',
+    sql2PickR2a: 'الراتب أو سعر الفاتورة',
+    sql2PickR2b: 'ليس <bdi dir="ltr">FLOAT / DOUBLE</bdi> — لأن <bdi dir="ltr">DECIMAL</bdi> دقيق 100% دون أي أخطاء تقريب ثنائية صامتة.',
+    sql2PickR3a: 'رمز الدولة أو الجنس',
+    sql2PickR3b: 'الطول ثابت دائماً (<bdi dir="ltr">CHAR(2)</bdi> لـ <bdi dir="ltr">\'EG\'</bdi>) أو قائمة مقفولة (<bdi dir="ltr">ENUM</bdi>) تمنع أخطاء الإدخال.',
+    sql2PickR4a: 'العمر أو عدد الشكاوى',
+    sql2PickR4b: 'يستهلك <strong>1 بايت</strong> فقط ويغطي <bdi dir="ltr">0..255</bdi> بدلاً من إهدار 4 بايت في <bdi dir="ltr">INT</bdi>.',
+    sql2PickR5a: 'توقيت إنشاء سجل عالمي',
+    sql2PickR5b: 'يتحوّل تلقائياً حسب المنطقة الزمنية (<bdi dir="ltr">UTC — Coordinated Universal Time</bdi>)؛ أما التواريخ قبل 1970 أو بعد 2038 فتأخذ <bdi dir="ltr">DATETIME</bdi>.',
+    sql2PickR6a: 'صورة العميل أو ملف PDF',
+    sql2PickR6b: 'نرفع الملف على تخزين سحابي ونحفظ رابط <strong><bdi dir="ltr">URL (Uniform Resource Locator)</bdi></strong> بدلاً من تضخيم الجدول بـ <bdi dir="ltr">BLOB</bdi>.',
+    sql2Ch5Title: 'قيود الجداول: المفتاح الأساسي (PK) والمفتاح الأجنبي (FK) و ON DELETE CASCADE <span class="h-sub-pill">ALTER TABLE • Workbench GUI</span>',
+    sql2ConIntroH: 'ما هي القيود في SQL (SQL Constraints)؟ وطريقتا كتابة PRIMARY KEY',
+    sql2ConIntroDesc: '<strong>القيود (<bdi dir="ltr">SQL Constraints</bdi>)</strong> هي قواعد وحدود صارمة نضعها على أعمدة الجداول ليفرضها محرك <bdi dir="ltr">MySQL</bdi> تلقائياً عند كل إضافة أو تعديل، مما يحمي سلامة البيانات (<bdi dir="ltr">Data Integrity</bdi>). يمكن كتابة <strong>المفتاح الأساسي (<bdi dir="ltr">PRIMARY KEY — PK</bdi>)</strong> بطريقتين متكافئتين تماماً (انتبه لتطابق إملاء اسم العمود <bdi dir="ltr">purchase_number</bdi> بالضبط!):',
+    sql2PkWay1: 'الطريقة 1: داخل سطر العمود (Column-Level / Inline)',
+    sql2PkWay2: 'الطريقة 2: أسفل الجدول (Table-Level — إلزامية للمفتاح المركب)',
+    sql2PkInspectTip: '<strong>تحقق داخل <bdi dir="ltr">MySQL Workbench</bdi>:</strong> اضغط <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> لتنفيذ السكربت &larr; حدّث لوحة <bdi dir="ltr">SCHEMAS</bdi> &larr; اضغط أيقونة <strong><bdi dir="ltr">i</bdi></strong> بجانب جدول <bdi dir="ltr">sales</bdi> وافتح تبويب <strong><bdi dir="ltr">Columns</bdi></strong> أو <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> لترى الكود الكامل الذي حفظه المحرك!',
+    sql2FkH: 'المفتاح الأجنبي (<bdi dir="ltr">FOREIGN KEY — FK</bdi>) و <bdi dir="ltr">ON DELETE CASCADE</bdi>',
+    sql2FkDesc: 'تُبنى العلاقة بين جدولين عبر <strong>قيد المفتاح الأجنبي (<bdi dir="ltr">FOREIGN KEY Constraint</bdi>)</strong> الذي يربط عموداً في <strong>الجدول الابن (<bdi dir="ltr">Child / Referencing Table</bdi> — مثل <bdi dir="ltr">sales</bdi>)</strong> بعمود المفتاح الأساسي في <strong>الجدول الأب (<bdi dir="ltr">Parent / Referenced Table</bdi> — مثل <bdi dir="ltr">customers</bdi>)</strong>.',
+    sql2OrderWarn: '<strong>تنبيه ترتيب الإنشاء والحذف (خطأ شائع!):</strong> يجب إنشاء <strong>الجدول الأب (<bdi dir="ltr">customers</bdi>) أولاً</strong> قبل الجدول الابن (<bdi dir="ltr">sales</bdi>) وإلا سيرفض <bdi dir="ltr">MySQL</bdi> التنفيذ بخطأ <bdi dir="ltr">Error 1824</bdi>. وعند إعادة التجربة في <bdi dir="ltr">Workbench</bdi> استخدم <span class="mono font-bold">DROP TABLE IF EXISTS sales;</span> ثم <span class="mono font-bold">DROP TABLE IF EXISTS customers;</span> (<strong>احذف الابن أولاً ثم الأب</strong> لتجنب <bdi dir="ltr">Error 1050</bdi>!). كما لاحظ أن <bdi dir="ltr">UNIQUE NOT NULL</bdi> معاً تمنع التكرار والـ <bdi dir="ltr">NULL</bdi> معاً، بينما <bdi dir="ltr">UNIQUE</bdi> وحدها تسمح بالـ <bdi dir="ltr">NULL</bdi>.',
+    sql2CascadeH: 'ماذا يعني ON DELETE CASCADE؟ (ومقارنته بالبدائل)',
+    sql2CascadeDesc: 'عند إضافة <strong><bdi dir="ltr">ON DELETE CASCADE</bdi></strong> (الحذف المتتابع): إذا حذفت عميلاً برقم <bdi dir="ltr">customer_id = 5</bdi> من جدول الأب (<bdi dir="ltr">customers</bdi>)، يقوم <bdi dir="ltr">MySQL</bdi> <strong>تلقائياً بحذف كل فواتيره المرتبطة به في جدول <bdi dir="ltr">sales</bdi></strong> حتى لا تبقى سجلات «يتيمة» (<bdi dir="ltr">Orphan Records</bdi>)!',
+    sql2CascadeOpts: '<div>• <span class="mono font-bold text-[#9F1239]">CASCADE:</span> يحذف كل السجلات التابعة تلقائياً (احذر في الجداول المالية!).</div><div>• <span class="mono font-bold text-[#0F766E]">RESTRICT / NO ACTION:</span> الافتراضي الأكثر أماناً — <strong>يمنع</strong> حذف العميل ما دام له فواتير (<bdi dir="ltr">Error 1451</bdi>).</div><div>• <span class="mono font-bold text-[#1D4ED8]">SET NULL:</span> يُبقي الفاتورة لكنه يحوّل <bdi dir="ltr">customer_id</bdi> فيها إلى <bdi dir="ltr">NULL</bdi>.</div>',
+    sql2AlterFkH: 'إضافة وحذف المفتاح الأجنبي بـ ALTER TABLE وفهم sales_ibfk_1 و InnoDB',
+    sql2AlterFkDesc: 'عندما لا تُسمّي القيد يدوياً، يمنحه محرك التخزين الافتراضي في <bdi dir="ltr">MySQL</bdi> — المسمى <strong><bdi dir="ltr">InnoDB</bdi></strong> (محرك التخزين المعاملاتي الذي يدعم المفاتيح الأجنبية و<bdi dir="ltr">COMMIT/ROLLBACK</bdi>) — اسماً تلقائياً مثل <span class="mono font-bold">sales_ibfk_1</span> (حيث <strong><bdi dir="ltr">ibfk = InnoDB Foreign Key</bdi></strong>). اعرف الاسم من تبويب <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> أو بأمر <span class="mono">SHOW CREATE TABLE sales;</span> ثم احذفه:',
+    sql2GuiFkH: 'الطريقة الرسومية داخل MySQL Workbench (GUI — Graphical User Interface)',
+    sql2GuiFkDesc: 'يمكنك أيضاً إنشاء أو تعديل أو حذف المفاتيح الأجنبية بدون كتابة كود: اضغط <strong>كليك يمين</strong> على جدول <bdi dir="ltr">sales</bdi> في لوحة <bdi dir="ltr">SCHEMAS</bdi> &larr; اختر <strong><bdi dir="ltr">Alter Table...</bdi></strong> &larr; افتح تبويب <strong><bdi dir="ltr">Foreign Keys</bdi></strong> بالأسفل، وحدد الجدول المرجعي <bdi dir="ltr">`sales`.`customers`</bdi> والعمود <bdi dir="ltr">customer_id</bdi> وخيار <bdi dir="ltr">On Delete: CASCADE</bdi> ثم اضغط <strong><bdi dir="ltr">Apply</bdi></strong> (سيعرض لك Workbench كود <bdi dir="ltr">DDL — Data Definition Language</bdi> قبل التنفيذ!):',
+    sql2WbFlags: '<strong class="block text-[#0F172A]">دليل اختصارات مربعات الأعمدة في تبويب <bdi dir="ltr">Columns</bdi> داخل <bdi dir="ltr">MySQL Workbench</bdi>:</strong><div class="wb-flag-grid"><span class="wb-flag-chip"><strong class="text-[#0F766E]">PK</strong> = Primary Key</span><span class="wb-flag-chip"><strong class="text-[#9F1239]">NN</strong> = NOT NULL</span><span class="wb-flag-chip"><strong class="text-[#92400E]">UQ</strong> = Unique Index</span><span class="wb-flag-chip"><strong class="text-[#1D4ED8]">AI</strong> = Auto Increment</span><span class="wb-flag-chip"><strong class="text-[#7C3AED]">UN</strong> = Unsigned</span><span class="wb-flag-chip"><strong class="text-[#334155]">BIN</strong> = Binary</span><span class="wb-flag-chip"><strong class="text-[#334155]">ZF</strong> = Zero Fill (Legacy)</span><span class="wb-flag-chip"><strong class="text-[#334155]">G</strong> = Generated Column</span></div>',
+    sql2Ch6Title: 'قيود UNIQUE KEY والفهارس (Indexes)، وقيد DEFAULT، و NOT NULL <span class="h-sub-pill">DROP INDEX • CHANGE COLUMN • NULL vs 0</span>',
+    sql2UkH: '1. المفتاح الفريد (<bdi dir="ltr">UNIQUE KEY — UK</bdi>) وعلاقته بالفهارس (<bdi dir="ltr">Indexes</bdi>)',
+    sql2UkDesc: 'يمنع <strong><bdi dir="ltr">UNIQUE KEY</bdi></strong> تكرار القيم في عمود مهم مثل البريد الإلكتروني (<bdi dir="ltr">email_address</bdi>). لكن ما هو <strong>الفهرس (<bdi dir="ltr">Index</bdi>)</strong>؟ الفهرس يشبه فهرس آخر الكتاب؛ يمكّن <bdi dir="ltr">MySQL</bdi> من <strong>استرجاع البيانات بسرعة فائقة</strong> دون قراءة كل صف، مقابل <strong>وقت إضافي طفيف عند تعديل الجدول</strong> (<bdi dir="ltr">INSERT / UPDATE / DELETE</bdi>) لتحديث الفهرس.',
+    sql2UkRule: '<strong>القاعدة الذهبية (اتجاه واحد فقط!):</strong> كل <strong><bdi dir="ltr">UNIQUE KEY</bdi></strong> في <bdi dir="ltr">MySQL</bdi> يؤدي تلقائياً نفس دور <strong>الفهرس (<bdi dir="ltr">Index</bdi>)</strong> لتسريع البحث، <strong>ولكن العكس غير صحيح</strong> (الفهرس العادي لا يمنع التكرار!). ولهذا السبب عند حذف قيد <bdi dir="ltr">UNIQUE KEY</bdi> في <bdi dir="ltr">MySQL</bdi> نستخدم الأمر <strong><bdi dir="ltr">DROP INDEX</bdi></strong> وليس <bdi dir="ltr">DROP UNIQUE KEY</bdi>!',
+    sql2DefH: '2. القيمة الافتراضية (<bdi dir="ltr">DEFAULT Constraint</bdi>) وتعديل الأعمدة (<bdi dir="ltr">ADD / CHANGE / DROP DEFAULT</bdi>)',
+    sql2DefDesc: 'يمنح قيد <strong><bdi dir="ltr">DEFAULT</bdi></strong> العمود قيمة تلقائية (مثل <bdi dir="ltr">0</bdi> لعمود <bdi dir="ltr">number_of_complaints</bdi>) كلما أضفت صفاً جديداً بأمر <bdi dir="ltr">INSERT</bdi> بدون ذكر ذلك العمود. لاحظ في أمر <strong><bdi dir="ltr">CHANGE COLUMN</bdi></strong> أننا نكتب اسم العمود <strong>مرتين</strong> (الاسم القديم ثم الجديد) لأن <bdi dir="ltr">CHANGE COLUMN</bdi> يسمح بإعادة التسمية وتعديل النوع والقيود معاً!',
+    sql2NnH: '3. قيد <bdi dir="ltr">NOT NULL</bdi> والفرق الجوهري بين <bdi dir="ltr">NULL</bdi> و <bdi dir="ltr">0</bdi> والنص الفارغ (<bdi dir="ltr">\'\'</bdi>)',
+    sql2NnDesc: 'يمنع قيد <strong><bdi dir="ltr">NOT NULL</bdi></strong> إدخال أي صف يفتقد قيمة في ذلك العمود (تذكر <bdi dir="ltr">Error 1364</bdi> الذي رأيناه في لقطة <bdi dir="ltr">Action Output</bdi>!). أما علاقة <bdi dir="ltr">NULL</bdi> بالمفاتيح: <strong><bdi dir="ltr">PRIMARY KEY</bdi> يرفض <bdi dir="ltr">NULL</bdi> مطلقاً</strong>، بينما <strong><bdi dir="ltr">UNIQUE KEY</bdi> يسمح بقيم <bdi dir="ltr">NULL</bdi></strong> (وحتى عدة <bdi dir="ltr">NULL</bdi> في <bdi dir="ltr">MySQL</bdi> لأن «مجهول» لا يساوي «مجهول»!).',
+    sql2NullCol1: 'القيمة',
+    sql2NullCol2: 'المعنى الحقيقي',
+    sql2NullCol3: 'مثال في جدول customers',
+    sql2NullCol4: 'أثرها الخطير على التحليل — AVG() (المتوسط) و COUNT(col) (عدد القيم غير الفارغة)',
+    sql2NullR1: '<strong>مجهول / مفقود / لم يُجب (<bdi dir="ltr">No Response</bdi>):</strong> لا توجد بيانات معروفة أصلاً.',
+    sql2NullR1b: 'عميل لم يُملأ حقل الشكاوى له بعد.',
+    sql2NullR1c: '<strong>يتجاهلها <bdi dir="ltr">AVG() (Average)</bdi> و <bdi dir="ltr">COUNT(col)</bdi> تماماً!</strong> متوسط <span class="mono">(4, 6, NULL)</span> هو <strong><span class="mono">5.0</span></strong>.',
+    sql2NullR2: '<strong>قيمة رقمية معلومة تساوي صفراً:</strong> رقم حقيقي ومؤكد.',
+    sql2NullR2b: 'عميل مؤكَّد أنه قدّم <strong>صفر</strong> شكاوى (<bdi dir="ltr">DEFAULT 0</bdi>).',
+    sql2NullR2c: '<strong>تُحسب داخل المتوسط والعدد!</strong> متوسط <span class="mono">(4, 6, 0)</span> يهبط إلى <strong><span class="mono">3.33</span></strong>!',
+    sql2NullR3: '<strong>نص معلوم طوله صفر أحرف:</strong> قيمة نصية صالحة وليست <bdi dir="ltr">NULL</bdi> (للنصوص فقط).',
+    sql2NullR3b: 'حقل <bdi dir="ltr">middle_name = \'\'</bdi> (عميل ليس له اسم أوسط).',
+    sql2NullR3c: 'يحسبها <bdi dir="ltr">COUNT(col)</bdi> كقيمة موجودة (ليست <bdi dir="ltr">NULL</bdi>)، ويفشل فحص <span class="mono">IS NULL</span> معها!',
+    sql2AltCmpH: 'مقارنة سريعة: متى نستخدم CHANGE COLUMN مقابل MODIFY COLUMN مقابل ALTER COLUMN؟',
+    sql2AltCol1: 'الأمر',
+    sql2AltCol2: 'هل يغيّر اسم العمود؟',
+    sql2AltCol3: 'متى نستخدمه + تحذير مهم',
+    sql2AltR1a: '<strong>نعم</strong> — يُكتب الاسم مرتين (<bdi dir="ltr">old_name new_name</bdi>).',
+    sql2AltR1b: 'لتغيير اسم العمود ونوعه وقيوده معاً. <strong>تحذير:</strong> يجب إعادة كتابة كل القيود (<bdi dir="ltr">NOT NULL / DEFAULT</bdi>) وإلا ستُمسح!',
+    sql2AltR2a: '<strong>لا</strong> — يُكتب الاسم مرة واحدة فقط.',
+    sql2AltR2b: 'لتغيير النوع أو <bdi dir="ltr">NOT NULL</bdi> دون إعادة تسمية. <strong>نفس التحذير:</strong> أعد كتابة <bdi dir="ltr">DEFAULT / NOT NULL</bdi> حتى لا تضيع!',
+    sql2AltR3a: '<strong>لا</strong> — يُكتب الاسم مرة واحدة فقط.',
+    sql2AltR3b: 'الأسرع والأكثر أماناً لتعديل القيمة الافتراضية فقط (<bdi dir="ltr">SET DEFAULT 0</bdi> أو <bdi dir="ltr">DROP DEFAULT</bdi>) دون لمس بقية القيود!',
+    sql2Ch7Title: 'أفضل ممارسات كتابة كود SQL النظيف واختصارات MySQL Workbench <span class="h-sub-pill">Clean Code • Ctrl+B • Comments</span>',
+    sql2CleanH: 'قواعد الكود النظيف (Clean SQL Style Rules)',
+    sql2CleanDesc: 'الكود الاحترافي يُكتب ليقرأه <strong>البشر</strong> قبل الآلة: يجب أن يكون <strong>بسيطاً (<bdi dir="ltr">Simple</bdi>)، مقروءاً (<bdi dir="ltr">Readable</bdi>)، منطقياً (<bdi dir="ltr">Logical</bdi>)، سهل التعديل (<bdi dir="ltr">Changeable</bdi>)، وقابلاً لإعادة الاستخدام (<bdi dir="ltr">Reusable</bdi>)</strong>.',
+    sql2CleanList: '<div><strong>1. أسماء قصيرة وذات معنى (<bdi dir="ltr">snake_case</bdi>):</strong> افصل الكلمات بشرطة سفلية (<bdi dir="ltr">_</bdi>) واختر أسماء مختصرة واضحة: استخدم <span class="mono font-bold text-[#0F766E]">purchase_number</span> بدلاً من <span class="mono text-[#9F1239]">customer_purchase_unique_number</span>، و<span class="mono font-bold text-[#0F766E]">customer_id</span> بدلاً من <span class="mono text-[#9F1239]">customer_purchase_id</span>.</div><div><strong>2. تكبير الكلمات المفتاحية (<bdi dir="ltr">CAPITALIZE Keywords</bdi>):</strong> اكتب كلمات <bdi dir="ltr">SQL</bdi> بأحرف كبيرة (<span class="mono">CREATE TABLE, SELECT, NOT NULL</span>) وأسماء الكائنات بأحرف صغيرة (<span class="mono">sales, customers</span>) للتمييز الفوري.</div><div><strong>3. التنظيم الأفقي والعمودي والمسافات البادئة (<bdi dir="ltr">Indentation</bdi>):</strong> لا تحشر الاستعلام كاملاً في سطر واحد؛ اجعل كل عمود أو شرط في سطر مستقل بمحاذاة متناسقة.</div><div><strong>4. طرق تنسيق الكود الثلاث:</strong> (أ) برامج تنسيق وتلوين مستقلة (<bdi dir="ltr">Ad-hoc Formatters</bdi>)، (ب) أداة التنسيق المدمجة في <bdi dir="ltr">MySQL Workbench</bdi> بالاختصار <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">B</kbd> (أيقونة الفرشاة)، (ج) التدخل اليدوي لضبط المحاذاة حسب تفضيلك.</div><div><strong>5. التعليقات (<bdi dir="ltr">Comments</bdi>):</strong> استخدم <bdi dir="ltr" class="mono font-semibold">/* multi-line comment */</bdi> للتعليقات الطويلة، و<bdi dir="ltr" class="mono font-semibold">-- single-line</bdi> (ملاحظة <bdi dir="ltr">MySQL</bdi>: يجب وضع <strong>مسافة</strong> بعد الشرطتين!) أو <bdi dir="ltr" class="mono font-semibold"># single-line</bdi>.</div>',
+    sql2ShotEditorCap: '<strong>لقطة حقيقية لمحرر <bdi dir="ltr">MySQL Workbench</bdi>:</strong> <strong>كلمات <bdi dir="ltr">SQL</bdi> بالأزرق</strong>، <strong>أسماء الكائنات بالأسود</strong>، و<strong>الأرقام بالبرتقالي</strong>. النقطة الزرقاء يسار السطر 1 تحدد بداية كل أمر، وقائمة <bdi dir="ltr">Limit to 1000 rows</bdi> تحدّد سقف عرض نتائج <bdi dir="ltr">SELECT</bdi>. <strong>ملاحظة احترافية عن <bdi dir="ltr">INT(10)</bdi> في السطر 3:</strong> الرقم <bdi dir="ltr">(10)</bdi> هنا مجرد <em>عرض طباعي قديم (Display Width — أُلغي في MySQL 8.0.17+)</em> ولا يغيّر الحد الأقصى أو الحجم (يظل 4 بايت حتى 2.14 مليار)!',
+    sql2BadLbl: 'كود صعب القراءة (تجنّبه):',
+    sql2GoodLbl: 'كود نظيف ومنسّق (Ctrl+B):',
+    sql2Sc1: 'تنفيذ <strong>الأمر الحالي فقط</strong> الذي يقف عنده المؤشر (آمن عند اختبار جملة واحدة).',
+    sql2Sc2: 'تنفيذ <strong>السكربت بالكامل</strong> (أو الجزء المظلّل فقط إن كنت قد حددت عدة أسطر).',
+    sql2Sc3: '<strong><bdi dir="ltr">Beautify / Reformat SQL</bdi>:</strong> إعادة ترتيب الكود وتكبير الكلمات المفتاحية وضبط المسافات بضغطة واحدة!',
+    sql2FullScriptH: 'سكربت التطبيق الكامل الجاهز للتشغيل في MySQL Workbench (Copy & Run)',
+    sql2FullScriptDesc: 'انسخ هذا السكربت كاملاً في تبويب جديد داخل <bdi dir="ltr">MySQL Workbench</bdi> واضغط <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> (<bdi dir="ltr">macOS:</bdi> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd>) لتشاهد 100% علامات خضراء وتطبّق كل مفاهيم الوحدة الثانية دفعة واحدة!',
+    sql2LabTitle: 'مختبر MySQL التفاعلي: فاحص أنواع البيانات والبايتات ومحاكي القيود و CASCADE <span class="h-sub-pill">Interactive Workbench Lab</span>',
+    sql2TabTypes: '1. فاحص أنواع البيانات والبايتات',
+    sql2TabConstraints: '2. محاكي القيود و ON DELETE CASCADE',
+    sql2TypeHint: 'اختر نوع بيانات <bdi dir="ltr">MySQL</bdi> واكتب قيمة (أو اضغط أحد الاختبارات السريعة) لترى فوراً هل يقبلها المحرك أم يرفضها، وكم بايت تستهلك، وما قاعدة التنصيص المطلوبة!',
+    sql2TypeLbl: 'نوع البيانات (Column Data Type):',
+    sql2ValLbl: 'القيمة المختبرة (Sample Value):',
+    sql2QuickPresets: 'اختبارات سريعة:',
+    sql2MetBytes: 'التخزين (Bytes)',
+    sql2MetQuotes: 'قاعدة التنصيص',
+    sql2MetNote: 'ملاحظة المحرك',
+    sql2ConLabHint: 'فعّل أو عطّل القيود بالأسفل، ثم جرّب عمليات <bdi dir="ltr">INSERT</bdi> و<bdi dir="ltr">DELETE</bdi> وراقب سجل <strong><bdi dir="ltr">Action Output</bdi></strong> (مثل <bdi dir="ltr">MySQL Workbench</bdi> تماماً!) وكيف تتصرف خيارات <bdi dir="ltr">ON DELETE</bdi> الثلاثة (<bdi dir="ltr">CASCADE / RESTRICT / SET NULL</bdi>)!',
+    sql2LabReset: 'إعادة ضبط الجداول',
+    sql2ActDef: 'INSERT بدون complaints (DEFAULT/1364)',
+    sql2ActDup: 'INSERT بريد مكرر (UNIQUE)',
+    sql2ActNullUk: 'INSERT بريد NULL (UNIQUE)',
+    sql2ActOrphan: 'INSERT فاتورة لعميل 999 (Error 1452)',
+    sql2ActDel: 'DELETE customer_id=1 (FK Action)',
+    sql2ExamSectionTitle: 'اختبار الوحدة الثانية في SQL (10 أسئلة تطبيقية)',
+    sql2ExamTag: 'اختبار SQL Module 02 (10 أسئلة تطبيقية)',
     cmdSearchBtn: 'بحث',
     cmdFootNav: '↑↓ للتنقل • Enter للفتح • Esc للإغلاق',
     footerBio: 'دفتر تعلم ذاتي ثنائي اللغة يجمع ملاحظات الإكسل، الإحصاء، SQL، وتنظيف البيانات مع محاكيات تفاعلية واختبارات تطبيقية.',
@@ -875,6 +1118,7 @@ const i18n = {
     footerModM2: 'التوزيعات و Z-Score',
     footerModM3: 'فترات الثقة ومقارنة متوسطين',
     footerModSql1: 'أساسيات SQL والمفاتيح',
+    footerModSql2: 'MySQL Workbench والأنواع والقيود',
     footerToolsH: 'الأدوات والتفضيلات',
     footerToolSearch: 'البحث السريع (Ctrl+K)',
     footerToolTutor: 'المساعد الذكي للدروس',
@@ -1289,6 +1533,176 @@ const i18n = {
     sql1DdlOutH: 'Live Auto-Generated SQL DDL from Your Schema:',
     sql1ExamSectionTitle: 'SQL Module 01 Exam (8 Applied Questions)',
     sql1ExamTag: 'SQL Module 01 Exam (8 Applied Questions)',
+    sql2HeroTitle: 'Module 02: MySQL Workbench, Data Types, Constraints & Clean SQL',
+    sql2HeroSub: 'A hands-on guide inside MySQL Workbench with real software captures: creating databases, why semicolons (;) matter, USE and the Dot Operator (.), choosing exact Data Types (CHAR, VARCHAR, ENUM, INT, DECIMAL, FLOAT, DATE, DATETIME, TIMESTAMP, BLOB), building tables with all 5 SQL Constraints (PRIMARY KEY, FOREIGN KEY + ON DELETE CASCADE, UNIQUE KEY & Indexes, DEFAULT, NOT NULL), and writing clean, maintainable SQL (Structured Query Language).',
+    sql2CheatTitle: 'SQL Module 02 — Data Types, Constraints & Workbench Map',
+    sql2Cheat1: 'MySQL Workbench & Startup',
+    sql2Cheat2: 'Core MySQL Data Types',
+    sql2Cheat3: 'The 5 SQL Constraints',
+    sql2Cheat4: 'Clean SQL & Quotes Rules',
+    sql2Ch1Title: 'Installing MySQL, Creating Databases & MySQL Workbench Anatomy <span class="h-sub-pill">CREATE DATABASE • USE • Schemas • Output</span>',
+    sql2WbSetupH: '1. Installing MySQL: From Zero to Your First Query',
+    sql2WbSetupDesc: 'Installing <strong>MySQL Installer</strong> gives you two coordinated pieces: <strong>MySQL Server</strong> (the backend RDBMS — Relational Database Management System engine that stores tables and runs queries) and <strong>MySQL Workbench</strong> (the GUI — Graphical User Interface where you write SQL — Structured Query Language and inspect schemas).',
+    sql2InstallSteps: '<div><strong>Step 1 (Download):</strong> Download <strong>MySQL Community Server + MySQL Workbench</strong> (via MySQL Installer on Windows or DMG — Disk Image on macOS).</div><div><strong>Step 2 (Configure):</strong> Set a password for the <strong>root</strong> admin account and keep the default local port <strong>localhost:3306</strong>.</div><div><strong>Step 3 (Connect):</strong> Launch MySQL Workbench, click <strong>Local instance MySQL80</strong> (<code>80</code> = MySQL version 8.0), and enter your <code>root</code> password.</div><div><strong>Step 4 (First Tab):</strong> Open a new query tab with <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">T</kbd> (macOS: <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">T</kbd>), write your SQL, and execute with <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Enter</kbd>.</div>',
+    sql2SchemaSynNote: '<strong>Important Beginner Bridge:</strong> In MySQL, <strong>SCHEMA</strong> and <strong>DATABASE</strong> are exact synonyms (<code>CREATE SCHEMA</code> = <code>CREATE DATABASE</code>). The <strong><code>sys</code></strong> schema shown in the screenshot is MySQL\'s built-in system schema—<strong>never drop it</strong>! Also, a database named <code>sales</code> can legally hold a table also named <code>sales</code> (<code>sales.sales</code>).',
+    sql2CreateDbH: '2. Creating a Database, Semicolon (;) Importance & USE',
+    sql2WbBullets: '<div><strong>• Why Semicolons (; — Statement Terminator) Matter:</strong> The semicolon tells MySQL exactly where one SQL statement ends. Writing two statements back-to-back without <code>;</code> makes the parser treat them as one broken line and throw a <strong>Syntax Error</strong>!</div><div><strong>• Why <code>IF NOT EXISTS</code>?</strong> Safely prevents the script from crashing if the <code>sales</code> database already exists (emitting a harmless warning instead of stopping execution).</div><div><strong>• Refreshing the SCHEMAS Panel:</strong> After running <code>CREATE DATABASE</code>, click the circular <strong>Refresh</strong> icon at the top-right of <strong>SCHEMAS</strong> so the new database appears; after <code>USE sales;</code>, its name turns <strong>Bold</strong> to indicate it is the active default schema.</div><div><strong>• The 4 Folders Inside Every Schema:</strong> <strong>Tables</strong> (stored data tables), <strong>Views</strong> (saved virtual query tables), <strong>Stored Procedures</strong> (reusable SQL routines), and <strong>Functions</strong> (custom functions returning values).</div><div><strong>• Schema / Table Inspector (<code>i</code> icon):</strong> Hover over any schema or table and click the <strong><code>i</code></strong> icon to inspect Columns, Indexes, Foreign Keys, and the exact engine-generated <strong>DDL (Data Definition Language)</strong>.</div>',
+    sql2WbKid: '<strong>Everyday Analogy:</strong> Think of <strong>MySQL Server</strong> as a lightning-fast librarian inside a giant vault, and <strong>MySQL Workbench</strong> as the front desk where you hand over instructions. Running <code>USE sales;</code> tells the librarian "open the Sales room now", and the semicolon <code>;</code> is the period at the end of a sentence so they know where request #1 ends before reading request #2.',
+    sql2ShotSchemasCap: '<strong>Real SCHEMAS Navigator Capture:</strong> Notice the <strong>Refresh</strong> icon at the top right, the bold active <strong>sales</strong> database (after <code>USE sales;</code>), and its four object folders: Tables, Views, Stored Procedures, and Functions.',
+    sql2ShotInfoCap: '<strong>Real Object Info Panel Capture:</strong> Instantly previews the selected table\'s columns with the <strong>Primary Key</strong> bolded and underlined; click the <code>i</code> icon next to a table for full Columns & DDL details.',
+    sql2ShotOutputCap: '<strong>Real Action Output Panel Capture (Preview of Lesson 06):</strong> Logs every executed query with row count and duration. <strong>Green checkmarks</strong> confirm success (e.g. <code>1 row(s) affected</code>), while the <strong>red error</strong> on row 39 shows a real <code>companies</code> table constraint error (<code>Error Code: 1364 — Field \'company_name\' doesn\'t have a default value</code>) that we will unpack in Lesson 06 and that was resolved in row 40 via <code>ALTER TABLE</code>!',
+    sql2Ch2Title: 'String Data Types & Byte Storage <span class="h-sub-pill">CHAR • VARCHAR • ENUM</span>',
+    sql2StrH: 'How MySQL Measures String Length & Storage Size (Bytes)',
+    sql2StrDesc: 'Every table column must declare a <strong>Data Type</strong>. For text and non-arithmetic codes (<strong>Alphanumerics</strong> like item code <code>\'A-104\'</code> or name <code>\'Ali\'</code>), we specify a max character length in parentheses like <code>VARCHAR(50)</code>. In <strong>ASCII (American Standard Code for Information Interchange)</strong> and English letters under <strong>utf8mb4 (Unicode Transformation Format — 8-bit, 4-byte)</strong>, <code>\'Ali\'</code> is <strong>3 characters = 3 bytes</strong> (note: Arabic letters take <strong>2 bytes</strong> each and emojis 4 bytes in utf8mb4, but the number inside <code>CHAR(N)</code> / <code>VARCHAR(N)</code> always counts <strong>characters</strong>, not bytes!).',
+    sql2StrCol1: 'Data Type (Full Meaning)',
+    sql2StrCol2: 'Storage Mechanism & Max Limit',
+    sql2StrCol3: 'Storage Math for \'Ali\' in Size (5)',
+    sql2StrCol4: 'When to Use in Production?',
+    sql2CharSub: 'Fixed-Length Character',
+    sql2VarcharSub: 'Variable-Length Character',
+    sql2EnumSub: 'Enumeration (Predefined List)',
+    sql2CharStore: '<strong>Fixed Storage:</strong> Always reserves all <code>N</code> slots even if the stored string is shorter. Max <strong>255 characters</strong>.',
+    sql2CharEx: 'In <code>CHAR(5)</code>, always occupies <strong>5 Bytes</strong> (3 for <code>Ali</code> + 2 padded spaces).',
+    sql2CharUse: 'Strictly fixed-length codes: ISO (International Organization for Standardization) country codes (<code>\'EG\', \'US\'</code>), gender flags (<code>\'M\', \'F\'</code>), or fixed 4-char item codes.',
+    sql2VarcharStore: '<strong>Variable Storage:</strong> Uses only the actual text bytes + <strong>1–2 Bytes</strong> length prefix. Up to <strong>65,535 Bytes</strong> row limit.',
+    sql2VarcharEx: 'In <code>VARCHAR(5)</code>, takes <strong>3 + 1 = 4 Bytes</strong> only! Storing <code>\'A\'</code> takes just <strong>1 + 1 = 2 Bytes</strong>.',
+    sql2VarcharUse: 'Default choice for variable-length text: names (<code>first_name</code>), emails (<code>email_address</code>), and addresses.',
+    sql2EnumStore: '<strong>Predefined Value List:</strong> Accepts only values from a fixed list and stores an internal integer index (<strong>1–2 Bytes</strong>).',
+    sql2EnumEx: 'In <code>ENUM(\'M\', \'F\')</code>: allows <code>\'M\'</code> or <code>\'F\'</code> only (1 Byte). Inserting <code>\'Male\'</code> or <code>\'X\'</code> throws an <strong>Error</strong> in strict mode!',
+    sql2EnumUse: 'Small, stable option sets that rarely change: gender (<code>\'M\', \'F\'</code>) or order status (<code>\'pending\', \'paid\', \'canceled\'</code>).',
+    sql2StrKid: '<strong>Everyday Analogy:</strong> <strong>CHAR(10)</strong> is a rigid cardboard shipping box built for 10 books—even with 3 books (<code>\'Ali\'</code>), it still takes 10-book shelf space! <strong>VARCHAR(10)</strong> is a flexible tote bag that shrinks tightly around those 3 books (plus a tiny 1-Byte tag saying "3 books"). <strong>ENUM(\'M\',\'F\')</strong> is a locked dropdown menu that rejects anything off-list.',
+    sql2StrWork: '<strong>Real-World Analytics Rule:</strong> Always store phone numbers (<code>\'+2010...\'</code>) and product or ZIP (Zone Improvement Plan — postal) codes (<code>\'0045\'</code>) as <strong>VARCHAR</strong>, never <strong>INT (Integer)</strong>—you never sum phone numbers, and INT strips leading zeros (<code>0045 &rarr; 45</code>) and rejects <code>+</code> signs!',
+    sql2StrictModeNote: '<strong>What Is Strict Mode (<code>STRICT_TRANS_TABLES</code>)?</strong> Enabled by default in MySQL 8.0, Strict Mode rejects invalid values immediately with a clear error (such as inserting <code>\'X\'</code> into <code>ENUM(\'M\',\'F\')</code> or overflowing <code>VARCHAR(5)</code>) instead of silently truncating and corrupting data! Remember: <strong>1 Byte = 8 Bits (Binary Digits)</strong>.',
+    sql2Ch3Title: 'Numeric Data Types: Integers, Fixed-Point (DECIMAL) & Floating-Point (FLOAT) <span class="h-sub-pill">Signed/Unsigned • Precision &amp; Scale</span>',
+    sql2IntH: '1. Integers (No Decimal Point) & Signed vs. Unsigned',
+    sql2IntDesc: 'Integers store whole numbers only. By default, every <strong>INT (Integer)</strong> type is <strong>SIGNED (allows negative and positive values)</strong>. Adding <strong>UNSIGNED (zero and positive only)</strong> doubles the positive ceiling with the exact same storage! For example, <code>TINYINT</code> (1 byte = 256 possible values) ranges from <code>-128</code> to <code>127</code> (<code>SIGNED</code>) or <code>0</code> to <code>255</code> (<code>UNSIGNED</code>)—perfect for <code>age</code> or complaint counts!',
+    sql2IntCol1: 'Type',
+    sql2IntCol2: 'Size',
+    sql2IntCol3: 'Default Range (Signed: - and +)',
+    sql2IntCol4: 'Non-Negative Range (Unsigned: 0+)',
+    sql2DecH: '2. Fixed-Point Exact Values — DECIMAL(p, s) / NUMERIC(p, s)',
+    sql2DecDesc: 'Stores <strong>100% exact decimal values with zero rounding drift</strong>. In MySQL, <code>NUMERIC(p, s)</code> is an exact synonym for <code>DECIMAL(p, s)</code>. It is governed by two parameters:',
+    sql2PrecScale: '<div><strong>• Precision (p):</strong> <strong>Total number of digits</strong> across the entire number (left + right of the decimal point). In <span class="mono font-extrabold">99.999</span>, Precision is <strong>p = 5</strong>.</div><div><strong>• Scale (s):</strong> Number of digits <strong>after the decimal point only</strong> (must always satisfy <code>s &le; p</code>). In <span class="mono font-extrabold">99.999</span>, Scale is <strong>s = 3</strong>, so its type is <span class="mono font-bold">DECIMAL(5, 3)</span>.</div><div><strong>• Practical Examples:</strong> <span class="mono font-bold">DECIMAL(6, 2)</span> holds up to <span class="mono">9999.99</span> (ideal for prices/salaries), and shorthand <span class="mono font-bold">DECIMAL(6)</span> automatically equals <span class="mono font-bold">DECIMAL(6, 0)</span> (6 whole digits, 0 decimals)!</div>',
+    sql2FloatH: '3. Floating-Point Approximate Values — FLOAT &amp; DOUBLE',
+    sql2FloatDesc: 'Stores <strong>approximate binary values</strong> to represent very large or very tiny scientific numbers compactly, but may <strong>round silently with NO warning</strong>!',
+    sql2FloatList: '<div><strong>• FLOAT (Single Precision):</strong> <strong>4 Bytes (32-bit)</strong>, 23-bit significant-digit precision (~7 decimal digits).</div><div><strong>• DOUBLE (Double Precision):</strong> <strong>8 Bytes (64-bit)</strong>, 53-bit significant-digit precision (~15–17 decimal digits).</div><div><strong>• Analyst\'s Golden Rule:</strong> <strong>NEVER use FLOAT or DOUBLE for money, salaries, or invoices</strong> because binary arithmetic can store <span class="mono">0.1 + 0.2</span> as <span class="mono">0.30000000000000004</span>; always use <strong>DECIMAL(Precision, Scale)</strong> for finance, and reserve FLOAT/DOUBLE for scientific measurements, sensors, and <strong>GPS (Global Positioning System)</strong> coordinates!</div>',
+    sql2NumKid: '<strong>Everyday Analogy:</strong> <strong>DECIMAL</strong> is a jeweler\'s gold scale (accurate to every milligram), while <strong>FLOAT / DOUBLE</strong> is an astronomer\'s planetary distance gauge (handles millions of kilometers effortlessly, not worrying about a single centimeter).',
+    sql2Ch4Title: 'Temporal Types (DATE/DATETIME/TIMESTAMP), BLOB, CREATE TABLE Anatomy & Dot Operator <span class="h-sub-pill">Quotes Rule • Dot Operator</span>',
+    sql2DateH: '1. Temporal Data Types & The Quotation Rule',
+    sql2DateCol1: 'Type',
+    sql2DateCol2: 'Standard Format & Example',
+    sql2DateCol3: 'Key Difference & Time Zone Behavior',
+    sql2DateR1: 'Calendar date only, no time (3 bytes, years <code>1000</code>–<code>9999</code>). Ideal for purchase dates or birthdays.',
+    sql2DateR2: 'Date + exact time (HH:MM:SS). <strong>Time-zone independent</strong>—always shows the exact clock value written (years <code>1000–9999</code>).',
+    sql2DateR3: 'Stored in <strong>UTC (Coordinated Universal Time)</strong> and automatically converted to each user\'s session time zone (range <code>1970-01-01</code> to <code>2038-01-19</code>)—ideal for <code>created_at</code> and <code>updated_at</code> logs.',
+    sql2QuotesRule: '<div><strong>Golden Quotes Rule:</strong> All String values (<code>\'Ali\'</code>, <code>\'M\'</code>) and Date/Time values (<code>\'2026-12-15\'</code> — where <code>YYYY</code> = 4-digit Year, <code>MM</code> = 2-digit Month, <code>DD</code> = 2-digit Day, and <code>HH:MM:SS</code> = 24-hour Hours:Minutes:Seconds) <strong>MUST be wrapped in single quotes (<code>\'...\'</code>)</strong>. <strong>ONLY Numeric values</strong> (<code>105, 99.50</code>) are written <strong>without</strong> quotes!</div><div><strong>Single Quotes (<code>\'...\'</code>) vs. Backticks (<code>`...`</code>):</strong> Single quotes wrap <strong>data values</strong>, whereas <strong>Backticks (<code>`sales`.`customers`</code>)</strong>—often shown by MySQL Workbench—wrap <strong>database, table, or column identifiers</strong> only.</div>',
+    sql2BlobH: '2. Binary Files — BLOB (Binary Large Object)',
+    sql2BlobDesc: '<strong>BLOB</strong> (not "Blop"!) stands for <strong>Binary Large Object</strong>. It stores raw binary files such as photos, <strong>PDF (Portable Document Format)</strong> files, or audio directly inside a column across four sizes: <code>TINYBLOB</code> (255 B — Bytes), <code>BLOB</code> (64 KB — Kilobytes), <code>MEDIUMBLOB</code> (16 MB — Megabytes), and <code>LONGBLOB</code> (4 GB — Gigabytes).',
+    sql2BlobWork: '<strong>Production Best Practice:</strong> Instead of bloating database backups with thousands of images inside <code>BLOB</code> columns, engineering teams upload files to cloud object storage (such as <strong>Amazon S3 — Simple Storage Service</strong> or <strong>Cloudflare R2 — Cloudflare Object Storage</strong>) and save only the <strong>URL (Uniform Resource Locator)</strong> link in a <code>VARCHAR(500)</code> column!',
+    sql2DotH: '3. The Dot Operator (database_name.table_name)',
+    sql2DotDesc: 'Even without running <code>USE sales;</code> first, you can combine a database name and table name with a dot (<code>.</code>) to query a table directly—or join tables across two different databases:',
+    sql2CreateTblH: '4. Creating Tables (CREATE TABLE) — Dissecting Every Word of Line 1',
+    sql2DissectH: 'Token-by-Token Breakdown of: <span class="mono text-[#0F766E]" dir="ltr">purchase_number INT NOT NULL PRIMARY KEY AUTO_INCREMENT</span>',
+    sql2Tok1: '<strong>Column Name</strong> written in clean lowercase <code>snake_case</code> without spaces.',
+    sql2Tok2: '<strong>Data Type</strong> (4-byte whole-number Integer, no decimal point).',
+    sql2Tok3: '<strong>Constraint</strong> forbidding empty/missing (<code>NULL</code>) values on every row.',
+    sql2Tok4: '<strong>Primary Key Constraint</strong> enforcing unique invoice IDs (and implicitly enforcing <code>NOT NULL</code>!).',
+    sql2Tok5: '<strong>Auto-Numbering:</strong> MySQL automatically generates <code>1, 2, 3, ...</code> on each new <code>INSERT</code> without manual typing!',
+    sql2PickerH: 'Real-World Data Type Quick-Picker Matrix',
+    sql2PickCol1: 'Real-World Column',
+    sql2PickCol2: 'Best MySQL Data Type',
+    sql2PickCol3: 'Why This Type (and Not the Common Trap)?',
+    sql2PickR1a: 'Phone Number or Item Code',
+    sql2PickR1b: 'NOT <code>INT</code> — INT strips leading zeros (<code>010 &rarr; 10</code>) and rejects <code>+</code> or hyphens.',
+    sql2PickR2a: 'Salary or Invoice Price',
+    sql2PickR2b: 'NOT <code>FLOAT / DOUBLE</code> — DECIMAL guarantees 100% exact math with zero silent binary rounding drift.',
+    sql2PickR3a: 'Country Code or Gender',
+    sql2PickR3b: 'Fixed width (<code>CHAR(2)</code> for <code>\'EG\'</code>) or closed list (<code>ENUM</code>) prevents invalid entries.',
+    sql2PickR4a: 'Age or Complaint Count',
+    sql2PickR4b: 'Uses only <strong>1 Byte</strong> (<code>0..255</code>) instead of wasting 4 Bytes on <code>INT</code>.',
+    sql2PickR5a: 'Global Audit Timestamp',
+    sql2PickR5b: 'Auto-converts across time zones via <strong>UTC (Coordinated Universal Time)</strong>; use <code>DATETIME</code> for dates before 1970 or after 2038.',
+    sql2PickR6a: 'User Photo or PDF Document',
+    sql2PickR6b: 'Upload to object storage and save the <strong>URL (Uniform Resource Locator)</strong> rather than bloating tables with <code>BLOB</code>.',
+    sql2Ch5Title: 'Table Constraints: PRIMARY KEY (PK), FOREIGN KEY (FK) & ON DELETE CASCADE <span class="h-sub-pill">ALTER TABLE • Workbench GUI</span>',
+    sql2ConIntroH: 'What Are SQL Constraints? & Two Ways to Write PRIMARY KEY',
+    sql2ConIntroDesc: '<strong>SQL Constraints</strong> are strict rules or limits defined on table columns so MySQL enforces <strong>Data Integrity</strong> automatically on every insert or update. You can declare a <strong>PRIMARY KEY (PK)</strong> in two identical ways (always keep column spelling consistent—e.g. <code>purchase_number</code>!):',
+    sql2PkWay1: 'Way 1: Column-Level (Inline on the column line)',
+    sql2PkWay2: 'Way 2: Table-Level (Bottom of table — required for Composite PKs)',
+    sql2PkInspectTip: '<strong>Verify in MySQL Workbench:</strong> Press <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> to run the script &rarr; Refresh <strong>SCHEMAS</strong> &rarr; click the <strong><code>i</code></strong> icon next to <code>sales</code> and inspect the <strong>Columns</strong> and <strong>DDL (Data Definition Language)</strong> tabs!',
+    sql2FkH: 'FOREIGN KEY (FK) Constraint & ON DELETE CASCADE',
+    sql2FkDesc: 'A relationship between two tables is defined via a <strong>FOREIGN KEY Constraint</strong> linking a column in the <strong>Child (Referencing) Table</strong> (<code>sales</code>) to the Primary Key of the <strong>Parent (Referenced) Table</strong> (<code>customers</code>).',
+    sql2OrderWarn: '<strong>Creation &amp; Reset Order Warning (Common Trap!):</strong> Always create the <strong>Parent table (<code>customers</code>) FIRST</strong> before the Child table (<code>sales</code>), otherwise MySQL throws <code>Error 1824</code>. When re-running scripts in Workbench, reset with <span class="mono font-bold">DROP TABLE IF EXISTS sales;</span> then <span class="mono font-bold">DROP TABLE IF EXISTS customers;</span> (<strong>drop Child first, then Parent</strong> to avoid <code>Error 1050</code>!). Also note: <code>UNIQUE NOT NULL</code> blocks both duplicates and <code>NULL</code>, whereas <code>UNIQUE</code> alone allows <code>NULL</code>.',
+    sql2CascadeH: 'What Does ON DELETE CASCADE Do? (vs. Safer Alternatives)',
+    sql2CascadeDesc: 'With <strong>ON DELETE CASCADE</strong>, deleting customer <code>customer_id = 5</code> from the Parent table (<code>customers</code>) <strong>automatically deletes every linked row in <code>sales</code></strong> so no "orphan records" remain!',
+    sql2CascadeOpts: '<div>• <span class="mono font-bold text-[#9F1239]">CASCADE:</span> Automatically deletes all child rows too (use cautiously on financial invoices!).</div><div>• <span class="mono font-bold text-[#0F766E]">RESTRICT / NO ACTION:</span> Safer default—<strong>blocks</strong> deleting a customer who still has sales rows (<code>Error 1451</code>).</div><div>• <span class="mono font-bold text-[#1D4ED8]">SET NULL:</span> Keeps the sales row but sets its <code>customer_id</code> to <code>NULL</code>.</div>',
+    sql2AlterFkH: 'Adding & Dropping Foreign Keys with ALTER TABLE (sales_ibfk_1 & InnoDB)',
+    sql2AlterFkDesc: 'When unnamed, MySQL\'s default transactional storage engine—<strong>InnoDB</strong> (which enforces Foreign Keys and <code>COMMIT/ROLLBACK</code>)—assigns a name like <span class="mono font-bold">sales_ibfk_1</span> (<strong>ibfk = InnoDB Foreign Key</strong>). Check the exact name inside the Table Inspector (<code>i</code>) <strong>DDL (Data Definition Language)</strong> tab or via <span class="mono">SHOW CREATE TABLE sales;</span> before dropping it:',
+    sql2GuiFkH: 'MySQL Workbench GUI (Graphical User Interface) Alternative',
+    sql2GuiFkDesc: 'You can also manage Foreign Keys visually without typing DDL (Data Definition Language): <strong>Right-click</strong> <code>sales</code> in SCHEMAS &rarr; select <strong>Alter Table...</strong> &rarr; open the <strong>Foreign Keys</strong> tab at the bottom, pick Referenced Table <code>`sales`.`customers`</code>, map <code>customer_id</code>, set <code>On Delete: CASCADE</code>, and click <strong>Apply</strong> (Workbench previews the generated DDL first!):',
+    sql2WbFlags: '<strong class="block text-[#0F172A]">MySQL Workbench <code>Columns</code> Tab Checkbox Flags Decoder:</strong><div class="wb-flag-grid"><span class="wb-flag-chip"><strong class="text-[#0F766E]">PK</strong> = Primary Key</span><span class="wb-flag-chip"><strong class="text-[#9F1239]">NN</strong> = NOT NULL</span><span class="wb-flag-chip"><strong class="text-[#92400E]">UQ</strong> = Unique Index</span><span class="wb-flag-chip"><strong class="text-[#1D4ED8]">AI</strong> = Auto Increment</span><span class="wb-flag-chip"><strong class="text-[#7C3AED]">UN</strong> = Unsigned</span><span class="wb-flag-chip"><strong class="text-[#334155]">BIN</strong> = Binary</span><span class="wb-flag-chip"><strong class="text-[#334155]">ZF</strong> = Zero Fill (Legacy)</span><span class="wb-flag-chip"><strong class="text-[#334155]">G</strong> = Generated Column</span></div>',
+    sql2Ch6Title: 'UNIQUE KEY & Indexes, DEFAULT Constraint, NOT NULL & NULL vs 0 <span class="h-sub-pill">DROP INDEX • CHANGE COLUMN • NULL vs 0</span>',
+    sql2UkH: '1. UNIQUE KEY (UK) & Its Relationship With Indexes',
+    sql2UkDesc: 'A <strong>UNIQUE KEY</strong> prevents duplicate entries in important columns like <code>email_address</code>. What is an <strong>Index</strong>? Like the index at the back of a textbook, it lets MySQL <strong>retrieve rows dramatically faster</strong> without scanning the entire table—at the small cost of slightly slower writes (<code>INSERT / UPDATE / DELETE</code>) while updating the index.',
+    sql2UkRule: '<strong>One-Way MySQL Rule:</strong> Every <strong>UNIQUE KEY</strong> in MySQL automatically acts as an <strong>Index</strong> for fast lookup, <strong>however the reverse is NOT true</strong> (a normal Index allows duplicates!). That is why dropping a Unique Key in MySQL uses <strong><code>DROP INDEX</code></strong>, NOT <code>DROP UNIQUE KEY</code>!',
+    sql2DefH: '2. DEFAULT Constraint & Column Alterations (ADD / CHANGE / DROP DEFAULT)',
+    sql2DefDesc: '<strong>DEFAULT</strong> assigns an automatic fallback value (such as <code>0</code> for <code>number_of_complaints</code>) whenever an <code>INSERT</code> omits that column. Notice that <strong><code>CHANGE COLUMN</code></strong> writes the column name <strong>twice</strong> (old name, then new name) because it lets you rename and alter the type/constraints simultaneously!',
+    sql2NnH: '3. NOT NULL Constraint & The Crucial Difference Between NULL, 0, and \'\'',
+    sql2NnDesc: '<strong>NOT NULL</strong> rejects any row missing a value in that column (remember <code>Error 1364</code> in our real Action Output capture!). Regarding keys: <strong>PRIMARY KEY strictly forbids NULL</strong>, whereas <strong>UNIQUE KEY allows NULL</strong> (even multiple <code>NULL</code>s in MySQL, because two "unknowns" are not considered duplicates!).',
+    sql2NullCol1: 'Value',
+    sql2NullCol2: 'True Meaning',
+    sql2NullCol3: 'Example in customers',
+    sql2NullCol4: 'Critical Impact on Analytics — AVG() (Average) & COUNT(col) (Count Non-NULL)',
+    sql2NullR1: '<strong>Unknown / Missing / No Response:</strong> No recorded value exists.',
+    sql2NullR1b: 'Customer never answered the complaints survey.',
+    sql2NullR1c: '<strong>Completely ignored by <code>AVG() (Average)</code> and <code>COUNT(col)</code>!</strong> Average of <span class="mono">(4, 6, NULL)</span> is <strong><span class="mono">5.0</span></strong>.',
+    sql2NullR2: '<strong>Known numeric value of zero:</strong> Confirmed mathematical 0.',
+    sql2NullR2b: 'Customer confirmed <strong>zero</strong> complaints (<code>DEFAULT 0</code>).',
+    sql2NullR2c: '<strong>Included in averages and counts!</strong> Average of <span class="mono">(4, 6, 0)</span> drops to <strong><span class="mono">3.33</span></strong>!',
+    sql2NullR3: '<strong>Known text string of 0 characters:</strong> Valid text, NOT <code>NULL</code> (strings only).',
+    sql2NullR3b: '<code>middle_name = \'\'</code> (customer has no middle name).',
+    sql2NullR3c: 'Counted as present by <code>COUNT(col)</code>, and NOT matched by <code>IS NULL</code>!',
+    sql2AltCmpH: 'Quick Comparison: CHANGE COLUMN vs. MODIFY COLUMN vs. ALTER COLUMN',
+    sql2AltCol1: 'Command',
+    sql2AltCol2: 'Can Rename Column?',
+    sql2AltCol3: 'When to Use + Important Warning',
+    sql2AltR1a: '<strong>Yes</strong> — column name appears twice (<code>old_name new_name</code>).',
+    sql2AltR1b: 'Change name, data type, and constraints together. <strong>Warning:</strong> You must restate all constraints (<code>NOT NULL / DEFAULT</code>) or they are dropped!',
+    sql2AltR2a: '<strong>No</strong> — column name appears once only.',
+    sql2AltR2b: 'Change data type or <code>NOT NULL</code> without renaming. <strong>Same warning:</strong> Restate existing <code>DEFAULT / NOT NULL</code> so you don\'t wipe them!',
+    sql2AltR3a: '<strong>No</strong> — column name appears once only.',
+    sql2AltR3b: 'Fastest &amp; safest way to touch only the default value (<code>SET DEFAULT 0</code> or <code>DROP DEFAULT</code>) without affecting other constraints!',
+    sql2Ch7Title: 'Clean SQL Coding Best Practices & MySQL Workbench Shortcuts <span class="h-sub-pill">Clean Code • Ctrl+B • Comments</span>',
+    sql2CleanH: 'Clean SQL Style Rules',
+    sql2CleanDesc: 'Professional SQL is written for <strong>humans</strong> first: clean code must be <strong>Simple, Readable, Logical, Changeable, and Reusable</strong>.',
+    sql2CleanList: '<div><strong>1. Short, Meaningful <code>snake_case</code> Names:</strong> Separate words with underscores (<code>_</code>) and stay concise—use <span class="mono font-bold text-[#0F766E]">purchase_number</span> instead of <span class="mono text-[#9F1239]">customer_purchase_unique_number</span>, and <span class="mono font-bold text-[#0F766E]">customer_id</span> instead of <span class="mono text-[#9F1239]">customer_purchase_id</span>.</div><div><strong>2. CAPITALIZE SQL Keywords:</strong> Write SQL keywords in UPPERCASE (<span class="mono">CREATE TABLE, SELECT, NOT NULL</span>) and database objects in lowercase (<span class="mono">sales, customers</span>) for instant visual contrast.</div><div><strong>3. Horizontal &amp; Vertical Organization + Indentation:</strong> Never cram an entire query onto one line; align columns and clauses vertically with consistent indentation.</div><div><strong>4. Three Ways to Organize &amp; Colorize SQL:</strong> (1) Ad-hoc external SQL formatter tools, (2) Workbench\'s built-in <strong>Beautify</strong> tool (<kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">B</kbd> brush icon), and (3) manual fine-tuning for clarity.</div><div><strong>5. Comments:</strong> Use <span class="mono">/* multi-line block comment */</span> for long notes, and <span class="mono">-- single-line comment</span> (MySQL rule: requires a <strong>space</strong> after <code>--</code>!) or <span class="mono"># single-line comment</span>.</div>',
+    sql2ShotEditorCap: '<strong>Real MySQL Workbench Editor Capture:</strong> <strong>SQL keywords in blue</strong>, <strong>object names in black</strong>, and <strong>numbers in orange</strong>. The blue dot beside line 1 marks each statement start, and <code>Limit to 1000 rows</code> caps <code>SELECT</code> preview rows. <strong>Pro Note on <code>INT(10)</code> on line 3:</strong> <code>(10)</code> is a legacy <em>display width</em> (deprecated in MySQL 8.0.17+)—it does NOT limit storage or digits (still a full 4-Byte integer up to 2.14 billion)!',
+    sql2BadLbl: 'Hard-to-Read Code (Avoid):',
+    sql2GoodLbl: 'Clean Formatted SQL (Ctrl+B):',
+    sql2Sc1: 'Execute <strong>only the current statement</strong> under your cursor (safe for testing one query).',
+    sql2Sc2: 'Execute the <strong>entire script</strong> (or only the highlighted selection if you selected specific lines).',
+    sql2Sc3: '<strong>Beautify / Reformat SQL:</strong> Auto-indents clauses and capitalizes SQL keywords in one shortcut!',
+    sql2FullScriptH: 'Complete Copy-Paste Practice Script for MySQL Workbench (Copy & Run)',
+    sql2FullScriptDesc: 'Paste this entire script into a fresh MySQL Workbench tab and press <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> (macOS: <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd>) to get 100% green checkmarks and practice every Module 02 concept end-to-end!',
+    sql2LabTitle: 'Interactive MySQL Lab: Data Type & Byte Inspector + Constraints & CASCADE Simulator <span class="h-sub-pill">Interactive Workbench Lab</span>',
+    sql2TabTypes: '1. Data Type & Byte Inspector',
+    sql2TabConstraints: '2. Constraints & ON DELETE CASCADE Lab',
+    sql2TypeHint: 'Pick a MySQL data type and enter any value (or click a quick preset) to see whether MySQL accepts or rejects it, exact byte storage, and the required quotes rule!',
+    sql2TypeLbl: 'Column Data Type:',
+    sql2ValLbl: 'Sample Value to Test:',
+    sql2QuickPresets: 'Quick Tests:',
+    sql2MetBytes: 'Storage (Bytes)',
+    sql2MetQuotes: 'Quotes Rule',
+    sql2MetNote: 'Engine Note',
+    sql2ConLabHint: 'Toggle constraints below, run real <code>INSERT</code> / <code>DELETE</code> operations, and watch the simulated <strong>Workbench Action Output</strong> log plus all three <code>ON DELETE</code> modes (<code>CASCADE</code> / <code>RESTRICT</code> / <code>SET NULL</code>) in action!',
+    sql2LabReset: 'Reset Tables',
+    sql2ActDef: 'INSERT without complaints (DEFAULT/1364)',
+    sql2ActDup: 'INSERT duplicate email (UNIQUE)',
+    sql2ActNullUk: 'INSERT NULL email (UNIQUE)',
+    sql2ActOrphan: 'INSERT sale for customer 999 (Error 1452)',
+    sql2ActDel: 'DELETE customer_id=1 (FK Action)',
+    sql2ExamSectionTitle: 'SQL Module 02 Exam (10 Applied Questions)',
+    sql2ExamTag: 'SQL Module 02 Exam (10 Applied Questions)',
     cmdSearchBtn: 'Search',
     cmdFootNav: '↑↓ Navigate • Enter Open • Esc Close',
     footerBio: 'A personal bilingual self-study notebook covering Excel, Statistics, SQL, and Data Cleaning with interactive simulators and applied quizzes.',
@@ -1300,6 +1714,7 @@ const i18n = {
     footerModM2: 'Distributions & Z-Score',
     footerModM3: 'Confidence Intervals & Means',
     footerModSql1: 'SQL Foundations & Keys',
+    footerModSql2: 'MySQL Workbench, Data Types & Constraints',
     footerToolsH: 'Tools & Preferences',
     footerToolSearch: 'Quick Search (Ctrl+K)',
     footerToolTutor: 'AI Study Tutor',
@@ -2775,6 +3190,62 @@ const examsStore = {
         ans: 1
       }
     ]
+  },
+  sql2: {
+    submitted: false,
+    answers: new Array(10).fill(null),
+    questions: [
+      {
+        ar: { q: '1. كيف يمكنك الاستعلام عن جدول customers داخل قاعدة بيانات sales دون تشغيل الأمر USE sales; مسبقاً؟', opts: ['بكتابة SELECT * FROM customers->sales;', 'باستخدام مُعامل النقطة (Dot Operator): SELECT * FROM sales.customers;', 'لا يمكن الاستعلام بدون USE أبداً', 'بكتابة REFRESH SCHEMAS;'], why: 'مُعامل النقطة (database_name.table_name) مثل sales.customers يحدد قاعدة البيانات والجدول معاً في جملة واحدة.' },
+        en: { q: '1. How can you query the customers table inside the sales database without running USE sales; first?', opts: ['Writing SELECT * FROM customers->sales;', 'Using the Dot Operator: SELECT * FROM sales.customers;', 'It is impossible without running USE first', 'Running REFRESH SCHEMAS;'], why: 'The Dot Operator (database_name.table_name) like sales.customers targets the schema and table directly in one statement.' },
+        ans: 1
+      },
+      {
+        ar: { q: '2. عند تخزين الاسم \'Ali\' (3 حروف إنجليزية) في عمود CHAR(5) (Fixed-Length Character) مقابل VARCHAR(5) (Variable-Length Character)، ما الفرق الدقيق في التخزين؟', opts: ['كلاهما يستهلك 5 بايت دائماً', 'VARCHAR(5) يستهلك 10 بايت ثابتة', 'CHAR(5) يحجز 5 بايت ثابتة دائماً، بينما VARCHAR(5) يستهلك 4 بايت (3 للحروف + 1 بايت لطول النص)', 'CHAR(5) يحذف الحروف الزائدة تلقائياً'], why: 'CHAR (Fixed-Length Character) يحجز الطول المحدد كاملاً، أما VARCHAR (Variable-Length Character) فيخزن النص الفعلي فقط + 1 أو 2 بايت لتسجيل الطول.' },
+        en: { q: '2. Storing \'Ali\' (3 ASCII characters) in CHAR(5) (Fixed-Length Character) vs. VARCHAR(5) (Variable-Length Character) — what is the exact storage difference?', opts: ['Both always consume 5 Bytes', 'VARCHAR(5) reserves 10 fixed Bytes', 'CHAR(5) always reserves 5 fixed Bytes, whereas VARCHAR(5) uses 4 Bytes (3 chars + 1 length Byte)', 'CHAR(5) strips characters automatically'], why: 'CHAR (Fixed-Length Character) reserves fixed slots, whereas VARCHAR (Variable-Length Character) stores only actual Bytes plus a 1–2 Byte length prefix.' },
+        ans: 2
+      },
+      {
+        ar: { q: '3. عمود العمر age نوعه TINYINT (عدد صحيح من 1 بايت). إذا أردنا تخزين أعمار من 0 حتى 200 دون خطأ، ماذا يجب أن نضيف؟', opts: ['UNSIGNED لأن TINYINT SIGNED يتوقف عند 127 بينما UNSIGNED يصل حتى 255', 'SIGNED لأن السالب يزيد الحد الأقصى', 'FLOAT لأن الأعمار تحتاج فواصل عشرية', 'BLOB (Binary Large Object) لأن الرقم كبير'], why: 'الافتراضي في MySQL هو TINYINT SIGNED (-128 إلى 127)؛ إضافة UNSIGNED ترفع النطاق الموجب إلى 0..255 بنفس البايت الواحد.' },
+        en: { q: '3. An age column uses TINYINT (1-Byte Integer). To store values from 0 up to 200 without overflow, what must you add?', opts: ['UNSIGNED, because TINYINT SIGNED tops out at 127 while UNSIGNED reaches 255', 'SIGNED, because negative values raise the upper ceiling', 'FLOAT, because ages require floating-point decimals', 'BLOB (Binary Large Object), because 200 is a binary object'], why: 'TINYINT defaults to SIGNED (-128 to 127); adding UNSIGNED shifts the 1-Byte range to 0..255.' },
+        ans: 0
+      },
+      {
+        ar: { q: '4. ما الدقة (Precision) والمقياس (Scale) للعدد 99.999، وأي نوع نختاره للرواتب والأسعار المالية؟', opts: ['Precision = 3 و Scale = 5، ونستخدم FLOAT', 'Precision = 2 و Scale = 3، ونستخدم DOUBLE', 'Precision = 99 و Scale = 999، ونستخدم INT (Integer)', 'Precision = 5 و Scale = 3، ونستخدم DECIMAL(Precision, Scale) لتجنب أخطاء التقريب الصامتة في FLOAT'], why: 'Precision هو إجمالي الأرقام (5) و Scale هو الأرقام بعد الفاصلة (3). للمال نستخدم DECIMAL دائماً لأن FLOAT/DOUBLE تقريبية وتقرّب دون تحذير.' },
+        en: { q: '4. What are the Precision and Scale of 99.999, and which type should be used for salaries and prices?', opts: ['Precision = 3, Scale = 5; use FLOAT', 'Precision = 2, Scale = 3; use DOUBLE', 'Precision = 99, Scale = 999; use INT (Integer)', 'Precision = 5, Scale = 3; always use DECIMAL(Precision, Scale) to avoid silent FLOAT rounding errors'], why: 'Precision is total digits (5) and Scale is digits after the decimal (3). Financial columns must use exact DECIMAL, never approximate FLOAT/DOUBLE.' },
+        ans: 3
+      },
+      {
+        ar: { q: '5. أي من القيم التالية يجب كتابتها داخل علامات تنصيص مفردة \'...\' في MySQL؟', opts: ['الأرقام فقط تُكتب داخل علامات تنصيص', 'القيم النصية (\'Ali\') والتواريخ (\'2026-12-15\')، بينما القيم الرقمية (42 و 99.50) تُكتب بدون تنصيص', 'التواريخ تُكتب بدون تنصيص أبداً', 'كل القيم بما فيها الأرقام يجب وضعها داخل تنصيص'], why: 'قاعدة التنصيص: النصوص والتواريخ والأوقات تُكتب داخل علامات تنصيص مفردة، والقيم الرقمية فقط تُكتب بدونها.' },
+        en: { q: '5. Which values must be wrapped in single quotes \'...\' in MySQL?', opts: ['Only numeric values use quotes', 'Strings (\'Ali\') and Dates/Times (\'2026-12-15\'), while Numeric values (42, 99.50) are written without quotes', 'Dates never use quotes', 'Every value including numbers must be quoted'], why: 'Strings and temporal literals require single quotes; only numeric literals are written unquoted.' },
+        ans: 1
+      },
+      {
+        ar: { q: '6. ماذا يحدث عند حذف عميل (customer_id = 1) من جدول customers إذا كان جدول sales يملك قيد FOREIGN KEY (المفتاح الأجنبي) مع ON DELETE CASCADE؟', opts: ['يمنع MySQL الحذف ويعرض خطأ 1451', 'يحذف جدول sales بالكامل (DROP TABLE)', 'يحذف MySQL تلقائياً جميع صفوف المبيعات المرتبطة بـ customer_id = 1 من جدول sales لمنع السجلات اليتيمة', 'يحوّل purchase_number إلى صفر'], why: 'ON DELETE CASCADE ينفّذ حذفاً متتابعاً لكل السجلات الابنة (Child) المرتبطة بالسجل الأب المحذوف.' },
+        en: { q: '6. What happens when you delete customer_id = 1 from customers if sales has a FOREIGN KEY with ON DELETE CASCADE?', opts: ['MySQL blocks the deletion with Error 1451', 'MySQL drops the entire sales table', 'MySQL automatically deletes all child sales rows linked to customer_id = 1 to prevent orphan records', 'MySQL sets purchase_number to zero'], why: 'ON DELETE CASCADE propagates parent deletions down to all matching child rows automatically.' },
+        ans: 2
+      },
+      {
+        ar: { q: '7. كيف تحذف قيد UNIQUE KEY (المفتاح الفريد) عن عمود email_address في MySQL، ولماذا؟', opts: ['بأمر DROP UNIQUE email_address;', 'بأمر DELETE INDEX email_address;', 'لا يمكن حذف UNIQUE KEY بعد إنشائه', 'بأمر ALTER TABLE customers DROP INDEX email_address; لأن MySQL ينفّذ UNIQUE KEY كفهرس (Index) داخلياً'], why: 'كل UNIQUE KEY في MySQL يعمل كـ Index تلقائياً (وليس العكس)، لذلك يُحذف بأمر ALTER TABLE ... DROP INDEX.' },
+        en: { q: '7. How do you remove a UNIQUE KEY constraint from email_address in MySQL, and why?', opts: ['DROP UNIQUE email_address;', 'DELETE INDEX email_address;', 'A UNIQUE KEY can never be removed', 'ALTER TABLE customers DROP INDEX email_address; because MySQL implements UNIQUE KEYs as Indexes internally'], why: 'Every UNIQUE KEY in MySQL creates an underlying Index (though regular Indexes are not unique), so removal uses DROP INDEX.' },
+        ans: 3
+      },
+      {
+        ar: { q: '8. لماذا ظهر خطأ Error Code: 1364 (Field doesn\'t have a default value) عند تنفيذ INSERT بدون ذكر أحد الأعمدة؟', opts: ['لأن العمود عليه قيد NOT NULL ولا يملك قيد DEFAULT يملؤه تلقائياً في الوضع الصارم (Strict Mode)', 'لأن الجدول لا يحتوي على BLOB (Binary Large Object)', 'لأن الكلمات المفتاحية كُتبت بأحرف كبيرة', 'لأن الفاصلة المنقوطة ; موجودة في نهاية الأمر'], why: 'إذا كان العمود NOT NULL ولم يُحدد له DEFAULT، فإن أي INSERT يتجاهل ذلك العمود يرفع Error 1364 في الوضع الصارم (Strict Mode).' },
+        en: { q: '8. Why does MySQL raise Error Code: 1364 ("Field doesn\'t have a default value") during an INSERT?', opts: ['The omitted column has a NOT NULL constraint and no DEFAULT value defined in Strict Mode', 'The table has no BLOB (Binary Large Object) column', 'SQL keywords were capitalized', 'The query ended with a semicolon ;'], why: 'Omitting a NOT NULL column with no DEFAULT constraint triggers Error 1364 in Strict Mode (STRICT_TRANS_TABLES).' },
+        ans: 0
+      },
+      {
+        ar: { q: '9. لديك ثلاث قيم لعدد الشكاوى في صفوف عملاء: (4، 6، NULL) مقابل (4، 6، 0). ما نتيجة دالة AVG() (المتوسط الحسابي) في الحالتين؟', opts: ['كلاهما يعطي 3.33 لأن NULL تساوي صفراً', 'في حالة NULL يكون المتوسط 5.0 (لأن NULL يُتجاهل)، أما مع 0 فيهبط المتوسط إلى 3.33', 'كلاهما يعطي 5.0 لأن AVG تتجاهل الأصفار', 'في حالة NULL يتوقف الاستعلام بخطأ'], why: 'NULL تعني قيمة مفقودة/مجهولة تتجاهلها AVG() (Average) و COUNT(col)، أما 0 فقيمة رقمية مؤكدة تدخل في الحساب وتغيّر المتوسط!' },
+        en: { q: '9. Compare AVG() (Average) across two sets of complaint counts: (4, 6, NULL) vs. (4, 6, 0). What are the results?', opts: ['Both return 3.33 because NULL equals zero', 'With NULL, AVG() is 5.0 (NULL is ignored); with 0, AVG() drops to 3.33 (0 is counted)', 'Both return 5.0 because AVG ignores zeros', 'NULL crashes AVG() with an error'], why: 'NULL means unknown/missing and is skipped by AVG() (Average), whereas 0 is a real numeric value included in the denominator.' },
+        ans: 1
+      },
+      {
+        ar: { q: '10. في MySQL Workbench، ما وظيفة الاختصار Ctrl+B، وما الفرق بين Ctrl+Enter و Ctrl+Shift+Enter؟', opts: ['Ctrl+B يحذف القاعدة؛ Ctrl+Enter يغلق البرنامج', 'كلاهما ينفّذ نفس الشيء تماماً', 'Ctrl+B ينسّق الكود تلقائياً (Beautify)؛ Ctrl+Enter ينفّذ الأمر الحالي فقط؛ Ctrl+Shift+Enter ينفّذ السكربت كله', 'Ctrl+B يضيف FOREIGN KEY (مفتاح أجنبي) تلقائياً'], why: 'Ctrl+B (وفي macOS: Cmd+B) يعيد تنسيق الكود وتكبير الكلمات المفتاحية؛ Ctrl+Enter ينفّذ الجملة عند المؤشر فقط، بينما Ctrl+Shift+Enter ينفّذ كامل السكربت.' },
+        en: { q: '10. In MySQL Workbench, what does Ctrl+B do, and how does Ctrl+Enter differ from Ctrl+Shift+Enter?', opts: ['Ctrl+B drops the database; Ctrl+Enter closes Workbench', 'All three shortcuts do the exact same thing', 'Ctrl+B auto-formats (Beautify) SQL; Ctrl+Enter runs only the current statement; Ctrl+Shift+Enter runs the entire script', 'Ctrl+B automatically creates a Foreign Key'], why: 'Ctrl+B (macOS: Cmd+B) formats SQL cleanly, Ctrl+Enter executes the statement under the cursor, and Ctrl+Shift+Enter executes the full script.' },
+        ans: 2
+      }
+    ]
   }
 };
 
@@ -3397,6 +3868,567 @@ function resetExam(modKey) {
 }
 
 /* =========================================
+   SQL MODULE 02 INTERACTIVE LAB (DATA TYPES & CONSTRAINTS)
+========================================= */
+const sql2LabState = {
+  activeTab: 'types',
+  unique: true,
+  default0: true,
+  notNull: true,
+  fkAction: 'cascade', // 'cascade' | 'restrict' | 'set_null'
+  nextCustId: 3,
+  nextSaleNum: 104,
+  customers: [],
+  sales: [],
+  logs: []
+};
+
+function escapeSql2Html(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function utf8ByteLength(str) {
+  let bytes = 0;
+  for (const ch of String(str || '')) {
+    const cp = ch.codePointAt(0);
+    if (cp <= 0x7f) bytes += 1;
+    else if (cp <= 0x7ff) bytes += 2;
+    else if (cp <= 0xffff) bytes += 3;
+    else bytes += 4;
+  }
+  return bytes;
+}
+
+function setSql2LabTab(tab) {
+  sql2LabState.activeTab = tab === 'constraints' ? 'constraints' : 'types';
+  const pTypes = document.getElementById('sql2PanelTypes');
+  const pCon = document.getElementById('sql2PanelConstraints');
+  const tTypes = document.getElementById('sql2TabTypes');
+  const tCon = document.getElementById('sql2TabConstraints');
+  const isTypes = sql2LabState.activeTab === 'types';
+  if (pTypes) pTypes.classList.toggle('hidden', !isTypes);
+  if (pCon) pCon.classList.toggle('hidden', isTypes);
+  if (tTypes) {
+    tTypes.classList.toggle('active', isTypes);
+    tTypes.setAttribute('aria-selected', isTypes ? 'true' : 'false');
+  }
+  if (tCon) {
+    tCon.classList.toggle('active', !isTypes);
+    tCon.setAttribute('aria-selected', !isTypes ? 'true' : 'false');
+  }
+  if (isTypes) evaluateSql2TypeLab();
+  else renderSql2ConstraintLab();
+}
+
+function applySql2TypePreset(typeKey, val) {
+  const sel = document.getElementById('sql2TypeSelect');
+  const inp = document.getElementById('sql2TypeInput');
+  if (sel) sel.value = typeKey;
+  if (inp) inp.value = val;
+  evaluateSql2TypeLab();
+}
+
+function evaluateSql2TypeLab() {
+  const sel = document.getElementById('sql2TypeSelect');
+  const inp = document.getElementById('sql2TypeInput');
+  const statusEl = document.getElementById('sql2TypeStatus');
+  const bytesEl = document.getElementById('sql2TypeBytes');
+  const quotesEl = document.getElementById('sql2TypeQuotes');
+  const noteEl = document.getElementById('sql2TypeNote');
+  const sqlEl = document.getElementById('sql2TypeSql');
+  if (!sel || !inp || !statusEl) return;
+
+  const isAr = currentLang === 'ar';
+  const typeKey = sel.value;
+  const raw = String(inp.value ?? '').trim();
+  const chars = [...raw].length;
+  const rawBytes = utf8ByteLength(raw);
+
+  let ok = true;
+  let kind = 'ok';
+  let statusMsg = '';
+  let bytesText = '';
+  let quotesText = '';
+  let noteText = '';
+  let colDef = '';
+  let insertVal = '';
+
+  if (typeKey === 'char5') {
+    colDef = 'code CHAR(5) NOT NULL';
+    quotesText = isAr ? "إلزامي: '...'" : "Required: '...'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    if (chars > 5) {
+      ok = false; kind = 'err';
+      bytesText = `${rawBytes} B (Overflow)`;
+      noteText = isAr ? 'تجاوز الحد (5 أحرف)' : 'Exceeds 5 chars';
+      statusMsg = isAr
+        ? `مرفوض (Error 1406): النص "${raw}" طوله ${chars} أحرف، أكبر من CHAR(5)!`
+        : `REJECTED (Error 1406): "${raw}" is ${chars} chars, exceeding CHAR(5)!`;
+    } else {
+      const fixedBytes = Math.max(5, rawBytes + (5 - chars));
+      bytesText = `${fixedBytes} B (${isAr ? 'ثابت' : 'fixed'})`;
+      noteText = isAr ? `يحجز 5 خانات دائماً (+${5 - chars} فراغ)` : `Always reserves 5 slots (+${5 - chars} pad)`;
+      statusMsg = isAr
+        ? `مقبول: يخزّن "${raw}" في CHAR(5) مع حجز 5 خانات ثابتة دائماً.`
+        : `ACCEPTED: "${raw}" stored in CHAR(5) using 5 fixed character slots.`;
+    }
+  } else if (typeKey === 'varchar5') {
+    colDef = 'first_name VARCHAR(5) NOT NULL';
+    quotesText = isAr ? "إلزامي: '...'" : "Required: '...'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    if (chars > 5) {
+      ok = false; kind = 'err';
+      bytesText = `${rawBytes} B (Overflow)`;
+      noteText = isAr ? 'تجاوز الحد (5 أحرف)' : 'Exceeds 5 chars';
+      statusMsg = isAr
+        ? `مرفوض (Error 1406): النص "${raw}" طوله ${chars} أحرف، أكبر من VARCHAR(5)!`
+        : `REJECTED (Error 1406): "${raw}" is ${chars} chars, exceeding VARCHAR(5)!`;
+    } else {
+      bytesText = `${rawBytes} + 1 = ${rawBytes + 1} B`;
+      noteText = isAr ? `${rawBytes} بايت نص + 1 بايت للطول` : `${rawBytes} text B + 1 length B`;
+      statusMsg = isAr
+        ? `مقبول: يخزّن "${raw}" بمرونة في ${rawBytes} بايت + 1 بايت طول = ${rawBytes + 1} بايت فقط!`
+        : `ACCEPTED: "${raw}" stored flexibly in ${rawBytes} B + 1 length byte = ${rawBytes + 1} B!`;
+    }
+  } else if (typeKey === 'enum_mf') {
+    colDef = "gender ENUM('M', 'F') NOT NULL";
+    quotesText = isAr ? "إلزامي: 'M' أو 'F'" : "Required: 'M' or 'F'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    if (raw === 'M' || raw === 'F') {
+      bytesText = '1 B (index)';
+      noteText = isAr ? `مؤشر داخلي = ${raw === 'M' ? 1 : 2}` : `Internal index = ${raw === 'M' ? 1 : 2}`;
+      statusMsg = isAr
+        ? `مقبول: القيمة '${raw}' موجودة ضمن القائمة المسموحة ENUM('M','F').`
+        : `ACCEPTED: '${raw}' matches the allowed ENUM('M','F') list.`;
+    } else {
+      ok = false; kind = 'err';
+      bytesText = '0 B (Rejected)';
+      noteText = isAr ? 'خارج القائمة المسموحة' : 'Not in allowed list';
+      statusMsg = isAr
+        ? `مرفوض (Error 1265): القيمة '${raw}' ليست 'M' ولا 'F' — يرفضها ENUM في الوضع الصارم!`
+        : `REJECTED (Error 1265): '${raw}' is neither 'M' nor 'F' — rejected by ENUM in strict mode!`;
+    }
+  } else if (typeKey === 'tinyint_s' || typeKey === 'tinyint_u') {
+    const isUnsigned = typeKey === 'tinyint_u';
+    const min = isUnsigned ? 0 : -128;
+    const max = isUnsigned ? 255 : 127;
+    colDef = isUnsigned ? 'age TINYINT UNSIGNED' : 'temp_delta TINYINT';
+    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+    insertVal = raw || '0';
+    const isIntStr = /^-?\d+$/.test(raw);
+    const num = Number(raw);
+    if (!isIntStr || !Number.isFinite(num)) {
+      ok = false; kind = 'err';
+      bytesText = '1 B';
+      noteText = isAr ? 'يجب إدخال عدد صحيح فقط' : 'Whole integer required';
+      statusMsg = isAr
+        ? `مرفوض (Error 1366): "${raw}" ليس عدداً صحيحاً (Integers لا تقبل نصوصاً ولا كسوراً عشرية)!`
+        : `REJECTED (Error 1366): "${raw}" is not a valid whole integer (no quotes or decimals)!`;
+    } else if (num < min || num > max) {
+      ok = false; kind = 'err';
+      bytesText = '1 B (Out of range)';
+      noteText = `Range: ${min} .. ${max}`;
+      statusMsg = isAr
+        ? `مرفوض (Error 1264 Out of Range): الرقم ${num} خارج نطاق TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'}!`
+        : `REJECTED (Error 1264 Out of Range): ${num} is outside TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'}!`;
+    } else {
+      bytesText = '1 B';
+      noteText = `Range: ${min} .. ${max}`;
+      statusMsg = isAr
+        ? `مقبول: الرقم ${num} داخل نطاق TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'} ويستهلك 1 بايت فقط.`
+        : `ACCEPTED: ${num} fits cleanly inside TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'} (1 byte).`;
+    }
+  } else if (typeKey === 'decimal62') {
+    colDef = 'salary DECIMAL(6, 2) NOT NULL';
+    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+    insertVal = raw || '0.00';
+    const match = /^-?(\d+)(?:\.(\d+))?$/.exec(raw);
+    if (!match) {
+      ok = false; kind = 'err';
+      bytesText = '3 B (Fixed-Point)';
+      noteText = 'Max: 9999.99';
+      statusMsg = isAr
+        ? `مرفوض: "${raw}" ليس عدداً عشرياً صالحاً لـ DECIMAL(6, 2).`
+        : `REJECTED: "${raw}" is not a valid decimal number for DECIMAL(6, 2).`;
+    } else {
+      const intDigits = match[1].replace(/^0+(?=\d)/, '').length;
+      const fracDigits = match[2] ? match[2].length : 0;
+      if (intDigits > 4) {
+        ok = false; kind = 'err';
+        bytesText = '3 B (Overflow)';
+        noteText = isAr ? 'الحد الأقصى قبل الفاصلة 4 أرقام' : 'Max 4 digits before decimal';
+        statusMsg = isAr
+          ? `مرفوض (Error 1264): في DECIMAL(6, 2) الحد الأقصى هو 9999.99 (Precision=6, Scale=2 → 4 أرقام قبل الفاصلة فقط)!`
+          : `REJECTED (Error 1264): DECIMAL(6, 2) allows max 9999.99 (Precision=6, Scale=2 → 4 integer digits max)!`;
+      } else {
+        bytesText = '3 B (Exact)';
+        noteText = fracDigits > 2
+          ? (isAr ? 'يُقرّب إلى خانتين عشريتين (Scale=2)' : 'Rounds to 2 decimal places (Scale=2)')
+          : (isAr ? 'تخزين مالي دقيق 100%' : '100% exact financial storage');
+        statusMsg = isAr
+          ? `مقبول بدقة تامة: يُخزّن ${Number(raw).toFixed(2)} في DECIMAL(6, 2) بدون أي انحراف ثنائي.`
+          : `ACCEPTED (Exact): Stores ${Number(raw).toFixed(2)} in DECIMAL(6, 2) with zero binary rounding drift.`;
+      }
+    }
+  } else if (typeKey === 'float32') {
+    colDef = 'sensor_val FLOAT';
+    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+    insertVal = raw === '0.1 + 0.2' ? '0.1 + 0.2' : (raw || '0.0');
+    bytesText = '4 Bytes (32-bit, ~7 digits)';
+    if (raw === '0.1 + 0.2') {
+      kind = 'info';
+      noteText = isAr ? 'انحراف تقريب صامت (No Warning!)' : 'Silent drift (No Warning!)';
+      statusMsg = isAr
+        ? 'تحذير Floating-Point: القيمة 0.1 + 0.2 تُخزّن تقريبياً كـ 0.3000000119 بدون أي تحذير! لا تستخدم FLOAT للأموال أبداً.'
+        : 'Floating-Point Warning: 0.1 + 0.2 stores approximately as 0.3000000119 with NO warning! Never use FLOAT for money.';
+    } else if (/^-?\d+(\.\d+)?$/.test(raw)) {
+      const f32 = Math.fround(Number(raw));
+      noteText = `32-bit ≈ ${f32}`;
+      statusMsg = isAr
+        ? `مقبول (تقريبي): يُخزّن في FLOAT (4 بايت) كقيمة تقريبية ${f32} دون تحذير تقريب.`
+        : `ACCEPTED (Approximate): Stored in 4-Byte FLOAT as ~${f32} with silent rounding.`;
+    } else {
+      ok = false; kind = 'err';
+      noteText = isAr ? 'قيمة رقمية مطلوبة' : 'Numeric value required';
+      statusMsg = isAr ? `مرفوض: "${raw}" ليس رقماً صالحاً لـ FLOAT.` : `REJECTED: "${raw}" is not a valid FLOAT literal.`;
+    }
+  } else if (typeKey === 'date') {
+    colDef = 'date_of_purchase DATE NOT NULL';
+    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD'" : "Required: 'YYYY-MM-DD'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    let valid = false;
+    if (m) {
+      const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]);
+      const dt = new Date(Date.UTC(yr, mo - 1, dy));
+      valid = yr >= 1000 && yr <= 9999 && dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy;
+    }
+    bytesText = '3 Bytes';
+    if (valid) {
+      noteText = isAr ? 'تاريخ تقويمي صحيح بدون وقت' : 'Valid calendar date only';
+      statusMsg = isAr
+        ? `مقبول: التاريخ '${raw}' يطابق صيغة MySQL القياسية 'YYYY-MM-DD' داخل علامات تنصيص.`
+        : `ACCEPTED: '${raw}' is a valid MySQL DATE ('YYYY-MM-DD') inside single quotes.`;
+    } else {
+      ok = false; kind = 'err';
+      noteText = isAr ? 'تاريخ تقويمي غير صالح' : 'Invalid calendar DATE';
+      statusMsg = isAr
+        ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً بصيغة 'YYYY-MM-DD' (مثلاً فبراير لا يحتوي على 31 يوماً)!`
+        : `REJECTED (Error 1292): '${raw}' is not a valid calendar DATE in 'YYYY-MM-DD' (e.g., Feb 31 does not exist)!`;
+    }
+  } else if (typeKey === 'datetime') {
+    colDef = 'event_time DATETIME NOT NULL';
+    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(raw);
+    let valid = false;
+    if (m) {
+      const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]), ss = Number(m[6]);
+      const dt = new Date(Date.UTC(yr, mo - 1, dy));
+      valid = yr >= 1000 && yr <= 9999 && dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy && hh <= 23 && mm <= 59 && ss <= 59;
+    }
+    bytesText = '5 Bytes (No Time Zone)';
+    if (valid) {
+      noteText = isAr ? 'ثابت بدون تحويل منطقة زمنية' : 'No time-zone conversion';
+      statusMsg = isAr
+        ? `مقبول: DATETIME يخزّن '${raw}' تماماً كما كُتب دون تحويل حسب المنطقة الزمنية (نطاق 1000–9999).`
+        : `ACCEPTED: DATETIME stores '${raw}' verbatim with no time-zone conversion (years 1000–9999).`;
+    } else {
+      ok = false; kind = 'err';
+      noteText = isAr ? 'الصيغة YYYY-MM-DD HH:MM:SS' : 'Format YYYY-MM-DD HH:MM:SS';
+      statusMsg = isAr
+        ? `مرفوض (Error 1292): '${raw}' لا يطابق صيغة DATETIME القياسية 'YYYY-MM-DD HH:MM:SS'.`
+        : `REJECTED (Error 1292): '${raw}' does not match DATETIME format 'YYYY-MM-DD HH:MM:SS'.`;
+    }
+  } else if (typeKey === 'timestamp') {
+    colDef = 'created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP';
+    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
+    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(raw);
+    let valid = false;
+    if (m) {
+      const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]);
+      const hh = m[4] ? Number(m[4]) : 0, mm = m[5] ? Number(m[5]) : 0, ss = m[6] ? Number(m[6]) : 0;
+      const dt = new Date(Date.UTC(yr, mo - 1, dy, hh, mm, ss));
+      const calOk = dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy && hh <= 23 && mm <= 59 && ss <= 59;
+      const minTs = Date.UTC(1970, 0, 1, 0, 0, 1);
+      const maxTs = Date.UTC(2038, 0, 19, 3, 14, 7);
+      valid = calOk && dt.getTime() >= minTs && dt.getTime() <= maxTs;
+    }
+    bytesText = '4 Bytes (UTC)';
+    if (valid) {
+      noteText = isAr ? 'يتحول تلقائياً حسب Time Zone' : 'Auto-converts per Time Zone';
+      statusMsg = isAr
+        ? `مقبول: يُخزّن بتوقيت UTC (Coordinated Universal Time) ضمن النطاق الصحيح (1970-01-01 00:00:01 حتى 2038-01-19 03:14:07) ويتكيف مع المنطقة الزمنية.`
+        : `ACCEPTED: Stored in UTC (Coordinated Universal Time) within 1970-01-01 00:00:01 to 2038-01-19 03:14:07 and converts per session time zone.`;
+    } else {
+      ok = false; kind = 'err';
+      noteText = isAr ? 'تاريخ غير صالح أو خارج 1970–2038' : 'Invalid date or outside 1970–2038 UTC';
+      statusMsg = isAr
+        ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً داخل نطاق TIMESTAMP (من 1970-01-01 00:00:01 حتى 2038-01-19 03:14:07 UTC — استخدم DATETIME للسنوات الأبعد!).`
+        : `REJECTED (Error 1292): '${raw}' is not a valid calendar value inside TIMESTAMP's UTC range (1970-01-01 00:00:01 to 2038-01-19 03:14:07 — use DATETIME for wider years!).`;
+    }
+  }
+
+  statusEl.className = `sql-sim-status ${kind} !mt-0`;
+  statusEl.textContent = statusMsg;
+  if (bytesEl) bytesEl.textContent = bytesText;
+  if (quotesEl) quotesEl.textContent = quotesText;
+  if (noteEl) noteEl.textContent = noteText;
+  if (sqlEl) {
+    sqlEl.textContent =
+      `CREATE TABLE demo_table (\n    ${colDef}\n);\n\n` +
+      `INSERT INTO demo_table VALUES (${insertVal});  -- ${ok ? 'OK' : 'ERROR'}`;
+  }
+}
+
+function resetSql2ConstraintLab() {
+  sql2LabState.unique = true;
+  sql2LabState.default0 = true;
+  sql2LabState.notNull = true;
+  sql2LabState.fkAction = 'cascade';
+  sql2LabState.nextCustId = 3;
+  sql2LabState.nextSaleNum = 104;
+  sql2LabState.customers = [
+    { id: 1, name: 'Ali Khaled', email: 'ali.khaled@student.com', complaints: 0 },
+    { id: 2, name: 'Nadia Hassan', email: 'nadia@company.com', complaints: 2 }
+  ];
+  sql2LabState.sales = [
+    { num: 101, date: '2026-12-15', custId: 1, item: 'A-10' },
+    { num: 102, date: '2026-12-16', custId: 1, item: 'B-22' },
+    { num: 103, date: '2026-12-16', custId: 2, item: 'A-10' }
+  ];
+  sql2LabState.logs = [
+    {
+      kind: 'ok',
+      action: 'CREATE TABLE customers & sales (seed 2 customers, 3 sales)',
+      msg: '0 row(s) affected — Ready to test constraints'
+    }
+  ];
+  renderSql2ConstraintLab();
+}
+
+function toggleSql2Constraint(key) {
+  if (Object.prototype.hasOwnProperty.call(sql2LabState, key)) {
+    sql2LabState[key] = !sql2LabState[key];
+    renderSql2ConstraintLab();
+  }
+}
+
+function cycleSql2FkAction() {
+  const order = ['cascade', 'restrict', 'set_null'];
+  const idx = order.indexOf(sql2LabState.fkAction);
+  sql2LabState.fkAction = order[(idx + 1) % order.length];
+  renderSql2ConstraintLab();
+}
+
+function runSql2ConstraintAction(act) {
+  const isAr = currentLang === 'ar';
+  if (act === 'insert_no_complaints') {
+    const id = sql2LabState.nextCustId;
+    const email = `user${id}@mail.com`;
+    const actionSql = `INSERT INTO customers (first_name, email_address) VALUES ('Omar #${id}', '${email}');`;
+    if (sql2LabState.default0) {
+      sql2LabState.customers.push({ id, name: `Omar #${id}`, email, complaints: 0 });
+      sql2LabState.nextCustId += 1;
+      sql2LabState.logs.unshift({
+        kind: 'ok',
+        action: actionSql,
+        msg: isAr ? '1 row(s) affected — طبّق MySQL قيد DEFAULT 0 تلقائياً!' : '1 row(s) affected — MySQL auto-filled DEFAULT 0!'
+      });
+    } else if (sql2LabState.notNull) {
+      sql2LabState.logs.unshift({
+        kind: 'err',
+        action: actionSql,
+        msg: "Error Code: 1364. Field 'number_of_complaints' doesn't have a default value (NOT NULL + no DEFAULT!)"
+      });
+    } else {
+      sql2LabState.customers.push({ id, name: `Omar #${id}`, email, complaints: null });
+      sql2LabState.nextCustId += 1;
+      sql2LabState.logs.unshift({
+        kind: 'warn',
+        action: actionSql,
+        msg: isAr ? '1 row(s) affected — خُزّنت القيمة كـ NULL (لا يوجد DEFAULT ولا NOT NULL).' : '1 row(s) affected — Stored as NULL (no DEFAULT, no NOT NULL).'
+      });
+    }
+  } else if (act === 'insert_dup_email') {
+    const dupEmail = 'ali.khaled@student.com';
+    const actionSql = `INSERT INTO customers (first_name, email_address, number_of_complaints) VALUES ('Duplicate', '${dupEmail}', 0);`;
+    const exists = sql2LabState.customers.some(c => c.email === dupEmail);
+    if (sql2LabState.unique && exists) {
+      sql2LabState.logs.unshift({
+        kind: 'err',
+        action: actionSql,
+        msg: `Error Code: 1062. Duplicate entry '${dupEmail}' for key 'customers.email_address' (UNIQUE KEY blocked!)`
+      });
+    } else {
+      const id = sql2LabState.nextCustId;
+      sql2LabState.customers.push({ id, name: 'Duplicate', email: dupEmail, complaints: 0 });
+      sql2LabState.nextCustId += 1;
+      sql2LabState.logs.unshift({
+        kind: 'warn',
+        action: actionSql,
+        msg: isAr ? '1 row(s) affected — سُمح بالتكرار لأن UNIQUE KEY معطّل!' : '1 row(s) affected — Duplicate allowed because UNIQUE KEY is OFF!'
+      });
+    }
+  } else if (act === 'insert_null_email') {
+    const id = sql2LabState.nextCustId;
+    const actionSql = `INSERT INTO customers (first_name, email_address, number_of_complaints) VALUES ('Guest #${id}', NULL, 0);`;
+    sql2LabState.customers.push({ id, name: `Guest #${id}`, email: null, complaints: 0 });
+    sql2LabState.nextCustId += 1;
+    sql2LabState.logs.unshift({
+      kind: 'ok',
+      action: actionSql,
+      msg: isAr
+        ? '1 row(s) affected — نجح حتى مع UNIQUE KEY لأن UNIQUE يسمح بـ NULL (مجهول ≠ مجهول)!'
+        : '1 row(s) affected — Succeeded even with UNIQUE ON because UNIQUE KEY allows NULLs in MySQL!'
+    });
+  } else if (act === 'insert_orphan_sale') {
+    const actionSql = "INSERT INTO sales (date_of_purchase, customer_id, item_code) VALUES ('2026-12-17', 999, 'C-30');";
+    sql2LabState.logs.unshift({
+      kind: 'err',
+      action: actionSql,
+      msg: isAr
+        ? 'Error Code: 1452. فشل قيد FOREIGN KEY — لا يوجد عميل برقم customer_id = 999 في جدول customers!'
+        : 'Error Code: 1452. Cannot add child row: a foreign key constraint fails (customer_id = 999 does not exist in customers!)'
+    });
+  } else if (act === 'delete_parent') {
+    const actionSql = 'DELETE FROM customers WHERE customer_id = 1;';
+    const hasParent = sql2LabState.customers.some(c => c.id === 1);
+    if (!hasParent) {
+      sql2LabState.logs.unshift({
+        kind: 'warn',
+        action: actionSql,
+        msg: isAr ? '0 row(s) affected — العميل #1 محذوف بالفعل (اضغط إعادة ضبط الجداول).' : '0 row(s) affected — Customer #1 already deleted (click Reset Tables).'
+      });
+    } else {
+      const childCount = sql2LabState.sales.filter(s => s.custId === 1).length;
+      if (sql2LabState.fkAction === 'cascade') {
+        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+        sql2LabState.sales = sql2LabState.sales.filter(s => s.custId !== 1);
+        sql2LabState.logs.unshift({
+          kind: 'ok',
+          action: actionSql,
+          msg: isAr
+            ? `1 row(s) affected — ON DELETE CASCADE حذف تلقائياً ${childCount} فاتورة تابعة في sales!`
+            : `1 row(s) affected — ON DELETE CASCADE automatically deleted ${childCount} linked child row(s) in sales!`
+        });
+      } else if (sql2LabState.fkAction === 'set_null') {
+        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+        sql2LabState.sales = sql2LabState.sales.map(s => s.custId === 1 ? { ...s, custId: null } : s);
+        sql2LabState.logs.unshift({
+          kind: 'warn',
+          action: actionSql,
+          msg: isAr
+            ? `1 row(s) affected — ON DELETE SET NULL أبقى الفواتير وحوّل customer_id فيها إلى NULL!`
+            : `1 row(s) affected — ON DELETE SET NULL kept ${childCount} sales row(s) and set their customer_id to NULL!`
+        });
+      } else if (childCount > 0) {
+        sql2LabState.logs.unshift({
+          kind: 'err',
+          action: actionSql,
+          msg: `Error Code: 1451. Cannot delete parent row: a foreign key constraint fails (RESTRICT blocked deleting ${childCount} child sales rows!)`
+        });
+      } else {
+        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+        sql2LabState.logs.unshift({ kind: 'ok', action: actionSql, msg: '1 row(s) affected' });
+      }
+    }
+  }
+  if (sql2LabState.logs.length > 6) sql2LabState.logs.length = 6;
+  renderSql2ConstraintLab();
+}
+
+function buildSql2LabDdl() {
+  const nn = sql2LabState.notNull ? ' NOT NULL' : '';
+  const def = sql2LabState.default0 ? ' DEFAULT 0' : '';
+  const uk = sql2LabState.unique ? ',\n    UNIQUE KEY (email_address)' : '';
+  const onDel = sql2LabState.fkAction === 'cascade'
+    ? 'ON DELETE CASCADE'
+    : (sql2LabState.fkAction === 'set_null' ? 'ON DELETE SET NULL' : 'ON DELETE RESTRICT');
+  return (
+    `CREATE TABLE customers (\n` +
+    `    customer_id          INT AUTO_INCREMENT,\n` +
+    `    first_name           VARCHAR(50) NOT NULL,\n` +
+    `    email_address        VARCHAR(100),\n` +
+    `    number_of_complaints INT${nn}${def},\n` +
+    `    PRIMARY KEY (customer_id)${uk}\n` +
+    `);\n\n` +
+    `CREATE TABLE sales (\n` +
+    `    purchase_number  INT PRIMARY KEY,\n` +
+    `    date_of_purchase DATE NOT NULL,\n` +
+    `    customer_id      INT,\n` +
+    `    item_code        VARCHAR(10) NOT NULL,\n` +
+    `    FOREIGN KEY (customer_id)\n` +
+    `        REFERENCES customers (customer_id)\n` +
+    `        ${onDel}\n` +
+    `);`
+  );
+}
+
+function renderSql2ConstraintLab() {
+  const syncToggle = (id, isOn, text) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.classList.toggle('is-on', isOn);
+    el.setAttribute('aria-pressed', isOn ? 'true' : 'false');
+    el.textContent = text;
+  };
+  const fkLabel = sql2LabState.fkAction === 'cascade'
+    ? 'ON DELETE CASCADE'
+    : (sql2LabState.fkAction === 'set_null' ? 'ON DELETE SET NULL' : 'ON DELETE RESTRICT');
+  syncToggle('sql2TogUnique', sql2LabState.unique, `UNIQUE (email): ${sql2LabState.unique ? 'ON' : 'OFF'}`);
+  syncToggle('sql2TogDefault', sql2LabState.default0, `DEFAULT 0 (complaints): ${sql2LabState.default0 ? 'ON' : 'OFF'}`);
+  syncToggle('sql2TogNotNull', sql2LabState.notNull, `NOT NULL (complaints): ${sql2LabState.notNull ? 'ON' : 'OFF'}`);
+  syncToggle('sql2TogCascade', sql2LabState.fkAction === 'cascade', `Foreign Key Action: ${fkLabel}`);
+
+  const cEl = document.getElementById('sql2LabCustomersTbl');
+  if (cEl) {
+    const rows = sql2LabState.customers.map(c =>
+      `<tr><td data-label="customer_id" class="mono font-bold text-[#0F766E]">${c.id}</td><td data-label="first_name">${escapeSql2Html(c.name)}</td><td data-label="email_address" class="mono text-[0.73rem]">${c.email === null ? '<span class="text-[#9F1239] font-bold">NULL</span>' : escapeSql2Html(c.email)}</td><td data-label="complaints" class="mono font-bold">${c.complaints === null ? '<span class="text-[#9F1239]">NULL</span>' : c.complaints}</td></tr>`
+    ).join('');
+    cEl.innerHTML = `<div class="table-responsive has-mobile-cards !mt-0"><table class="calc-table case-table sql2-mini-table"><thead><tr><th>customer_id</th><th>first_name</th><th>email_address</th><th>complaints</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  const sEl = document.getElementById('sql2LabSalesTbl');
+  if (sEl) {
+    const rows = sql2LabState.sales.length
+      ? sql2LabState.sales.map(s =>
+          `<tr><td data-label="purchase_number" class="mono font-bold">${s.num}</td><td data-label="date_of_purchase" class="mono whitespace-nowrap">${s.date}</td><td data-label="customer_id (Foreign Key)" class="mono font-bold text-[#1D4ED8]">${s.custId === null ? '<span class="text-[#9F1239]">NULL</span>' : s.custId}</td><td data-label="item_code" class="mono">${escapeSql2Html(s.item)}</td></tr>`
+        ).join('')
+      : `<tr><td colspan="4" class="text-center text-[#64748B] mono">(0 rows)</td></tr>`;
+    sEl.innerHTML = `<div class="table-responsive has-mobile-cards !mt-0"><table class="calc-table case-table sql2-mini-table"><thead><tr><th>purchase_number</th><th>date_of_purchase</th><th>customer_id (Foreign Key)</th><th>item_code</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  }
+
+  const logEl = document.getElementById('sql2LabLog');
+  if (logEl) {
+    const rows = sql2LabState.logs.map((entry) => {
+      const badge = entry.kind === 'err' ? 'ERROR' : (entry.kind === 'warn' ? 'WARN' : 'OK');
+      const cls = entry.kind === 'err' ? 'row-err' : (entry.kind === 'warn' ? 'row-warn' : 'row-ok');
+      return `<tr class="${cls}"><td class="font-extrabold">${badge}</td><td>${escapeSql2Html(entry.action)}</td><td>${escapeSql2Html(entry.msg)}</td></tr>`;
+    }).join('');
+    logEl.innerHTML = `<table><thead><tr><th style="width:12%;">Status</th><th style="width:43%;">Action</th><th style="width:45%;">Message</th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+
+  const ddlEl = document.getElementById('sql2LabDdl');
+  if (ddlEl) ddlEl.textContent = buildSql2LabDdl();
+}
+
+function renderSql2Lab() {
+  evaluateSql2TypeLab();
+  renderSql2ConstraintLab();
+}
+
+function initSql2Lab() {
+  resetSql2ConstraintLab();
+  setSql2LabTab('types');
+}
+
+/* =========================================
    LANGUAGE & THEME SWITCHERS
 ========================================= */
 function updateThemeToggleLabel() {
@@ -3931,6 +4963,7 @@ const aiTutorCtrl = (() => {
     const m2 = document.getElementById('workspace-m2');
     const m3 = document.getElementById('workspace-m3');
     const sql1 = document.getElementById('workspace-sql1');
+    const sql2 = document.getElementById('workspace-sql2');
     let activeEl = document.getElementById('directory-view');
     let moduleLabel = 'Track Directory';
     let trackLabel = currentTrack;
@@ -3954,6 +4987,10 @@ const aiTutorCtrl = (() => {
     } else if (sql1 && sql1.classList.contains('active')) {
       activeEl = sql1;
       moduleLabel = 'SQL Module 01: SQL Foundations, Relational Databases & Keys';
+      trackLabel = 'sql';
+    } else if (sql2 && sql2.classList.contains('active')) {
+      activeEl = sql2;
+      moduleLabel = 'SQL Module 02: MySQL Workbench, Data Types, Constraints & Clean SQL';
       trackLabel = 'sql';
     }
 
@@ -4002,6 +5039,7 @@ const aiTutorCtrl = (() => {
     const m2 = document.getElementById('workspace-m2');
     const m3 = document.getElementById('workspace-m3');
     const sql1 = document.getElementById('workspace-sql1');
+    const sql2 = document.getElementById('workspace-sql2');
     if (ex1 && ex1.classList.contains('active')) {
       badge.textContent = currentLang === 'ar' ? 'السياق: إكسل 01 • الواجهة والاختصارات' : 'Context: Excel 01 • Interface & Shortcuts';
     } else if (m1 && m1.classList.contains('active')) {
@@ -4012,6 +5050,8 @@ const aiTutorCtrl = (() => {
       badge.textContent = currentLang === 'ar' ? 'السياق: الوحدة 03 • Confidence Intervals & Two Means' : 'Context: Module 03 • CI & Comparing Two Means';
     } else if (sql1 && sql1.classList.contains('active')) {
       badge.textContent = currentLang === 'ar' ? 'السياق: SQL 01 • الأساسيات والمفاتيح والعلاقات' : 'Context: SQL 01 • Foundations, RDBMS & Keys';
+    } else if (sql2 && sql2.classList.contains('active')) {
+      badge.textContent = currentLang === 'ar' ? 'السياق: SQL 02 • MySQL Workbench والأنواع والقيود' : 'Context: SQL 02 • Workbench, Data Types & Constraints';
     } else {
       const t = tracksDirectory[currentTrack];
       badge.textContent = t ? t.badge : 'TRACK 01 • MICROSOFT EXCEL';

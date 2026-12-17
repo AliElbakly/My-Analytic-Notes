@@ -3054,8 +3054,8 @@
             </div>
 
             <!-- DELETE vs TRUNCATE vs DROP comparison -->
-            <div class="mt-4 overflow-x-auto">
-              <table class="case-table">
+            <div class="table-responsive has-mobile-cards mt-4">
+              <table class="calc-table case-table">
                 <thead>
                   <tr>
                     <th style="width:18%;" data-i18n="sql1DelCol1">الأمر</th>
@@ -3173,8 +3173,8 @@
           <!-- Databases vs Spreadsheets -->
           <div class="white-sheet">
             <h3 class="text-[#0F172A] text-[1.03rem] font-extrabold mb-2" data-i18n="sql1VsH">قواعد البيانات (Databases) مقابل جداول البيانات (Spreadsheets مثل Excel)</h3>
-            <div class="overflow-x-auto">
-              <table class="case-table">
+            <div class="table-responsive has-mobile-cards">
+              <table class="calc-table case-table">
                 <thead>
                   <tr>
                     <th style="width:22%;" data-i18n="sql1VsC1">معيار المقارنة</th>
@@ -3498,6 +3498,1222 @@
       </section>
     </div>
 
+    <!-- =========================================================
+         VIEW SQL2: SQL MODULE 02 — MYSQL WORKBENCH, DATA TYPES, CONSTRAINTS & CLEAN SQL
+    ========================================================= -->
+    <div id="workspace-sql2" class="workspace-view">
+      <div class="back-bar px-4 py-3 mb-6 flex items-center justify-between flex-wrap gap-3">
+        <button type="button" class="back-btn" onclick="openTrackDirectory('sql')">
+          <svg class="w-4 h-4 shrink-0 icon-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>
+          </svg>
+          <span data-i18n="backToMods">العودة إلى بطاقات الوحدات (Modules)</span>
+        </button>
+        <span class="mono text-xs font-bold tracking-wider text-[var(--brand-teal)]">SQL • MODULE 02</span>
+      </div>
+
+      <!-- HERO SECTION (SQL Module 02) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-center pt-1 pb-8">
+        <div class="lg:col-span-6 min-w-0">
+          <div class="module-kicker mb-3.5">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/><line x1="9" y1="10" x2="9" y2="20"/>
+            </svg>
+            <span>MODULE 02 • MYSQL WORKBENCH, DATA TYPES, CONSTRAINTS &amp; CLEAN SQL</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-[2.2rem] font-extrabold leading-tight text-[var(--text-primary)] mb-3.5" data-i18n="sql2HeroTitle">الوحدة الثانية: بيئة MySQL Workbench، أنواع البيانات، القيود (Constraints)، وقواعد كتابة SQL النظيفة</h1>
+          <p class="text-[0.98rem] text-[var(--text-muted)] leading-relaxed mb-5 max-w-[610px]" data-i18n="sql2HeroSub">
+            دليل عملي متكامل يأخذك داخل <bdi dir="ltr">MySQL Workbench</bdi> بلقطات حقيقية من البرنامج: إنشاء قواعد البيانات، أهمية الفاصلة المنقوطة (<bdi dir="ltr">;</bdi>) وأمر <bdi dir="ltr">USE</bdi> ومُعامل النقطة (<bdi dir="ltr">Dot Operator</bdi>)، اختيار أنواع البيانات بدقة (<bdi dir="ltr">CHAR, VARCHAR, ENUM, INT, DECIMAL, FLOAT, DATE, DATETIME, TIMESTAMP, BLOB</bdi>)، بناء الجداول وتطبيق القيود الخمسة (<bdi dir="ltr">PRIMARY KEY, FOREIGN KEY + ON DELETE CASCADE, UNIQUE KEY &amp; Indexes, DEFAULT, NOT NULL</bdi>)، وأصول كتابة كود <bdi dir="ltr">SQL (Structured Query Language)</bdi> نظيف وقابل للصيانة.
+          </p>
+          <div class="flex gap-2 flex-wrap">
+            <a href="#sql2-workbench" class="t-chip">MySQL Workbench &amp; Database</a>
+            <a href="#sql2-strings" class="t-chip">CHAR • VARCHAR • ENUM</a>
+            <a href="#sql2-numeric" class="t-chip">INT • DECIMAL • FLOAT</a>
+            <a href="#sql2-dates-tables" class="t-chip">DATE • BLOB • CREATE TABLE</a>
+            <a href="#sql2-pk-fk" class="t-chip">PK (Primary Key) • FK (Foreign Key) • CASCADE</a>
+            <a href="#sql2-constraints-more" class="t-chip">UNIQUE • DEFAULT • NOT NULL</a>
+            <a href="#sql2-clean-code" class="t-chip">Clean SQL &amp; Ctrl+B</a>
+            <a href="#sql2-lab" class="t-chip">Types &amp; Constraints Lab</a>
+            <a href="#sql2-exam" class="t-chip">Module 02 Quiz</a>
+          </div>
+        </div>
+
+        <!-- SQL Module 02 Quick Reference Cheat Sheet -->
+        <div class="lg:col-span-6 min-w-0">
+          <div class="notebook-card">
+            <div class="spiral-rings" aria-hidden="true">
+              <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+              <div class="ring"></div><div class="ring"></div><div class="ring"></div>
+              <div class="ring"></div>
+            </div>
+            <div class="nb-header">
+              <span class="nb-topic-tag flex items-center gap-2">
+                <svg class="w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="16" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+                <span data-i18n="sql2CheatTitle">SQL Module 02 — خريطة الأنواع والقيود و MySQL Workbench</span>
+              </span>
+              <span class="mono text-xs font-bold text-[#0F766E] bg-[#CCFBF1] px-2.5 py-1 rounded-md">MySQL 8.0</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[0.82rem]">
+              <div class="white-sheet !p-3.5">
+                <strong class="text-[#0F172A] block mb-1.5" data-i18n="sql2Cheat1">أوامر البدء و MySQL Workbench</strong>
+                <div class="mono text-[0.73rem] text-[#334155] leading-relaxed" dir="ltr">
+                  CREATE DATABASE IF NOT EXISTS sales;<br>
+                  USE sales; &nbsp;|&nbsp; sales.customers<br>
+                  Ctrl+Enter (1) &bull; Ctrl+Shift+Enter (All)<br>
+                  Ctrl+B (Beautify / Reformat SQL)
+                </div>
+              </div>
+              <div class="white-sheet !p-3.5">
+                <strong class="text-[#0F172A] block mb-1.5" data-i18n="sql2Cheat2">أنواع البيانات الأساسية</strong>
+                <div class="mono text-[0.72rem] text-[#334155] leading-relaxed" dir="ltr">
+                  String: CHAR, VARCHAR, ENUM<br>
+                  Numeric: INT, DECIMAL(Precision, Scale), FLOAT<br>
+                  Time &amp; Binary: DATE, DATETIME, TIMESTAMP, BLOB
+                </div>
+              </div>
+              <div class="white-sheet !p-3.5">
+                <strong class="text-[#0F172A] block mb-1.5" data-i18n="sql2Cheat3">القيود الخمسة (SQL Constraints)</strong>
+                <div class="flex flex-wrap gap-1.5 mt-1">
+                  <span class="ktag ktag-pk">PRIMARY KEY</span>
+                  <span class="ktag ktag-fk">FOREIGN KEY</span>
+                  <span class="ktag ktag-uk">UNIQUE KEY</span>
+                  <span class="ktag ktag-nn">DEFAULT</span>
+                  <span class="ktag ktag-nn">NOT NULL</span>
+                </div>
+              </div>
+              <div class="white-sheet !p-3.5">
+                <strong class="text-[#0F172A] block mb-1.5" data-i18n="sql2Cheat4">قواعد الكود النظيف والتنصيص</strong>
+                <div class="mono text-[0.73rem] text-[#334155] leading-relaxed" dir="ltr">
+                  Quotes: 'Ali', '2026-12-15' (NOT numbers)<br>
+                  Keywords: UPPERCASE | Objects: snake_case<br>
+                  Comments: /* block */ &bull; -- space &bull; #
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 01: INSTALLING MYSQL, CREATING DATABASES & WORKBENCH ANATOMY -->
+      <section id="sql2-workbench" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 01</span>
+            <span data-i18n="sql2Ch1Title">تثبيت MySQL وإنشاء قاعدة البيانات وتشريح واجهة MySQL Workbench <span class="h-sub-pill">CREATE DATABASE • USE • Schemas • Output</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-7 white-sheet" style="border-inline-start: 5px solid #0F766E;">
+              <h3 class="text-[#0F766E] text-[1.04rem] font-extrabold" data-i18n="sql2WbSetupH">1. تثبيت MySQL من الصفر حتى أول استعلام (Zero-to-First-Query)</h3>
+              <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2WbSetupDesc">
+                عند تثبيت <strong><bdi dir="ltr">MySQL Installer</bdi></strong> تحصل على مكوّنين يعملان معاً: <strong><bdi dir="ltr">MySQL Server</bdi></strong> (المحرك الخلفي لنظام إدارة قواعد البيانات العلائقية <bdi dir="ltr">RDBMS — Relational Database Management System</bdi> الذي يخزّن الجداول وينفّذ الاستعلامات) و<strong><bdi dir="ltr">MySQL Workbench</bdi></strong> (الواجهة الرسومية <bdi dir="ltr">GUI — Graphical User Interface</bdi> التي نكتب فيها كود <bdi dir="ltr">SQL — Structured Query Language</bdi> ونفحص الجداول).
+              </p>
+              <div class="mt-2.5 p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4] text-[0.83rem] text-[#134E4A] space-y-1" data-i18n="sql2InstallSteps">
+                <div><strong>خطوة 1 (التحميل):</strong> حمّل <strong><bdi dir="ltr">MySQL Community Server + MySQL Workbench</bdi></strong> (عبر <bdi dir="ltr">MySQL Installer</bdi> على <bdi dir="ltr">Windows</bdi> أو ملفات <bdi dir="ltr">DMG (Disk Image)</bdi> على <bdi dir="ltr">macOS</bdi>).</div>
+                <div><strong>خطوة 2 (الإعداد):</strong> أثناء التثبيت أنشئ كلمة مرور لحساب المدير <strong><bdi dir="ltr">root</bdi></strong> واحتفظ بالمنفذ الافتراضي <strong><bdi dir="ltr">localhost:3306</bdi></strong>.</div>
+                <div><strong>خطوة 3 (الاتصال):</strong> افتح <bdi dir="ltr">MySQL Workbench</bdi> واضغط على <strong><bdi dir="ltr">Local instance MySQL80</bdi></strong> (رقم <bdi dir="ltr">80</bdi> يشير للإصدار <bdi dir="ltr">MySQL 8.0</bdi>) ثم أدخل كلمة مرور <bdi dir="ltr">root</bdi>.</div>
+                <div><strong>خطوة 4 (أول تبويب):</strong> افتح تبويب كود جديد عبر <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">T</kbd> (<bdi dir="ltr">macOS:</bdi> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">T</kbd>)، اكتب كودك، ثم شغّله بـ <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Enter</kbd>.</div>
+              </div>
+              <div class="mt-2.5 p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[0.83rem] text-[#1E3A8A]" data-i18n="sql2SchemaSynNote">
+                <strong>توضيح مهم للمبتدئين:</strong> في <bdi dir="ltr">MySQL</bdi> كلمة <strong><bdi dir="ltr">SCHEMA</bdi></strong> مرادفة تماماً لكلمة <strong><bdi dir="ltr">DATABASE</bdi></strong> (<bdi dir="ltr">CREATE SCHEMA</bdi> = <bdi dir="ltr">CREATE DATABASE</bdi>)؛ وقاعدة البيانات <strong><bdi dir="ltr">sys</bdi></strong> الظاهرة في اللقطة هي قاعدة نظام مدمجة خاصة بـ <bdi dir="ltr">MySQL</bdi> — <strong>لا تحذفها أبداً</strong>! كما يمكنك تسمية قاعدة البيانات <bdi dir="ltr">sales</bdi> وبداخلها جدول اسمه أيضاً <bdi dir="ltr">sales</bdi> (<bdi dir="ltr">sales.sales</bdi>) دون أي تعارض.
+              </div>
+
+              <h3 class="text-[#0F766E] text-[1.02rem] font-extrabold mt-4" data-i18n="sql2CreateDbH">2. إنشاء قاعدة البيانات، أهمية الفاصلة المنقوطة (; )، وأمر USE</h3>
+              <div class="sql-code-box"><span class="scom">-- 1) Create the database safely (won't fail if it already exists)</span>
+<span class="skw">CREATE DATABASE IF NOT EXISTS</span> <span class="stbl">sales</span>;
+
+<span class="scom">-- 2) Set 'sales' as the active default database before creating tables</span>
+<span class="skw">USE</span> <span class="stbl">sales</span>;  <span class="scom"># Single-line MySQL comment</span></div>
+
+              <div class="mt-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[0.85rem] text-[#1E293B] space-y-2" data-i18n="sql2WbBullets">
+                <div><strong>• أهمية الفاصلة المنقوطة (<bdi dir="ltr">; — Statement Terminator</bdi>):</strong> تُخبر محرك <bdi dir="ltr">MySQL</bdi> أين ينتهي الأمر الحالي بالضبط. إذا كتبت أمرين متتاليين بدون <bdi dir="ltr">;</bdi> بينهما سيعتبرهما المحرك جملة واحدة ويعرض خطأ نحوياً (<bdi dir="ltr">Syntax Error</bdi>)!</div>
+                <div><strong>• لماذا نضيف <bdi dir="ltr">IF NOT EXISTS</bdi>؟</strong> تحمي السكربت من التوقف بخطأ إذا كانت قاعدة البيانات <bdi dir="ltr">sales</bdi> موجودة مسبقاً (تعطي تحذيراً لطيفاً بدلاً من إيقاف التنفيذ).</div>
+                <div><strong>• تحديث قسم <bdi dir="ltr">SCHEMAS</bdi> (<bdi dir="ltr">Refresh</bdi>):</strong> بعد تشغيل <bdi dir="ltr">CREATE DATABASE</bdi> اضغط أيقونة السهمين الدائريين في أعلى يمين لوحة <bdi dir="ltr">SCHEMAS</bdi> ليظهر اسم قاعدة البيانات الجديدة، وبعد تشغيل <bdi dir="ltr">USE sales;</bdi> سيظهر اسمها <strong>بخط عريض (<bdi dir="ltr">Bold</bdi>)</strong> دلالةً على أنها القاعدة النشطة.</div>
+                <div><strong>• العناصر الأربعة داخل كل Schema:</strong> <strong><bdi dir="ltr">Tables</bdi></strong> (الجداول التي تخزن البيانات)، <strong><bdi dir="ltr">Views</bdi></strong> (جداول افتراضية محفوظة من استعلامات)، <strong><bdi dir="ltr">Stored Procedures</bdi></strong> (إجراءات SQL محفوظة قابلة لإعادة التشغيل)، و<strong><bdi dir="ltr">Functions</bdi></strong> (دوال مخصصة ترجع قيمة).</div>
+                <div><strong>• أيقونة التفاصيل (<bdi dir="ltr">i — Schema / Table Inspector</bdi>):</strong> عند الوقوف بالماوس على اسم القاعدة أو الجدول تظهر أيقونة <strong><bdi dir="ltr">i</bdi></strong>؛ الضغط عليها يفتح تفاصيل كاملة: الأعمدة (<bdi dir="ltr">Columns</bdi>)، الفهارس (<bdi dir="ltr">Indexes</bdi>)، المفاتيح الأجنبية (<bdi dir="ltr">Foreign Keys</bdi>)، وكود <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> المولّد فعلياً.</div>
+              </div>
+
+              <div class="kid-story" data-i18n="sql2WbKid">
+                <strong>شرح مبسط:</strong> تخيل <bdi dir="ltr">MySQL Server</bdi> كأمين مكتبة سريع داخل مخزن ضخم، و<bdi dir="ltr">MySQL Workbench</bdi> هو مكتب الاستقبال الذي تتحدث معه منه. أمر <bdi dir="ltr">USE sales;</bdi> يشبه قولك له: «افتح لي غرفة المبيعات الآن»، والفاصلة المنقوطة <bdi dir="ltr">;</bdi> مثل النقطة في نهاية الجملة ليعرف أن طلبك الأول انتهى قبل أن يبدأ بالثاني!
+              </div>
+            </div>
+
+            <!-- Real MySQL Workbench Screenshots: Navigator Schemas + Object Info -->
+            <div class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+              <figure class="wb-shot-frame m-0">
+                <div class="wb-shot-bar">
+                  <span>Navigator &bull; SCHEMAS</span>
+                  <span class="text-[#0F766E]">REAL CAPTURE</span>
+                </div>
+                <div class="wb-shot-canvas">
+                  <img src="./assets/screenshots/sql2-wb-schemas.png" alt="MySQL Workbench Navigator SCHEMAS panel showing refresh icon, bold active sales database, Tables, Views, Stored Procedures, and Functions" class="wb-shot-img wb-native-narrow" onclick="openWbLightbox(this)" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="wb-shot-cap" data-i18n="sql2ShotSchemasCap">
+                  <strong>لوحة <bdi dir="ltr">SCHEMAS</bdi> الحقيقية:</strong> لاحظ أيقونة التحديث (<bdi dir="ltr">Refresh</bdi>) في الأعلى، واسم <strong><bdi dir="ltr">sales</bdi></strong> بالخط العريض بعد <bdi dir="ltr">USE sales;</bdi>، والأقسام الأربعة: <bdi dir="ltr">Tables, Views, Stored Procedures, Functions</bdi>.
+                </figcaption>
+              </figure>
+
+              <figure class="wb-shot-frame m-0">
+                <div class="wb-shot-bar">
+                  <span>Information &bull; Object Info</span>
+                  <span class="text-[#1D4ED8]">SCHEMA DETAILS</span>
+                </div>
+                <div class="wb-shot-canvas">
+                  <img src="./assets/screenshots/sql2-wb-info.png" alt="MySQL Workbench Object Info panel showing selected table columns and underlined primary key" class="wb-shot-img wb-native-narrow" onclick="openWbLightbox(this)" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="wb-shot-cap" data-i18n="sql2ShotInfoCap">
+                  <strong>لوحة <bdi dir="ltr">Object Info</bdi> الحقيقية:</strong> تعرض فوراً تفاصيل الجدول المحدد وأعمدته مع تسطير المفتاح الأساسي (<bdi dir="ltr">Primary Key</bdi>)؛ وللتفاصيل الكاملة اضغط أيقونة <bdi dir="ltr">i</bdi> بجانب الجدول.
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <!-- Full-Width Crisp Showcase for Action Output Screenshot (1:1 968px native resolution) -->
+          <div class="scroll-hint-bar" data-i18n="scrollHint">اسحب أفقياً لعرض كامل المخطط &larr; &rarr;</div>
+          <figure class="wb-shot-frame m-0">
+            <div class="wb-shot-bar">
+              <span>MySQL Workbench &bull; Action Output (Click to Zoom)</span>
+              <span class="text-[#0F766E]">REAL 1:1 CAPTURE</span>
+            </div>
+            <div class="wb-shot-canvas">
+              <img src="./assets/screenshots/sql2-wb-output.png" alt="MySQL Workbench Action Output panel displaying green checkmarks for ALTER TABLE and a red Error Code 1364 for missing default value followed by a successful INSERT" class="wb-shot-img wb-native-wide" onclick="openWbLightbox(this)" loading="lazy" decoding="async">
+            </div>
+            <figcaption class="wb-shot-cap" data-i18n="sql2ShotOutputCap">
+              <strong>لوحة المخرجات (<bdi dir="ltr">Action Output</bdi>) الحقيقية (معاينة تمهيدية للدرس 06):</strong> تعرض كل عملية برقمها ووقتها ونتيجتها ومدتها. <strong>العلامة الخضراء</strong> تعني نجاح الأمر (مثل <bdi dir="ltr">1 row(s) affected</bdi>)، بينما <strong>الدائرة الحمراء</strong> في الصف 39 تعرض مثالاً واقعياً من جدول <bdi dir="ltr">companies</bdi> لخطأ <bdi dir="ltr">Error Code: 1364 (Field 'company_name' doesn't have a default value)</bdi> الذي سنشرحه بالتفصيل في الدرس 06 وتم حله في الصف 40 بأمر <bdi dir="ltr">ALTER TABLE</bdi>!
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 02: STRING DATA TYPES (CHAR, VARCHAR, ENUM) & BYTE STORAGE -->
+      <section id="sql2-strings" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 02</span>
+            <span data-i18n="sql2Ch2Title">أنواع البيانات النصية وتخزين البايتات <span class="h-sub-pill">CHAR • VARCHAR • ENUM</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <div class="white-sheet mb-5" style="border-inline-start: 5px solid #2563EB;">
+            <h3 class="text-[#1D4ED8] text-[1.03rem] font-extrabold" data-i18n="sql2StrH">كيف يحسب MySQL طول النص (Length) وحجم التخزين بالبايت (Size in Bytes)؟</h3>
+            <p class="text-[0.89rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2StrDesc">
+              كل عمود في الجدول يجب أن يحدد <strong>نوع البيانات (<bdi dir="ltr">Data Type</bdi>)</strong> الذي سيحمله. في النصوص والأحرف والأرقام غير الحسابية (<bdi dir="ltr">Alphanumerics</bdi> مثل كود الصنف <bdi dir="ltr">'A-104'</bdi> أو الاسم <bdi dir="ltr">'Ali'</bdi>) نحدد الحد الأقصى لعدد الأحرف بين قوسين مثل <bdi dir="ltr">VARCHAR(50)</bdi>. في ترميز <strong><bdi dir="ltr">ASCII (American Standard Code for Information Interchange)</bdi></strong> والحروف الإنجليزية داخل <strong><bdi dir="ltr">utf8mb4 (Unicode Transformation Format — 8-bit, 4-byte)</bdi></strong>، كلمة <strong><bdi dir="ltr">'Ali'</bdi></strong> تتكون من <strong>3 رموز = 3 بايت</strong> (ملاحظة دقيقة: الحرف العربي يأخذ <strong>2 بايت</strong> والرموز التعبيرية 4 بايت في <bdi dir="ltr">utf8mb4</bdi>، لكن الرقم داخل <bdi dir="ltr">CHAR(N)</bdi> و<bdi dir="ltr">VARCHAR(N)</bdi> يحدد دائماً <strong>عدد الأحرف</strong> لا البايتات!).
+            </p>
+          </div>
+
+          <!-- Comparison Table: CHAR vs VARCHAR vs ENUM -->
+          <div class="white-sheet mb-5">
+            <div class="table-responsive has-mobile-cards !mt-0">
+              <table class="calc-table case-table">
+              <thead>
+                <tr>
+                  <th style="width:20%;" data-i18n="sql2StrCol1">نوع البيانات (بالاسم الكامل)</th>
+                  <th style="width:24%;" data-i18n="sql2StrCol2">طريقة التخزين والحد الأقصى</th>
+                  <th style="width:28%;" data-i18n="sql2StrCol3">حساب التخزين لكلمة 'Ali' في حجم (5)</th>
+                  <th style="width:28%;" data-i18n="sql2StrCol4">متى نستخدمه عملياً؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono font-bold text-[#0F766E]">CHAR(N)<br><span class="text-[0.72rem] font-normal text-[#475569]" data-i18n="sql2CharSub">Fixed-Length Character (نص ثابت الطول)</span></td>
+                  <td data-i18n="sql2CharStore"><strong>تخزين ثابت (<bdi dir="ltr">Fixed Storage</bdi>):</strong> يحجز دائماً <bdi dir="ltr">N</bdi> خانة كاملة حتى لو أدخلت نصاً أقصر. الحد الأقصى <strong>255 حرفاً</strong>.</td>
+                  <td data-i18n="sql2CharEx">في <bdi dir="ltr">CHAR(5)</bdi> يحجز <strong>5 بايت</strong> كاملة دائماً (<bdi dir="ltr">3</bdi> لـ <bdi dir="ltr">Ali</bdi> + <bdi dir="ltr">2</bdi> فراغ محجوز).</td>
+                  <td data-i18n="sql2CharUse">الأكواد ذات الطول الثابت دائماً: رمز الدولة القياسي (<bdi dir="ltr">ISO — International Organization for Standardization</bdi> مثل <bdi dir="ltr">'EG', 'SA'</bdi>)، الجنس (<bdi dir="ltr">'M', 'F'</bdi>)، كود منتج ثابت من 4 خانات.</td>
+                </tr>
+                <tr>
+                  <td class="mono font-bold text-[#1D4ED8]">VARCHAR(N)<br><span class="text-[0.72rem] font-normal text-[#475569]" data-i18n="sql2VarcharSub">Variable-Length Character (نص متغير الطول)</span></td>
+                  <td data-i18n="sql2VarcharStore"><strong>تخزين متغير (<bdi dir="ltr">Variable Storage</bdi>):</strong> يحجز طول النص الفعلي فقط + <strong>1 أو 2 بايت</strong> لتسجيل طول النص. حتى <strong>65,535 بايت</strong> لحد الصف.</td>
+                  <td data-i18n="sql2VarcharEx">في <bdi dir="ltr">VARCHAR(5)</bdi> يستهلك <strong>3 + 1 = 4 بايت</strong> فقط! ولو خزّنت <bdi dir="ltr">'A'</bdi> يستهلك <strong>1 + 1 = 2 بايت</strong> فقط.</td>
+                  <td data-i18n="sql2VarcharUse">الأكثر شيوعاً للنصوص المتفاوتة الطول: الأسماء (<bdi dir="ltr">first_name</bdi>)، البريد الإلكتروني (<bdi dir="ltr">email_address</bdi>)، والعناوين.</td>
+                </tr>
+                <tr>
+                  <td class="mono font-bold text-[#7C3AED]">ENUM(...)<br><span class="text-[0.72rem] font-normal text-[#475569]" data-i18n="sql2EnumSub">Enumeration (قائمة خيارات محددة)</span></td>
+                  <td data-i18n="sql2EnumStore"><strong>قائمة قيم محددة مسبقاً:</strong> يقبل قيمة واحدة فقط من القائمة المسموحة ويخزنها داخلياً كرقم صغير جداً (<strong>1–2 بايت</strong>).</td>
+                  <td data-i18n="sql2EnumEx">في <bdi dir="ltr">ENUM('M', 'F')</bdi>: قبول <bdi dir="ltr">'M'</bdi> أو <bdi dir="ltr">'F'</bdi> فقط (1 بايت). إدخال <bdi dir="ltr">'Male'</bdi> أو <bdi dir="ltr">'X'</bdi> يرفع <strong>خطأ (Error)</strong> فوراً في الوضع الصارم!</td>
+                  <td data-i18n="sql2EnumUse">حقول الخيارات الثابتة النادرة التغيير: النوع (<bdi dir="ltr">'M', 'F'</bdi>)، حالة الطلب (<bdi dir="ltr">'pending', 'paid', 'canceled'</bdi>).</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+            <div class="kid-story !mt-0" data-i18n="sql2StrKid">
+              <strong>شرح مبسط:</strong> <strong><bdi dir="ltr">CHAR(10)</bdi></strong> مثل صندوق شحن صلب يتسع لـ 10 كتب؛ حتى لو وضعت فيه 3 كتب (<bdi dir="ltr">'Ali'</bdi>) سيأخذ نفس المساحة في المخزن! أما <strong><bdi dir="ltr">VARCHAR(10)</bdi></strong> فمثل حقيبة قماشية مرنة تنكمش على مقاس الكتب الثلاثة بالضبط (مع بطاقة صغيرة بوزن 1 بايت مكتوب عليها «عدد الكتب = 3»). أما <strong><bdi dir="ltr">ENUM('M','F')</bdi></strong> فقائمة منسدلة مقفولة تمنع أي شخص من كتابة قيمة غير موجودة فيها!
+            </div>
+            <div class="practical-idea !mt-0" data-i18n="sql2StrWork">
+              <strong>تطبيق في الشركات:</strong> لماذا نستخدم <bdi dir="ltr">VARCHAR</bdi> للأرقام مثل أرقام الهواتف (<bdi dir="ltr">'+2010...'</bdi>) والرموز البريدية (<bdi dir="ltr">ZIP — Zone Improvement Plan</bdi>) وأكواد المنتجات (<bdi dir="ltr">'0045'</bdi>) بدلاً من <bdi dir="ltr">INT (Integer)</bdi>؟ لأننا لا نجري عليها عمليات جمع وطرح، ولأن <bdi dir="ltr">INT</bdi> سيحذف الصفر البادئ (<bdi dir="ltr">0045 &rarr; 45</bdi>) ويرفض علامة <bdi dir="ltr">+</bdi>!
+            </div>
+          </div>
+          <div class="mt-4 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[0.83rem] text-[#78350F]" data-i18n="sql2StrictModeNote">
+            <strong>ما هو الوضع الصارم (<bdi dir="ltr">Strict Mode — STRICT_TRANS_TABLES</bdi>)؟</strong> هو الإعداد الافتراضي في <bdi dir="ltr">MySQL 8.0</bdi>؛ وظيفته رفض أي بيانات غير صالحة فوراً برسالة خطأ واضحة (مثل إدخال <bdi dir="ltr">'X'</bdi> في <bdi dir="ltr">ENUM('M','F')</bdi> أو نص أطول من <bdi dir="ltr">VARCHAR(5)</bdi>) بدلاً من قص النص بصمت وإفساد بياناتك! وتذكّر: <strong>1 بايت (<bdi dir="ltr">Byte</bdi>) = 8 بت (<bdi dir="ltr">Bits — Binary Digits</bdi>)</strong>.
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 03: NUMERIC DATA TYPES (INTEGERS, FIXED-POINT DECIMAL & FLOATING-POINT) -->
+      <section id="sql2-numeric" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 03</span>
+            <span data-i18n="sql2Ch3Title">أنواع البيانات الرقمية: الأعداد الصحيحة، الدقة الثابتة (DECIMAL)، والعائمة (FLOAT) <span class="h-sub-pill">Signed/Unsigned • Precision &amp; Scale</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <!-- Part 1: Integers + Signed vs Unsigned -->
+          <div class="white-sheet mb-5" style="border-inline-start: 5px solid #0F766E;">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+              <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql2IntH">1. الأعداد الصحيحة — Integers (بدون فاصلة عشرية) و Signed مقابل Unsigned</h3>
+              <span class="sql-pill-tag sql-pill-dml">NO DECIMAL POINT</span>
+            </div>
+            <p class="text-[0.88rem] text-[#334155] mb-3 leading-relaxed" data-i18n="sql2IntDesc">
+              تُخزّن الأعداد الصحيحة فقط دون أي كسور. افتراضياً تكون كل أنواع <strong><bdi dir="ltr">INT (Integer)</bdi></strong> من نوع <strong><bdi dir="ltr">SIGNED</bdi> (موقّعة — الافتراضي، تسمح بالأرقام السالبة والموجبة)</strong>. أما إضافة كلمة <strong><bdi dir="ltr">UNSIGNED</bdi> (غير موقّعة — صفر وموجب فقط)</strong> فتضاعف الحد الأقصى الموجب بنفس حجم التخزين! مثلاً في <bdi dir="ltr">TINYINT</bdi> (1 بايت فقط = 256 قيمة ممكنة): من <bdi dir="ltr">-128</bdi> إلى <bdi dir="ltr">127</bdi> (<bdi dir="ltr">SIGNED</bdi>) أو من <bdi dir="ltr">0</bdi> إلى <bdi dir="ltr">255</bdi> (<bdi dir="ltr">UNSIGNED</bdi>) — مثالي لعمود العمر (<bdi dir="ltr">age</bdi>) أو عدد الشكاوى!
+            </p>
+            <div class="table-responsive has-mobile-cards">
+              <table class="calc-table case-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%;" data-i18n="sql2IntCol1">النوع</th>
+                    <th style="width:12%;" data-i18n="sql2IntCol2">الحجم</th>
+                    <th style="width:35%;" data-i18n="sql2IntCol3">النطاق الافتراضي (Signed: سالب وموجب)</th>
+                    <th style="width:35%;" data-i18n="sql2IntCol4">النطاق الموجب (Unsigned: 0 فأكثر)</th>
+                  </tr>
+                </thead>
+                <tbody class="mono text-[0.78rem]">
+                  <tr>
+                    <td class="font-bold text-[#0F766E]">TINYINT</td>
+                    <td class="whitespace-nowrap">1 Byte</td>
+                    <td dir="ltr" class="whitespace-nowrap">-128 &nbsp;to&nbsp; 127</td>
+                    <td dir="ltr" class="whitespace-nowrap">0 &nbsp;to&nbsp; 255</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-[#0F766E]">SMALLINT</td>
+                    <td class="whitespace-nowrap">2 Bytes</td>
+                    <td dir="ltr" class="whitespace-nowrap">-32,768 &nbsp;to&nbsp; 32,767</td>
+                    <td dir="ltr" class="whitespace-nowrap">0 &nbsp;to&nbsp; 65,535</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-[#0F766E]">MEDIUMINT</td>
+                    <td class="whitespace-nowrap">3 Bytes</td>
+                    <td dir="ltr" class="whitespace-nowrap">-8,388,608 &nbsp;to&nbsp; 8,388,607</td>
+                    <td dir="ltr" class="whitespace-nowrap">0 &nbsp;to&nbsp; 16,777,215</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-[#1D4ED8]">INT / INTEGER</td>
+                    <td class="whitespace-nowrap">4 Bytes</td>
+                    <td dir="ltr" class="whitespace-nowrap">-2,147,483,648 &nbsp;to&nbsp; 2,147,483,647</td>
+                    <td dir="ltr" class="whitespace-nowrap">0 &nbsp;to&nbsp; 4,294,967,295</td>
+                  </tr>
+                  <tr>
+                    <td class="font-bold text-[#7C3AED]">BIGINT</td>
+                    <td class="whitespace-nowrap">8 Bytes</td>
+                    <td dir="ltr" class="whitespace-nowrap">-9.22&times;10<sup>18</sup> &nbsp;to&nbsp; +9.22&times;10<sup>18</sup></td>
+                    <td dir="ltr" class="whitespace-nowrap">0 &nbsp;to&nbsp; 1.84&times;10<sup>19</sup></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Part 2 & 3: Fixed-Point DECIMAL (Precision & Scale) vs Floating-Point FLOAT/DOUBLE -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="white-sheet" style="border-inline-start: 5px solid #1D4ED8;">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-[#1D4ED8] text-[1.01rem] font-extrabold" data-i18n="sql2DecH">2. الأعداد ذات النقطة الثابتة — Fixed-Point (DECIMAL / NUMERIC)</h3>
+                <span class="sql-pill-tag sql-pill-ddl">EXACT VALUES</span>
+              </div>
+              <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2DecDesc">
+                تخزّن <strong>قيماً دقيقة 100% بدون أي خطأ تقريب</strong>؛ وتُعد <bdi dir="ltr">NUMERIC(p, s)</bdi> مرادفاً مطابقاً لـ <bdi dir="ltr">DECIMAL(p, s)</bdi> في <bdi dir="ltr">MySQL</bdi>. يعتمد تعريفها على مفهومين أساسيين:
+              </p>
+              <div class="mt-3 p-3.5 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE] text-[0.84rem] text-[#1E3A8A] space-y-1.5" data-i18n="sql2PrecScale">
+                <div><strong>• الدقة (<bdi dir="ltr">Precision — p</bdi>):</strong> <strong>إجمالي عدد الأرقام</strong> في العدد بالكامل (قبل الفاصلة العشرية وبعدها). في العدد <span class="mono font-extrabold">99.999</span> الدقة <strong><bdi dir="ltr">p = 5</bdi></strong>.</div>
+                <div><strong>• المقياس (<bdi dir="ltr">Scale — s</bdi>):</strong> عدد الأرقام <strong>بعد الفاصلة العشرية فقط</strong> (ويجب دائماً أن يكون <bdi dir="ltr">s &le; p</bdi>). في العدد <span class="mono font-extrabold">99.999</span> المقياس <strong><bdi dir="ltr">s = 3</bdi></strong>، إذن نوعه <span class="mono font-bold">DECIMAL(5, 3)</span>.</div>
+                <div><strong>• أمثلة عملية مهمة:</strong> <span class="mono font-bold">DECIMAL(6, 2)</span> يخزّن حتى <span class="mono">9999.99</span> (مثالي للأسعار والرواتب الصغيرة)، واختصار <span class="mono font-bold">DECIMAL(6)</span> يساوي تلقائياً <span class="mono font-bold">DECIMAL(6, 0)</span> (6 أرقام صحيحة دون كسور)!</div>
+              </div>
+              <div class="sql-code-box"><span class="scom">-- Exact financial columns: always use DECIMAL(p, s)</span>
+salary  <span class="skw">DECIMAL</span>(10, 2) <span class="skw">NOT NULL</span>,  <span class="scom">-- up to 99,999,999.99</span>
+tax_pct <span class="skw">NUMERIC</span>(5, 3)              <span class="scom">-- exact alias for DECIMAL(5,3), e.g. 99.999</span></div>
+            </div>
+
+            <div class="white-sheet" style="border-inline-start: 5px solid #D97706;">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-[#92400E] text-[1.01rem] font-extrabold" data-i18n="sql2FloatH">3. الأعداد ذات النقطة العائمة — Floating-Point (FLOAT &amp; DOUBLE)</h3>
+                <span class="sql-pill-tag sql-pill-dcl">APPROXIMATE • NO WARNING</span>
+              </div>
+              <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2FloatDesc">
+                تخزّن <strong>قيماً تقريبية (<bdi dir="ltr">Approximate Values</bdi>)</strong> بالنظام الثنائي لتمثيل أرقام ضخمة جداً أو صغيرة جداً بسرعة ومساحة أقل، لكنها قد <strong>تقرّب الرقم بصمت دون إظهار أي تحذير (<bdi dir="ltr">No Warning</bdi>)</strong>!
+              </p>
+              <div class="mt-3 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[0.84rem] text-[#78350F] space-y-1.5" data-i18n="sql2FloatList">
+                <div><strong>• <bdi dir="ltr">FLOAT</bdi> (دقة أحادية — <bdi dir="ltr">Single Precision</bdi>):</strong> حجمه <strong>4 بايت (32 بت)</strong>، يخصص <strong>23 بت</strong> للأرقام المعنوية (دقة تقريبية حتى <strong>~7 أرقام عشرية</strong>).</div>
+                <div><strong>• <bdi dir="ltr">DOUBLE</bdi> (دقة مزدوجة — <bdi dir="ltr">Double Precision</bdi>):</strong> حجمه <strong>8 بايت (64 بت)</strong>، يخصص <strong>53 بت</strong> للأرقام المعنوية (دقة تقريبية حتى <strong>~15–17 رقماً عشرياً</strong>).</div>
+                <div><strong>• القاعدة الذهبية لمحلل البيانات:</strong> <strong>لا تستخدم <bdi dir="ltr">FLOAT</bdi> أو <bdi dir="ltr">DOUBLE</bdi> أبداً مع الأموال أو الرواتب أو الفواتير</strong> لأن <span class="mono">0.1 + 0.2</span> قد تُخزّن كـ <span class="mono">0.30000000000000004</span>؛ استخدم <strong><bdi dir="ltr">DECIMAL(Precision, Scale)</bdi></strong> للمال، واحتفظ بـ <bdi dir="ltr">FLOAT/DOUBLE</bdi> للقياسات العلمية وإحداثيات <strong><bdi dir="ltr">GPS (Global Positioning System)</bdi></strong> والحساسات!</div>
+              </div>
+              <div class="kid-story" data-i18n="sql2NumKid">
+                <strong>شرح مبسط:</strong> <strong><bdi dir="ltr">DECIMAL</bdi></strong> مثل ميزان الصائغ للذهب (يحسب كل جرام بدقة تامة)، بينما <strong><bdi dir="ltr">FLOAT / DOUBLE</bdi></strong> مثل مقياس المسافات بين الكواكب (يقيس ملايين الكيلومترات بسهولة لكنه لا يهتم بفرق سنتيمتر واحد!).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 04: TEMPORAL TYPES, BLOB, CREATE TABLE ANATOMY & DOT OPERATOR -->
+      <section id="sql2-dates-tables" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 04</span>
+            <span data-i18n="sql2Ch4Title">التواريخ (DATE/DATETIME/TIMESTAMP)، ملفات BLOB، تشريح CREATE TABLE، ومُعامل النقطة <span class="h-sub-pill">Quotes Rule • Dot Operator</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <!-- Temporal + Quotes + BLOB -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-7 white-sheet" style="border-inline-start: 5px solid #0F766E;">
+              <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql2DateH">1. أنواع التواريخ والأوقات (Temporal Data Types) وقاعدة علامات التنصيص</h3>
+              <div class="table-responsive has-mobile-cards mt-3">
+                <table class="calc-table case-table">
+                  <thead>
+                    <tr>
+                      <th style="width:20%;" data-i18n="sql2DateCol1">النوع</th>
+                      <th style="width:28%;" data-i18n="sql2DateCol2">الصيغة القياسية ومثال</th>
+                      <th style="width:52%;" data-i18n="sql2DateCol3">الفرق الجوهري والمنطقة الزمنية (Time Zone)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="mono font-bold text-[#0F766E]">DATE</td>
+                      <td class="mono text-[0.76rem]" dir="ltr">'YYYY-MM-DD'<br>e.g. '2026-12-15'</td>
+                      <td data-i18n="sql2DateR1">تاريخ فقط بدون وقت (3 بايت، من عام <bdi dir="ltr">1000</bdi> إلى <bdi dir="ltr">9999</bdi>). مثالي لتاريخ الشراء أو الميلاد.</td>
+                    </tr>
+                    <tr>
+                      <td class="mono font-bold text-[#1D4ED8]">DATETIME</td>
+                      <td class="mono text-[0.76rem]" dir="ltr">'YYYY-MM-DD HH:MM:SS'<br>e.g. '2026-12-15 14:30:00'</td>
+                      <td data-i18n="sql2DateR2">تاريخ + وقت دقيق (ساعات:دقائق:ثوانٍ). <strong>لا يتحول حسب المنطقة الزمنية</strong> — يعرض دائماً نفس الوقت كما كُتب (نطاق <bdi dir="ltr">1000–9999</bdi>).</td>
+                    </tr>
+                    <tr>
+                      <td class="mono font-bold text-[#7C3AED]">TIMESTAMP</td>
+                      <td class="mono text-[0.76rem]" dir="ltr">'YYYY-MM-DD HH:MM:SS'<br>UTC-based</td>
+                      <td data-i18n="sql2DateR3">يُخزّن بتوقيت <strong><bdi dir="ltr">UTC (Coordinated Universal Time)</bdi></strong> ويتحول تلقائياً للمنطقة الزمنية لكل مستخدم (نطاق <bdi dir="ltr">1970-01-01</bdi> حتى <bdi dir="ltr">2038-01-19</bdi>) — مثالي لأعمدة <bdi dir="ltr">created_at</bdi> و<bdi dir="ltr">updated_at</bdi>.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="mt-3.5 p-3.5 rounded-xl bg-[#FFFBEB] border border-[#FCD34D] text-[0.85rem] text-[#78350F] space-y-1.5" data-i18n="sql2QuotesRule">
+                <div><strong>قاعدة التنصيص الذهبية (Quotes Rule):</strong> جميع القيم النصية (<bdi dir="ltr">'Ali'</bdi>, <bdi dir="ltr">'M'</bdi>) وقيم التواريخ والأوقات (<bdi dir="ltr">'2026-12-15'</bdi> — حيث <bdi dir="ltr">YYYY</bdi> = السنة من 4 أرقام، <bdi dir="ltr">MM</bdi> = الشهر، <bdi dir="ltr">DD</bdi> = اليوم، <bdi dir="ltr">HH:MM:SS</bdi> = ساعات بنظام 24 ساعة:دقائق:ثوانٍ) <strong>يجب كتابتها داخل علامات تنصيص مفردة (<bdi dir="ltr">'...'</bdi>)</strong>. <strong>القيم الرقمية فقط</strong> (<bdi dir="ltr">105, 99.50</bdi>) تُكتب <strong>بدون</strong> علامات تنصيص!</div>
+                <div><strong>الفرق بين <bdi dir="ltr">'Single Quotes'</bdi> و <bdi dir="ltr">`Backticks`</bdi>:</strong> علامات التنصيص المفردة (<bdi dir="ltr">'Ali'</bdi>) مخصصة <strong>للقيم والبيانات</strong> فقط، أما علامات <strong><bdi dir="ltr">Backticks (`sales`.`customers`)</bdi></strong> التي يضيفها <bdi dir="ltr">MySQL Workbench</bdi> فهي مخصصة <strong>لأسماء القواعد والجداول والأعمدة</strong> فقط (خاصةً لو احتوى الاسم على مسافة أو كلمة محجوزة).</div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 white-sheet flex flex-col justify-between" style="border-inline-start: 5px solid #7C3AED;">
+              <div>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <h3 class="text-[#5B21B6] text-[1.02rem] font-extrabold" data-i18n="sql2BlobH">2. النوع الثنائي — BLOB (Binary Large Object)</h3>
+                  <span class="sql-pill-tag sql-pill-tcl">BINARY FILES</span>
+                </div>
+                <p class="text-[0.87rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2BlobDesc">
+                  كلمة <strong><bdi dir="ltr">BLOB</bdi></strong> (وليس <bdi dir="ltr">Blop</bdi>!) اختصار لـ <strong><bdi dir="ltr">Binary Large Object</bdi></strong> (كائن ثنائي كبير). يُستخدم لحفظ الملفات الخام مثل الصور (عمود <bdi dir="ltr">photo</bdi>) أو ملفات <strong><bdi dir="ltr">PDF (Portable Document Format)</bdi></strong> أو الصوتيات داخل حقل بالجدول، ويأتي بأربعة أحجام: <bdi dir="ltr">TINYBLOB</bdi> (255 بايت — <bdi dir="ltr">Bytes</bdi>)، <bdi dir="ltr">BLOB</bdi> (64 كيلوبايت — <bdi dir="ltr">KB — Kilobytes</bdi>)، <bdi dir="ltr">MEDIUMBLOB</bdi> (16 ميجابايت — <bdi dir="ltr">MB — Megabytes</bdi>)، و<bdi dir="ltr">LONGBLOB</bdi> (4 جيجابايت — <bdi dir="ltr">GB — Gigabytes</bdi>).
+                </p>
+                <div class="practical-idea mt-3" data-i18n="sql2BlobWork">
+                  <strong>ممارسة احترافية في الشركات:</strong> بدلاً من تضخيم حجم قاعدة البيانات وبطء النسخ الاحتياطي بتخزين آلاف الصور داخل <bdi dir="ltr">BLOB</bdi>، ترفع الفرق الملفات إلى تخزين سحابي (مثل <strong><bdi dir="ltr">Amazon S3 (Simple Storage Service)</bdi></strong> أو <strong><bdi dir="ltr">Cloudflare R2 (Cloudflare Object Storage)</bdi></strong>) وتحفظ رابط الملف <strong><bdi dir="ltr">URL (Uniform Resource Locator)</bdi></strong> فقط في عمود <bdi dir="ltr">VARCHAR(500)</bdi>!
+                </div>
+              </div>
+
+              <!-- Dot Operator -->
+              <div class="mt-4 pt-3.5 border-t border-[#E2E8F0]">
+                <h3 class="text-[#0F766E] text-[0.98rem] font-extrabold" data-i18n="sql2DotH">3. مُعامل النقطة — Dot Operator (database.table)</h3>
+                <p class="text-[0.84rem] text-[#334155] mt-1 leading-relaxed" data-i18n="sql2DotDesc">
+                  بدلاً من تشغيل <bdi dir="ltr">USE sales;</bdi> أولاً، يمكنك ربط اسم قاعدة البيانات باسم الجدول بنقطة (<bdi dir="ltr">.</bdi>) للوصول للجدول مباشرةً أو الربط بين قاعدتي بيانات مختلفتين في استعلام واحد:
+                </p>
+                <div class="sql-code-box !mt-2"><span class="scom">-- Access 'customers' inside 'sales' schema directly</span>
+<span class="skw">SELECT</span> * <span class="skw">FROM</span> <span class="stbl">sales.customers</span>;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- CREATE TABLE Syntax + Line-by-Line Dissection (#explain each part) -->
+          <div class="white-sheet" style="border-inline-start: 5px solid #1D4ED8;">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-[#1D4ED8] text-[1.03rem] font-extrabold" data-i18n="sql2CreateTblH">4. إنشاء الجداول (<bdi dir="ltr">CREATE TABLE</bdi>) — تشريح كل كلمة في السطر الأول</h3>
+              <span class="sql-pill-tag sql-pill-ddl">DDL — Data Definition Language</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-3">
+              <div class="lg:col-span-6">
+                <div class="mono text-xs font-bold text-[#475569] mb-1">GENERAL TEMPLATE &amp; REAL EXAMPLE</div>
+                <div class="sql-code-box"><span class="scom">-- General DDL Template:</span>
+<span class="skw">CREATE TABLE</span> &lt;table_name&gt; (
+    column_1  data_type  constraints,
+    column_2  data_type  constraints
+);
+
+<span class="scom">-- Applied Example (sales table):</span>
+<span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+    purchase_number  <span class="skw">INT NOT NULL PRIMARY KEY AUTO_INCREMENT</span>,
+    date_of_purchase <span class="skw">DATE NOT NULL</span>,
+    customer_id      <span class="skw">INT</span>,
+    item_code        <span class="skw">VARCHAR</span>(10) <span class="skw">NOT NULL</span>
+);</div>
+              </div>
+
+              <div class="lg:col-span-6 flex flex-col justify-center gap-2.5">
+                <div class="text-xs font-extrabold text-[#0F172A]" data-i18n="sql2DissectH">شرح تفصيلي لكل جزء في السطر: <span class="mono text-[#0F766E]" dir="ltr">purchase_number INT NOT NULL PRIMARY KEY AUTO_INCREMENT</span></div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[0.8rem]">
+                  <div class="sql2-token-card">
+                    <span class="mono font-extrabold text-[#0F172A]">1. purchase_number</span>
+                    <div class="text-[#475569] mt-0.5" data-i18n="sql2Tok1">اسم العمود (<bdi dir="ltr">Column Name</bdi>) مكتوب بصيغة <bdi dir="ltr">snake_case</bdi> واضحة بدون مسافات.</div>
+                  </div>
+                  <div class="sql2-token-card">
+                    <span class="mono font-extrabold text-[#1D4ED8]">2. INT</span>
+                    <div class="text-[#475569] mt-0.5" data-i18n="sql2Tok2">نوع البيانات (<bdi dir="ltr">Integer</bdi> — عدد صحيح من 4 بايت بدون كسور عشرية).</div>
+                  </div>
+                  <div class="sql2-token-card">
+                    <span class="mono font-extrabold text-[#9F1239]">3. NOT NULL</span>
+                    <div class="text-[#475569] mt-0.5" data-i18n="sql2Tok3">قيد يمنع ترك الخانة فارغة (<bdi dir="ltr">NULL</bdi>) — يجب وجود قيمة لكل فاتورة.</div>
+                  </div>
+                  <div class="sql2-token-card">
+                    <span class="mono font-extrabold text-[#0F766E]">4. PRIMARY KEY</span>
+                    <div class="text-[#475569] mt-0.5" data-i18n="sql2Tok4">المفتاح الأساسي: يضمن تفرد رقم الفاتورة (ويفرض <bdi dir="ltr">NOT NULL</bdi> تلقائياً حتى لو لم نكتبها!).</div>
+                  </div>
+                  <div class="sql2-token-card sm:col-span-2">
+                    <span class="mono font-extrabold text-[#7C3AED]">5. AUTO_INCREMENT</span>
+                    <div class="text-[#475569] mt-0.5" data-i18n="sql2Tok5">الترقيم التلقائي: يولّد <bdi dir="ltr">MySQL</bdi> الأرقام <bdi dir="ltr">1, 2, 3, ...</bdi> تلقائياً مع كل <bdi dir="ltr">INSERT</bdi> جديد دون الحاجة لكتابتها يدوياً!</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Real-World Data Type Quick-Picker Matrix -->
+          <div class="white-sheet mt-5">
+            <h3 class="text-[#0F172A] text-[1rem] font-extrabold mb-2.5" data-i18n="sql2PickerH">دليل الاختيار السريع لأنواع البيانات في مشاريع العمل الحقيقية (Data Type Quick-Picker)</h3>
+            <div class="table-responsive has-mobile-cards !mt-0">
+              <table class="calc-table case-table !text-[0.82rem]">
+              <thead>
+                <tr>
+                  <th style="width:24%;" data-i18n="sql2PickCol1">العمود في الواقع العملي</th>
+                  <th style="width:28%;" data-i18n="sql2PickCol2">أفضل نوع في MySQL</th>
+                  <th style="width:48%;" data-i18n="sql2PickCol3">لماذا هذا النوع بالتحديد (وليس غيره)؟</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR1a">رقم الهاتف أو كود المنتج</td>
+                  <td class="mono font-bold text-[#1D4ED8]">VARCHAR(20)</td>
+                  <td data-i18n="sql2PickR1b">ليس <bdi dir="ltr">INT</bdi> — لأن <bdi dir="ltr">INT</bdi> يحذف الصفر البادئ (<bdi dir="ltr">010 &rarr; 10</bdi>) ويرفض علامة <bdi dir="ltr">+</bdi> أو الشرطات.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR2a">الراتب أو سعر الفاتورة</td>
+                  <td class="mono font-bold text-[#0F766E]">DECIMAL(10, 2)</td>
+                  <td data-i18n="sql2PickR2b">ليس <bdi dir="ltr">FLOAT / DOUBLE</bdi> — لأن <bdi dir="ltr">DECIMAL</bdi> دقيق 100% دون أي أخطاء تقريب ثنائية صامتة.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR3a">رمز الدولة أو الجنس</td>
+                  <td class="mono font-bold text-[#0F766E]">CHAR(2) / ENUM('M','F')</td>
+                  <td data-i18n="sql2PickR3b">الطول ثابت دائماً (<bdi dir="ltr">CHAR(2)</bdi> لـ <bdi dir="ltr">'EG'</bdi>) أو قائمة مقفولة (<bdi dir="ltr">ENUM</bdi>) تمنع أخطاء الإدخال.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR4a">العمر أو عدد الشكاوى</td>
+                  <td class="mono font-bold text-[#0F766E]">TINYINT UNSIGNED</td>
+                  <td data-i18n="sql2PickR4b">يستهلك <strong>1 بايت</strong> فقط ويغطي <bdi dir="ltr">0..255</bdi> بدلاً من إهدار 4 بايت في <bdi dir="ltr">INT</bdi>.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR5a">توقيت إنشاء سجل عالمي</td>
+                  <td class="mono font-bold text-[#7C3AED]">TIMESTAMP</td>
+                  <td data-i18n="sql2PickR5b">يتحوّل تلقائياً حسب المنطقة الزمنية (<bdi dir="ltr">UTC — Coordinated Universal Time</bdi>)؛ أما التواريخ قبل 1970 أو بعد 2038 فتأخذ <bdi dir="ltr">DATETIME</bdi>.</td>
+                </tr>
+                <tr>
+                  <td class="font-bold" data-i18n="sql2PickR6a">صورة العميل أو ملف PDF</td>
+                  <td class="mono font-bold text-[#1D4ED8]">VARCHAR(500) (URL)</td>
+                  <td data-i18n="sql2PickR6b">نرفع الملف على تخزين سحابي ونحفظ رابط <strong><bdi dir="ltr">URL (Uniform Resource Locator)</bdi></strong> بدلاً من تضخيم الجدول بـ <bdi dir="ltr">BLOB</bdi>.</td>
+                </tr>
+              </tbody>
+            </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 05: PRIMARY KEY & FOREIGN KEY CONSTRAINTS + ON DELETE CASCADE + WORKBENCH GUI -->
+      <section id="sql2-pk-fk" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 05</span>
+            <span data-i18n="sql2Ch5Title">قيود الجداول: المفتاح الأساسي (PK) والمفتاح الأجنبي (FK) و ON DELETE CASCADE <span class="h-sub-pill">ALTER TABLE • Workbench GUI</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <!-- Constraints Definition + 2 ways for PK -->
+          <div class="white-sheet mb-5" style="border-inline-start: 5px solid #0F766E;">
+            <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql2ConIntroH">ما هي القيود في SQL (SQL Constraints)؟ وطريقتا كتابة PRIMARY KEY</h3>
+            <p class="text-[0.89rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql2ConIntroDesc">
+              <strong>القيود (<bdi dir="ltr">SQL Constraints</bdi>)</strong> هي قواعد وحدود صارمة نضعها على أعمدة الجداول ليفرضها محرك <bdi dir="ltr">MySQL</bdi> تلقائياً عند كل إضافة أو تعديل، مما يحمي سلامة البيانات (<bdi dir="ltr">Data Integrity</bdi>). يمكن كتابة <strong>المفتاح الأساسي (<bdi dir="ltr">PRIMARY KEY — PK</bdi>)</strong> بطريقتين متكافئتين تماماً (انتبه لتطابق إملاء اسم العمود <bdi dir="ltr">purchase_number</bdi> بالضبط!):
+            </p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-3">
+              <div>
+                <div class="mono text-xs font-bold text-[#0F766E]" data-i18n="sql2PkWay1">الطريقة 1: داخل سطر العمود (Column-Level / Inline)</div>
+                <div class="sql-code-box"><span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+    purchase_number  <span class="skw">INT AUTO_INCREMENT PRIMARY KEY</span>,
+    date_of_purchase <span class="skw">DATE</span>,
+    customer_id      <span class="skw">INT</span>,
+    item_code        <span class="skw">VARCHAR</span>(10)
+);</div>
+              </div>
+              <div>
+                <div class="mono text-xs font-bold text-[#1D4ED8]" data-i18n="sql2PkWay2">الطريقة 2: أسفل الجدول (Table-Level — إلزامية للمفتاح المركب)</div>
+                <div class="sql-code-box"><span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+    purchase_number  <span class="skw">INT AUTO_INCREMENT</span>,
+    date_of_purchase <span class="skw">DATE</span>,
+    customer_id      <span class="skw">INT</span>,
+    item_code        <span class="skw">VARCHAR</span>(10),
+    <span class="skw">PRIMARY KEY</span> (purchase_number)
+);</div>
+              </div>
+            </div>
+            <div class="mt-3 text-[0.82rem] text-[#475569] font-semibold" data-i18n="sql2PkInspectTip">
+              <strong>تحقق داخل <bdi dir="ltr">MySQL Workbench</bdi>:</strong> اضغط <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> لتنفيذ السكربت &larr; حدّث لوحة <bdi dir="ltr">SCHEMAS</bdi> &larr; اضغط أيقونة <strong><bdi dir="ltr">i</bdi></strong> بجانب جدول <bdi dir="ltr">sales</bdi> وافتح تبويب <strong><bdi dir="ltr">Columns</bdi></strong> أو <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> لترى الكود الكامل الذي حفظه المحرك!
+            </div>
+          </div>
+
+          <!-- FOREIGN KEY + Parent First Rule + ON DELETE CASCADE -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-7 white-sheet" style="border-inline-start: 5px solid #1D4ED8;">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <h3 class="text-[#1D4ED8] text-[1.03rem] font-extrabold" data-i18n="sql2FkH">المفتاح الأجنبي (<bdi dir="ltr">FOREIGN KEY — FK</bdi>) و <bdi dir="ltr">ON DELETE CASCADE</bdi></h3>
+                <span class="ktag ktag-fk">CHILD &rarr; PARENT</span>
+              </div>
+              <p class="text-[0.88rem] text-[#334155] mt-2 leading-relaxed" data-i18n="sql2FkDesc">
+                تُبنى العلاقة بين جدولين عبر <strong>قيد المفتاح الأجنبي (<bdi dir="ltr">FOREIGN KEY Constraint</bdi>)</strong> الذي يربط عموداً في <strong>الجدول الابن (<bdi dir="ltr">Child / Referencing Table</bdi> — مثل <bdi dir="ltr">sales</bdi>)</strong> بعمود المفتاح الأساسي في <strong>الجدول الأب (<bdi dir="ltr">Parent / Referenced Table</bdi> — مثل <bdi dir="ltr">customers</bdi>)</strong>.
+              </p>
+
+              <div class="mt-2.5 p-3 rounded-xl bg-[#FFF1F2] border border-[#FECDD3] text-[0.83rem] text-[#9F1239]" data-i18n="sql2OrderWarn">
+                <strong>تنبيه ترتيب الإنشاء والحذف (خطأ شائع!):</strong> يجب إنشاء <strong>الجدول الأب (<bdi dir="ltr">customers</bdi>) أولاً</strong> قبل الجدول الابن (<bdi dir="ltr">sales</bdi>) وإلا سيرفض <bdi dir="ltr">MySQL</bdi> التنفيذ بخطأ <bdi dir="ltr">Error 1824</bdi>. وعند إعادة التجربة في <bdi dir="ltr">Workbench</bdi> استخدم <span class="mono font-bold">DROP TABLE IF EXISTS sales;</span> ثم <span class="mono font-bold">DROP TABLE IF EXISTS customers;</span> (<strong>احذف الابن أولاً ثم الأب</strong> لتجنب <bdi dir="ltr">Error 1050</bdi>!). كما لاحظ أن <bdi dir="ltr">UNIQUE NOT NULL</bdi> معاً تمنع التكرار والـ <bdi dir="ltr">NULL</bdi> معاً، بينما <bdi dir="ltr">UNIQUE</bdi> وحدها تسمح بالـ <bdi dir="ltr">NULL</bdi>.
+              </div>
+
+              <div class="sql-code-box"><span class="scom">-- STEP 1: Create PARENT table (customers) FIRST</span>
+<span class="skw">USE</span> <span class="stbl">sales</span>;
+
+<span class="skw">CREATE TABLE</span> <span class="stbl">customers</span> (
+    customer_id          <span class="skw">INT AUTO_INCREMENT</span>,
+    first_name           <span class="skw">VARCHAR</span>(50) <span class="skw">NOT NULL</span>,
+    last_name            <span class="skw">VARCHAR</span>(50) <span class="skw">NOT NULL</span>,
+    email_address        <span class="skw">VARCHAR</span>(100) <span class="skw">UNIQUE NOT NULL</span>,
+    number_of_complaints <span class="skw">INT DEFAULT</span> 0,
+    <span class="skw">PRIMARY KEY</span> (customer_id)
+);
+
+<span class="scom">-- STEP 2: Create CHILD table (sales) referencing customers</span>
+<span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+    purchase_number  <span class="skw">INT AUTO_INCREMENT</span>,
+    date_of_purchase <span class="skw">DATE</span>,
+    customer_id      <span class="skw">INT</span>,
+    item_code        <span class="skw">VARCHAR</span>(10),
+    <span class="skw">PRIMARY KEY</span> (purchase_number),
+    <span class="skw">FOREIGN KEY</span> (customer_id)
+        <span class="skw">REFERENCES</span> <span class="stbl">customers</span> (customer_id)
+        <span class="skw">ON DELETE CASCADE</span>
+);</div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <!-- What is ON DELETE CASCADE? -->
+              <div class="white-sheet" style="border-inline-start: 5px solid #D97706;">
+                <h3 class="text-[#92400E] text-[0.99rem] font-extrabold" data-i18n="sql2CascadeH">ماذا يعني ON DELETE CASCADE؟ (ومقارنته بالبدائل)</h3>
+                <p class="text-[0.85rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql2CascadeDesc">
+                  عند إضافة <strong><bdi dir="ltr">ON DELETE CASCADE</bdi></strong> (الحذف المتتابع): إذا حذفت عميلاً برقم <bdi dir="ltr">customer_id = 5</bdi> من جدول الأب (<bdi dir="ltr">customers</bdi>)، يقوم <bdi dir="ltr">MySQL</bdi> <strong>تلقائياً بحذف كل فواتيره المرتبطة به في جدول <bdi dir="ltr">sales</bdi></strong> حتى لا تبقى سجلات «يتيمة» (<bdi dir="ltr">Orphan Records</bdi>)!
+                </p>
+                <div class="mt-2.5 text-[0.81rem] space-y-1.5 text-[#334155]" data-i18n="sql2CascadeOpts">
+                  <div>• <span class="mono font-bold text-[#9F1239]">CASCADE:</span> يحذف كل السجلات التابعة تلقائياً (احذر في الجداول المالية!).</div>
+                  <div>• <span class="mono font-bold text-[#0F766E]">RESTRICT / NO ACTION:</span> الافتراضي الأكثر أماناً — <strong>يمنع</strong> حذف العميل ما دام له فواتير (<bdi dir="ltr">Error 1451</bdi>).</div>
+                  <div>• <span class="mono font-bold text-[#1D4ED8]">SET NULL:</span> يُبقي الفاتورة لكنه يحوّل <bdi dir="ltr">customer_id</bdi> فيها إلى <bdi dir="ltr">NULL</bdi>.</div>
+                </div>
+              </div>
+
+              <!-- ALTER TABLE ADD / DROP FOREIGN KEY -->
+              <div class="white-sheet" style="border-inline-start: 5px solid #7C3AED;">
+                <h3 class="text-[#5B21B6] text-[0.99rem] font-extrabold" data-i18n="sql2AlterFkH">إضافة وحذف المفتاح الأجنبي بـ ALTER TABLE وفهم sales_ibfk_1 و InnoDB</h3>
+                <p class="text-[0.83rem] text-[#334155] mt-1 leading-relaxed" data-i18n="sql2AlterFkDesc">
+                  عندما لا تُسمّي القيد يدوياً، يمنحه محرك التخزين الافتراضي في <bdi dir="ltr">MySQL</bdi> — المسمى <strong><bdi dir="ltr">InnoDB</bdi></strong> (محرك التخزين المعاملاتي الذي يدعم المفاتيح الأجنبية و<bdi dir="ltr">COMMIT/ROLLBACK</bdi>) — اسماً تلقائياً مثل <span class="mono font-bold">sales_ibfk_1</span> (حيث <strong><bdi dir="ltr">ibfk = InnoDB Foreign Key</bdi></strong>). اعرف الاسم من تبويب <strong><bdi dir="ltr">DDL (Data Definition Language)</bdi></strong> أو بأمر <span class="mono">SHOW CREATE TABLE sales;</span> ثم احذفه:
+                </p>
+                <div class="sql-code-box !mt-2"><span class="scom">-- Inspect exact generated constraint name (e.g. sales_ibfk_1)</span>
+<span class="skw">SHOW CREATE TABLE</span> <span class="stbl">sales</span>;
+<span class="scom">-- Output snippet: CONSTRAINT `sales_ibfk_1` FOREIGN KEY (`customer_id`)</span>
+<span class="scom">--                 REFERENCES `customers` (`customer_id`) ON DELETE CASCADE</span>
+
+<span class="scom">-- Add or Drop Foreign Key via ALTER TABLE</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">sales</span>
+  <span class="skw">ADD FOREIGN KEY</span> (customer_id)
+  <span class="skw">REFERENCES</span> <span class="stbl">customers</span> (customer_id)
+  <span class="skw">ON DELETE CASCADE</span>;
+
+<span class="skw">ALTER TABLE</span> <span class="stbl">sales</span>
+  <span class="skw">DROP FOREIGN KEY</span> sales_ibfk_1;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- MySQL Workbench GUI Alternative Diagram (Right-click -> Alter Table -> Foreign Keys) -->
+          <div class="white-sheet">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-2.5">
+              <h3 class="text-[#0F172A] text-[0.99rem] font-extrabold" data-i18n="sql2GuiFkH">الطريقة الرسومية داخل MySQL Workbench (GUI — Graphical User Interface)</h3>
+              <span class="mono text-xs font-bold text-[#1D4ED8] bg-[#EFF6FF] border border-[#BFDBFE] px-2.5 py-0.5 rounded-md">Right-Click sales &rarr; Alter Table &rarr; Foreign Keys</span>
+            </div>
+            <p class="text-[0.85rem] text-[#334155] mb-3" data-i18n="sql2GuiFkDesc">
+              يمكنك أيضاً إنشاء أو تعديل أو حذف المفاتيح الأجنبية بدون كتابة كود: اضغط <strong>كليك يمين</strong> على جدول <bdi dir="ltr">sales</bdi> في لوحة <bdi dir="ltr">SCHEMAS</bdi> &larr; اختر <strong><bdi dir="ltr">Alter Table...</bdi></strong> &larr; افتح تبويب <strong><bdi dir="ltr">Foreign Keys</bdi></strong> بالأسفل، وحدد الجدول المرجعي <bdi dir="ltr">`sales`.`customers`</bdi> والعمود <bdi dir="ltr">customer_id</bdi> وخيار <bdi dir="ltr">On Delete: CASCADE</bdi> ثم اضغط <strong><bdi dir="ltr">Apply</bdi></strong> (سيعرض لك Workbench كود <bdi dir="ltr">DDL — Data Definition Language</bdi> قبل التنفيذ!):
+            </p>
+            <!-- Clean Retina Vector Representation of MySQL Workbench Alter Table -> Foreign Keys Tab -->
+            <div class="scroll-hint-bar" data-i18n="scrollHint">اسحب أفقياً لعرض كامل المخطط &larr; &rarr;</div>
+            <div class="overflow-x-auto pb-1">
+              <svg viewBox="0 0 760 210" direction="ltr" class="w-full min-w-[600px] max-w-[760px] mx-auto h-auto rounded-xl border border-[#CBD5E1] bg-white" role="img" aria-label="MySQL Workbench Alter Table Foreign Keys tab showing sales.customer_id referencing sales.customers.customer_id with On Delete CASCADE">
+                <rect x="0" y="0" width="760" height="28" fill="#F1F5F9"/>
+                <rect x="10" y="5" width="120" height="23" rx="4" fill="#2563EB"/>
+                <text x="20" y="20" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="9.5" font-weight="700">sales - Table</text>
+                <text x="145" y="20" fill="#475569" font-family="IBM Plex Mono" font-size="8.6">Table: sales | Schema: sales | Engine: InnoDB | Character Set: utf8mb4</text>
+                <line x1="0" y1="28" x2="760" y2="28" stroke="#CBD5E1"/>
+
+                <!-- Column 1: Foreign Key Name + Referenced Table -->
+                <rect x="14" y="40" width="245" height="122" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <rect x="14" y="40" width="245" height="22" rx="5" fill="#F8FAFC"/>
+                <text x="22" y="54" fill="#334155" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">Foreign Key Name</text>
+                <text x="132" y="54" fill="#334155" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">Referenced Table</text>
+                <line x1="14" y1="62" x2="259" y2="62" stroke="#CBD5E1"/>
+                <rect x="15" y="63" width="243" height="24" fill="#EFF6FF"/>
+                <text x="22" y="79" fill="#1E40AF" font-family="IBM Plex Mono" font-size="9" font-weight="700">sales_ibfk_1</text>
+                <text x="132" y="79" fill="#0F766E" font-family="IBM Plex Mono" font-size="9" font-weight="700">`sales`.`customers`</text>
+
+                <!-- Column 2: Column Mapping -->
+                <rect x="272" y="40" width="250" height="122" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <rect x="272" y="40" width="250" height="22" rx="5" fill="#F8FAFC"/>
+                <text x="282" y="54" fill="#334155" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">Column (Child)</text>
+                <text x="405" y="54" fill="#334155" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">Referenced Column</text>
+                <line x1="272" y1="62" x2="522" y2="62" stroke="#CBD5E1"/>
+                <text x="282" y="80" fill="#64748B" font-family="IBM Plex Mono" font-size="8.5">[ ] purchase_number</text>
+                <text x="282" y="99" fill="#64748B" font-family="IBM Plex Mono" font-size="8.5">[ ] date_of_purchase</text>
+                <rect x="273" y="106" width="248" height="22" fill="#F0FDFA"/>
+                <text x="282" y="121" fill="#0F766E" font-family="IBM Plex Mono" font-size="8.8" font-weight="800">[x] customer_id</text>
+                <text x="405" y="121" fill="#0F766E" font-family="IBM Plex Mono" font-size="8.8" font-weight="800">customer_id (PK)</text>
+                <text x="282" y="143" fill="#64748B" font-family="IBM Plex Mono" font-size="8.5">[ ] item_code</text>
+
+                <!-- Column 3: Foreign Key Options -->
+                <rect x="535" y="40" width="211" height="122" rx="6" fill="#FFFFFF" stroke="#CBD5E1"/>
+                <rect x="535" y="40" width="211" height="22" rx="5" fill="#F8FAFC"/>
+                <text x="545" y="54" fill="#334155" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">Foreign Key Options</text>
+                <line x1="535" y1="62" x2="746" y2="62" stroke="#CBD5E1"/>
+                <text x="545" y="86" fill="#334155" font-family="IBM Plex Mono" font-size="8.5">On Update:</text>
+                <rect x="615" y="73" width="120" height="19" rx="4" fill="#F8FAFC" stroke="#CBD5E1"/>
+                <text x="623" y="86" fill="#0F172A" font-family="IBM Plex Mono" font-size="8.5">NO ACTION</text>
+                <text x="545" y="114" fill="#9F1239" font-family="IBM Plex Mono" font-size="8.5" font-weight="700">On Delete:</text>
+                <rect x="615" y="101" width="120" height="19" rx="4" fill="#FFF1F2" stroke="#F43F5E"/>
+                <text x="623" y="114" fill="#9F1239" font-family="IBM Plex Mono" font-size="8.5" font-weight="800">CASCADE</text>
+
+                <!-- Bottom Tabs & Apply/Revert -->
+                <line x1="0" y1="173" x2="760" y2="173" stroke="#CBD5E1"/>
+                <text x="20" y="194" fill="#64748B" font-family="IBM Plex Mono" font-size="9">Columns</text>
+                <text x="80" y="194" fill="#64748B" font-family="IBM Plex Mono" font-size="9">Indexes</text>
+                <rect x="134" y="177" width="88" height="24" rx="5" fill="#DBEAFE" stroke="#3B82F6"/>
+                <text x="144" y="193" fill="#1E40AF" font-family="IBM Plex Mono" font-size="9" font-weight="800">Foreign Keys</text>
+                <text x="235" y="194" fill="#64748B" font-family="IBM Plex Mono" font-size="9">Triggers</text>
+                <rect x="625" y="179" width="56" height="22" rx="5" fill="#0F766E"/>
+                <text x="653" y="194" fill="#FFFFFF" font-family="IBM Plex Mono" font-size="9" font-weight="700" text-anchor="middle">Apply</text>
+                <rect x="688" y="179" width="58" height="22" rx="5" fill="#F1F5F9" stroke="#CBD5E1"/>
+                <text x="717" y="194" fill="#334155" font-family="IBM Plex Mono" font-size="9" text-anchor="middle">Revert</text>
+              </svg>
+            </div>
+            <!-- Workbench Column Flags Decoder (Bidi-Safe Isolated Chips) -->
+            <div class="mt-4 p-3.5 rounded-xl bg-[#F8FAFC] border border-[#CBD5E1] text-[0.8rem] text-[#1E293B]" data-i18n="sql2WbFlags">
+              <strong class="block text-[#0F172A]">دليل اختصارات مربعات الأعمدة في تبويب <bdi dir="ltr">Columns</bdi> داخل <bdi dir="ltr">MySQL Workbench</bdi>:</strong>
+              <div class="wb-flag-grid">
+                <span class="wb-flag-chip"><strong class="text-[#0F766E]">PK</strong> = Primary Key</span>
+                <span class="wb-flag-chip"><strong class="text-[#9F1239]">NN</strong> = NOT NULL</span>
+                <span class="wb-flag-chip"><strong class="text-[#92400E]">UQ</strong> = Unique Index</span>
+                <span class="wb-flag-chip"><strong class="text-[#1D4ED8]">AI</strong> = Auto Increment</span>
+                <span class="wb-flag-chip"><strong class="text-[#7C3AED]">UN</strong> = Unsigned</span>
+                <span class="wb-flag-chip"><strong class="text-[#334155]">BIN</strong> = Binary</span>
+                <span class="wb-flag-chip"><strong class="text-[#334155]">ZF</strong> = Zero Fill (Legacy)</span>
+                <span class="wb-flag-chip"><strong class="text-[#334155]">G</strong> = Generated Column</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 06: UNIQUE KEY & INDEXES, DEFAULT CONSTRAINT, NOT NULL & NULL VS 0 VS '' -->
+      <section id="sql2-constraints-more" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 06</span>
+            <span data-i18n="sql2Ch6Title">قيود UNIQUE KEY والفهارس (Indexes)، وقيد DEFAULT، و NOT NULL <span class="h-sub-pill">DROP INDEX • CHANGE COLUMN • NULL vs 0</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <!-- 1. UNIQUE KEY & INDEXES -->
+          <div class="white-sheet mb-5" style="border-inline-start: 5px solid #D97706;">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-[#92400E] text-[1.03rem] font-extrabold" data-i18n="sql2UkH">1. المفتاح الفريد (<bdi dir="ltr">UNIQUE KEY — UK</bdi>) وعلاقته بالفهارس (<bdi dir="ltr">Indexes</bdi>)</h3>
+              <span class="ktag ktag-uk">UNIQUE = INDEX (ONE-WAY!)</span>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mt-2.5">
+              <div class="lg:col-span-6">
+                <p class="text-[0.87rem] text-[#334155] leading-relaxed" data-i18n="sql2UkDesc">
+                  يمنع <strong><bdi dir="ltr">UNIQUE KEY</bdi></strong> تكرار القيم في عمود مهم مثل البريد الإلكتروني (<bdi dir="ltr">email_address</bdi>). لكن ما هو <strong>الفهرس (<bdi dir="ltr">Index</bdi>)</strong>؟ الفهرس يشبه فهرس آخر الكتاب؛ يمكّن <bdi dir="ltr">MySQL</bdi> من <strong>استرجاع البيانات بسرعة فائقة</strong> دون قراءة كل صف، مقابل <strong>وقت إضافي طفيف عند تعديل الجدول</strong> (<bdi dir="ltr">INSERT / UPDATE / DELETE</bdi>) لتحديث الفهرس.
+                </p>
+                <div class="mt-3 p-3 rounded-xl bg-[#FFFBEB] border border-[#FDE68A] text-[0.84rem] text-[#78350F]" data-i18n="sql2UkRule">
+                  <strong>القاعدة الذهبية (اتجاه واحد فقط!):</strong> كل <strong><bdi dir="ltr">UNIQUE KEY</bdi></strong> في <bdi dir="ltr">MySQL</bdi> يؤدي تلقائياً نفس دور <strong>الفهرس (<bdi dir="ltr">Index</bdi>)</strong> لتسريع البحث، <strong>ولكن العكس غير صحيح</strong> (الفهرس العادي لا يمنع التكرار!). ولهذا السبب عند حذف قيد <bdi dir="ltr">UNIQUE KEY</bdi> في <bdi dir="ltr">MySQL</bdi> نستخدم الأمر <strong><bdi dir="ltr">DROP INDEX</bdi></strong> وليس <bdi dir="ltr">DROP UNIQUE KEY</bdi>!
+                </div>
+              </div>
+              <div class="lg:col-span-6">
+                <div class="sql-code-box !mt-0"><span class="scom">-- Way 1: Define UNIQUE KEY during CREATE TABLE</span>
+<span class="skw">CREATE TABLE</span> <span class="stbl">customers</span> (
+    customer_id          <span class="skw">INT</span>,
+    first_name           <span class="skw">VARCHAR</span>(255),
+    last_name            <span class="skw">VARCHAR</span>(255),
+    email_address        <span class="skw">VARCHAR</span>(255),
+    number_of_complaints <span class="skw">INT</span>,
+    <span class="skw">PRIMARY KEY</span> (customer_id),
+    <span class="skw">UNIQUE KEY</span> (email_address)
+);
+
+<span class="scom">-- Way 2: Add via ALTER TABLE, or Drop via DROP INDEX</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span> <span class="skw">ADD UNIQUE KEY</span> (email_address);
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span> <span class="skw">DROP INDEX</span> email_address;</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. DEFAULT CONSTRAINT + ADD COLUMN AFTER + CHANGE COLUMN + DROP DEFAULT -->
+          <div class="white-sheet mb-5" style="border-inline-start: 5px solid #0F766E;">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql2DefH">2. القيمة الافتراضية (<bdi dir="ltr">DEFAULT Constraint</bdi>) وتعديل الأعمدة (<bdi dir="ltr">ADD / CHANGE / DROP DEFAULT</bdi>)</h3>
+              <span class="sql-pill-tag sql-pill-dml">DEFAULT 0</span>
+            </div>
+            <p class="text-[0.87rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql2DefDesc">
+              يمنح قيد <strong><bdi dir="ltr">DEFAULT</bdi></strong> العمود قيمة تلقائية (مثل <bdi dir="ltr">0</bdi> لعمود <bdi dir="ltr">number_of_complaints</bdi>) كلما أضفت صفاً جديداً بأمر <bdi dir="ltr">INSERT</bdi> بدون ذكر ذلك العمود. لاحظ في أمر <strong><bdi dir="ltr">CHANGE COLUMN</bdi></strong> أننا نكتب اسم العمود <strong>مرتين</strong> (الاسم القديم ثم الجديد) لأن <bdi dir="ltr">CHANGE COLUMN</bdi> يسمح بإعادة التسمية وتعديل النوع والقيود معاً!
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mt-3">
+              <div class="sql-code-box !mt-0"><span class="scom">-- 1) Add a new ENUM column right AFTER last_name</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span>
+  <span class="skw">ADD COLUMN</span> gender <span class="skw">ENUM</span>(<span class="sstr">'M'</span>, <span class="sstr">'F'</span>) <span class="skw">AFTER</span> last_name;
+
+<span class="scom">-- 2) Add DEFAULT 0 to existing column (old_name new_name)</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span>
+  <span class="skw">CHANGE COLUMN</span> number_of_complaints
+                number_of_complaints <span class="skw">INT DEFAULT</span> 0;</div>
+              <div class="sql-code-box !mt-0"><span class="scom">-- 3) INSERT omitting complaints -> MySQL auto-fills 0!</span>
+<span class="skw">INSERT INTO</span> <span class="stbl">customers</span> (first_name, last_name, gender, email_address)
+<span class="skw">VALUES</span> (<span class="sstr">'Ali'</span>, <span class="sstr">'Khaled'</span>, <span class="sstr">'M'</span>, <span class="sstr">'ali.khaled@student.com'</span>);
+
+<span class="scom">-- 4) Remove the DEFAULT constraint cleanly</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span>
+  <span class="skw">ALTER COLUMN</span> number_of_complaints <span class="skw">DROP DEFAULT</span>;</div>
+            </div>
+          </div>
+
+          <!-- 3. NOT NULL + NULL in PK vs UK + NULL vs 0 vs '' -->
+          <div class="white-sheet" style="border-inline-start: 5px solid #9F1239;">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-[#9F1239] text-[1.03rem] font-extrabold" data-i18n="sql2NnH">3. قيد <bdi dir="ltr">NOT NULL</bdi> والفرق الجوهري بين <bdi dir="ltr">NULL</bdi> و <bdi dir="ltr">0</bdi> والنص الفارغ (<bdi dir="ltr">''</bdi>)</h3>
+              <span class="ktag ktag-nn">DATA INTEGRITY</span>
+            </div>
+            <p class="text-[0.87rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql2NnDesc">
+              يمنع قيد <strong><bdi dir="ltr">NOT NULL</bdi></strong> إدخال أي صف يفتقد قيمة في ذلك العمود (تذكر <bdi dir="ltr">Error 1364</bdi> الذي رأيناه في لقطة <bdi dir="ltr">Action Output</bdi>!). أما علاقة <bdi dir="ltr">NULL</bdi> بالمفاتيح: <strong><bdi dir="ltr">PRIMARY KEY</bdi> يرفض <bdi dir="ltr">NULL</bdi> مطلقاً</strong>، بينما <strong><bdi dir="ltr">UNIQUE KEY</bdi> يسمح بقيم <bdi dir="ltr">NULL</bdi></strong> (وحتى عدة <bdi dir="ltr">NULL</bdi> في <bdi dir="ltr">MySQL</bdi> لأن «مجهول» لا يساوي «مجهول»!).
+            </p>
+            <div class="table-responsive has-mobile-cards mt-3">
+              <table class="calc-table case-table">
+                <thead>
+                  <tr>
+                    <th style="width:18%;" data-i18n="sql2NullCol1">القيمة</th>
+                    <th style="width:28%;" data-i18n="sql2NullCol2">المعنى الحقيقي</th>
+                    <th style="width:24%;" data-i18n="sql2NullCol3">مثال في جدول customers</th>
+                    <th style="width:30%;" data-i18n="sql2NullCol4">أثرها الخطير على التحليل — AVG() (المتوسط) و COUNT(col) (عدد القيم غير الفارغة)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono font-extrabold text-[#9F1239]">NULL</td>
+                    <td data-i18n="sql2NullR1"><strong>مجهول / مفقود / لم يُجب (<bdi dir="ltr">No Response</bdi>):</strong> لا توجد بيانات معروفة أصلاً.</td>
+                    <td data-i18n="sql2NullR1b">عميل لم يُملأ حقل الشكاوى له بعد.</td>
+                    <td data-i18n="sql2NullR1c"><strong>يتجاهلها <bdi dir="ltr">AVG() (Average)</bdi> و <bdi dir="ltr">COUNT(col)</bdi> تماماً!</strong> متوسط <span class="mono">(4, 6, NULL)</span> هو <strong><span class="mono">5.0</span></strong>.</td>
+                  </tr>
+                  <tr>
+                    <td class="mono font-extrabold text-[#0F766E]">0 (Zero)</td>
+                    <td data-i18n="sql2NullR2"><strong>قيمة رقمية معلومة تساوي صفراً:</strong> رقم حقيقي ومؤكد.</td>
+                    <td data-i18n="sql2NullR2b">عميل مؤكَّد أنه قدّم <strong>صفر</strong> شكاوى (<bdi dir="ltr">DEFAULT 0</bdi>).</td>
+                    <td data-i18n="sql2NullR2c"><strong>تُحسب داخل المتوسط والعدد!</strong> متوسط <span class="mono">(4, 6, 0)</span> يهبط إلى <strong><span class="mono">3.33</span></strong>!</td>
+                  </tr>
+                  <tr>
+                    <td class="mono font-extrabold text-[#1D4ED8]">'' (Empty String)</td>
+                    <td data-i18n="sql2NullR3"><strong>نص معلوم طوله صفر أحرف:</strong> قيمة نصية صالحة وليست <bdi dir="ltr">NULL</bdi> (للنصوص فقط).</td>
+                    <td data-i18n="sql2NullR3b">حقل <bdi dir="ltr">middle_name = ''</bdi> (عميل ليس له اسم أوسط).</td>
+                    <td data-i18n="sql2NullR3c">يحسبها <bdi dir="ltr">COUNT(col)</bdi> كقيمة موجودة (ليست <bdi dir="ltr">NULL</bdi>)، ويفشل فحص <span class="mono">IS NULL</span> معها!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="sql-code-box"><span class="scom">-- Add or remove NOT NULL on an existing column in MySQL</span>
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span> <span class="skw">MODIFY COLUMN</span> first_name <span class="skw">VARCHAR</span>(50) <span class="skw">NOT NULL</span>;
+<span class="skw">ALTER TABLE</span> <span class="stbl">customers</span> <span class="skw">MODIFY COLUMN</span> first_name <span class="skw">VARCHAR</span>(50) <span class="skw">NULL</span>;</div>
+
+            <!-- CHANGE COLUMN vs MODIFY COLUMN vs ALTER COLUMN comparison -->
+            <div class="mt-4">
+              <div class="text-xs font-extrabold text-[#0F172A] mb-1.5" data-i18n="sql2AltCmpH">مقارنة سريعة: متى نستخدم CHANGE COLUMN مقابل MODIFY COLUMN مقابل ALTER COLUMN؟</div>
+              <div class="table-responsive has-mobile-cards !mt-0">
+                <table class="calc-table case-table !text-[0.81rem]">
+                <thead>
+                  <tr>
+                    <th style="width:22%;" data-i18n="sql2AltCol1">الأمر</th>
+                    <th style="width:30%;" data-i18n="sql2AltCol2">هل يغيّر اسم العمود؟</th>
+                    <th style="width:48%;" data-i18n="sql2AltCol3">متى نستخدمه + تحذير مهم</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="mono font-bold text-[#0F766E]">CHANGE COLUMN</td>
+                    <td data-i18n="sql2AltR1a"><strong>نعم</strong> — يُكتب الاسم مرتين (<bdi dir="ltr">old_name new_name</bdi>).</td>
+                    <td data-i18n="sql2AltR1b">لتغيير اسم العمود ونوعه وقيوده معاً. <strong>تحذير:</strong> يجب إعادة كتابة كل القيود (<bdi dir="ltr">NOT NULL / DEFAULT</bdi>) وإلا ستُمسح!</td>
+                  </tr>
+                  <tr>
+                    <td class="mono font-bold text-[#1D4ED8]">MODIFY COLUMN</td>
+                    <td data-i18n="sql2AltR2a"><strong>لا</strong> — يُكتب الاسم مرة واحدة فقط.</td>
+                    <td data-i18n="sql2AltR2b">لتغيير النوع أو <bdi dir="ltr">NOT NULL</bdi> دون إعادة تسمية. <strong>نفس التحذير:</strong> أعد كتابة <bdi dir="ltr">DEFAULT / NOT NULL</bdi> حتى لا تضيع!</td>
+                  </tr>
+                  <tr>
+                    <td class="mono font-bold text-[#7C3AED]">ALTER COLUMN</td>
+                    <td data-i18n="sql2AltR3a"><strong>لا</strong> — يُكتب الاسم مرة واحدة فقط.</td>
+                    <td data-i18n="sql2AltR3b">الأسرع والأكثر أماناً لتعديل القيمة الافتراضية فقط (<bdi dir="ltr">SET DEFAULT 0</bdi> أو <bdi dir="ltr">DROP DEFAULT</bdi>) دون لمس بقية القيود!</td>
+                  </tr>
+                </tbody>
+              </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LESSON 07: CLEAN SQL CODING BEST PRACTICES & WORKBENCH PRODUCTIVITY -->
+      <section id="sql2-clean-code" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • 07</span>
+            <span data-i18n="sql2Ch7Title">أفضل ممارسات كتابة كود SQL النظيف واختصارات MySQL Workbench <span class="h-sub-pill">Clean Code • Ctrl+B • Comments</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-5">
+            <div class="lg:col-span-6 white-sheet" style="border-inline-start: 5px solid #0F766E;">
+              <h3 class="text-[#0F766E] text-[1.03rem] font-extrabold" data-i18n="sql2CleanH">قواعد الكود النظيف (Clean SQL Style Rules)</h3>
+              <p class="text-[0.87rem] text-[#334155] mt-1.5 leading-relaxed" data-i18n="sql2CleanDesc">
+                الكود الاحترافي يُكتب ليقرأه <strong>البشر</strong> قبل الآلة: يجب أن يكون <strong>بسيطاً (<bdi dir="ltr">Simple</bdi>)، مقروءاً (<bdi dir="ltr">Readable</bdi>)، منطقياً (<bdi dir="ltr">Logical</bdi>)، سهل التعديل (<bdi dir="ltr">Changeable</bdi>)، وقابلاً لإعادة الاستخدام (<bdi dir="ltr">Reusable</bdi>)</strong>.
+              </p>
+              <div class="mt-3 space-y-2 text-[0.84rem] text-[#1E293B]" data-i18n="sql2CleanList">
+                <div><strong>1. أسماء قصيرة وذات معنى (<bdi dir="ltr">snake_case</bdi>):</strong> افصل الكلمات بشرطة سفلية (<bdi dir="ltr">_</bdi>) واختر أسماء مختصرة واضحة: استخدم <span class="mono font-bold text-[#0F766E]">purchase_number</span> بدلاً من <span class="mono text-[#9F1239]">customer_purchase_unique_number</span>، و<span class="mono font-bold text-[#0F766E]">customer_id</span> بدلاً من <span class="mono text-[#9F1239]">customer_purchase_id</span>.</div>
+                <div><strong>2. تكبير الكلمات المفتاحية (<bdi dir="ltr">CAPITALIZE Keywords</bdi>):</strong> اكتب كلمات <bdi dir="ltr">SQL</bdi> بأحرف كبيرة (<span class="mono">CREATE TABLE, SELECT, NOT NULL</span>) وأسماء الكائنات بأحرف صغيرة (<span class="mono">sales, customers</span>) للتمييز الفوري.</div>
+                <div><strong>3. التنظيم الأفقي والعمودي والمسافات البادئة (<bdi dir="ltr">Indentation</bdi>):</strong> لا تحشر الاستعلام كاملاً في سطر واحد؛ اجعل كل عمود أو شرط في سطر مستقل بمحاذاة متناسقة.</div>
+                <div><strong>4. طرق تنسيق الكود الثلاث:</strong> (أ) برامج تنسيق وتلوين مستقلة (<bdi dir="ltr">Ad-hoc Formatters</bdi>)، (ب) أداة التنسيق المدمجة في <bdi dir="ltr">MySQL Workbench</bdi> بالاختصار <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">B</kbd> (أيقونة الفرشاة)، (ج) التدخل اليدوي لضبط المحاذاة حسب تفضيلك.</div>
+                <div><strong>5. التعليقات (<bdi dir="ltr">Comments</bdi>):</strong> استخدم <bdi dir="ltr" class="mono font-semibold">/* multi-line comment */</bdi> للتعليقات الطويلة، و<bdi dir="ltr" class="mono font-semibold">-- single-line</bdi> (ملاحظة <bdi dir="ltr">MySQL</bdi>: يجب وضع <strong>مسافة</strong> بعد الشرطتين!) أو <bdi dir="ltr" class="mono font-semibold"># single-line</bdi>.</div>
+              </div>
+            </div>
+
+            <!-- Real Workbench Editor Screenshot + Shortcuts Card -->
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <figure class="wb-shot-frame m-0">
+                <div class="wb-shot-bar">
+                  <span>MySQL Workbench &bull; Query Editor (Click to Zoom)</span>
+                  <span class="text-[#1D4ED8]">SYNTAX COLORS &amp; TOOLS</span>
+                </div>
+                <div class="wb-shot-canvas">
+                  <img src="./assets/screenshots/sql2-wb-editor.png" alt="MySQL Workbench query editor showing lightning execute buttons, beautify brush icon, blue SQL keywords, black object names, and orange numeric literals" class="wb-shot-img wb-native-editor" onclick="openWbLightbox(this)" loading="lazy" decoding="async">
+                </div>
+                <figcaption class="wb-shot-cap" data-i18n="sql2ShotEditorCap">
+                  <strong>لقطة حقيقية لمحرر <bdi dir="ltr">MySQL Workbench</bdi>:</strong> <strong>كلمات <bdi dir="ltr">SQL</bdi> بالأزرق</strong>، <strong>أسماء الكائنات بالأسود</strong>، و<strong>الأرقام بالبرتقالي</strong>. النقطة الزرقاء يسار السطر 1 تحدد بداية كل أمر، وقائمة <bdi dir="ltr">Limit to 1000 rows</bdi> تحدّد سقف عرض نتائج <bdi dir="ltr">SELECT</bdi>. <strong>ملاحظة احترافية عن <bdi dir="ltr">INT(10)</bdi> في السطر 3:</strong> الرقم <bdi dir="ltr">(10)</bdi> هنا مجرد <em>عرض طباعي قديم (Display Width — أُلغي في MySQL 8.0.17+)</em> ولا يغيّر الحد الأقصى أو الحجم (يظل 4 بايت حتى 2.14 مليار)!
+                </figcaption>
+              </figure>
+
+              <!-- Bad vs Good Clean SQL Comparison (Balanced Heights & Clean Wrapping) -->
+              <div class="white-sheet !p-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-stretch">
+                  <div class="flex flex-col">
+                    <div class="text-xs font-extrabold text-[#9F1239]" data-i18n="sql2BadLbl">كود صعب القراءة (تجنّبه):</div>
+                    <div class="sql-code-box sql-code-wrap flex-1 !mt-1 !text-[0.72rem] !border-[#F43F5E]">create table sales(customer_purchase_unique_number int primary key,date_of_purchase date,customer_purchase_id int);</div>
+                  </div>
+                  <div class="flex flex-col">
+                    <div class="text-xs font-extrabold text-[#0F766E]" data-i18n="sql2GoodLbl">كود نظيف ومنسّق (Ctrl+B):</div>
+                    <div class="sql-code-box flex-1 !mt-1 !text-[0.72rem] !border-[#10B981]"><span class="scom">/* Clean &amp; readable */</span>
+<span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+  purchase_number <span class="skw">INT PRIMARY KEY</span>,
+  date_of_purchase <span class="skw">DATE</span>,
+  customer_id <span class="skw">INT</span>
+);</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Keyboard Shortcuts Strip (Windows + macOS) + Complete Copy-Paste Practice Script -->
+          <div class="white-sheet !p-4 mb-5">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-[0.83rem]">
+              <div class="p-3 rounded-xl bg-[#F0FDFA] border border-[#99F6E4]">
+                <div class="mb-1"><kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Enter</kbd> <span class="mono text-[0.7rem] text-[#64748B]">(macOS: Cmd+Enter)</span></div>
+                <div class="text-[#134E4A] font-semibold" data-i18n="sql2Sc1">تنفيذ <strong>الأمر الحالي فقط</strong> الذي يقف عنده المؤشر (آمن عند اختبار جملة واحدة).</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#EFF6FF] border border-[#BFDBFE]">
+                <div class="mb-1"><kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> <span class="mono text-[0.7rem] text-[#64748B]">(macOS: Cmd+Shift+Enter)</span></div>
+                <div class="text-[#1E3A8A] font-semibold" data-i18n="sql2Sc2">تنفيذ <strong>السكربت بالكامل</strong> (أو الجزء المظلّل فقط إن كنت قد حددت عدة أسطر).</div>
+              </div>
+              <div class="p-3 rounded-xl bg-[#F5F3FF] border border-[#DDD6FE]">
+                <div class="mb-1"><kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">B</kbd> <span class="mono text-[0.7rem] text-[#64748B]">(macOS: Cmd+B)</span></div>
+                <div class="text-[#4C1D95] font-semibold" data-i18n="sql2Sc3"><strong><bdi dir="ltr">Beautify / Reformat SQL</bdi>:</strong> إعادة ترتيب الكود وتكبير الكلمات المفتاحية وضبط المسافات بضغطة واحدة!</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="white-sheet" style="border-inline-start: 5px solid #1D4ED8;">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-[#1D4ED8] text-[1rem] font-extrabold" data-i18n="sql2FullScriptH">سكربت التطبيق الكامل الجاهز للتشغيل في MySQL Workbench (Copy &amp; Run)</h3>
+              <span class="sql-pill-tag sql-pill-ddl">END-TO-END PRACTICE</span>
+            </div>
+            <p class="text-[0.84rem] text-[#334155] mt-1" data-i18n="sql2FullScriptDesc">
+              انسخ هذا السكربت كاملاً في تبويب جديد داخل <bdi dir="ltr">MySQL Workbench</bdi> واضغط <kbd class="kbd-key">Ctrl</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd> (<bdi dir="ltr">macOS:</bdi> <kbd class="kbd-key">Cmd</kbd>+<kbd class="kbd-key">Shift</kbd>+<kbd class="kbd-key">Enter</kbd>) لتشاهد 100% علامات خضراء وتطبّق كل مفاهيم الوحدة الثانية دفعة واحدة!
+            </p>
+            <div class="sql-code-box"><span class="scom">/* Module 02 Complete Practice Script (Parent first, Child second) */</span>
+<span class="skw">CREATE DATABASE IF NOT EXISTS</span> <span class="stbl">sales</span>;
+<span class="skw">USE</span> <span class="stbl">sales</span>;
+
+<span class="scom">-- Safe reset if re-running: drop CHILD first, then PARENT</span>
+<span class="skw">DROP TABLE IF EXISTS</span> <span class="stbl">sales</span>;
+<span class="skw">DROP TABLE IF EXISTS</span> <span class="stbl">customers</span>;
+
+<span class="skw">CREATE TABLE</span> <span class="stbl">customers</span> (
+    customer_id          <span class="skw">INT AUTO_INCREMENT</span>,
+    first_name           <span class="skw">VARCHAR</span>(50) <span class="skw">NOT NULL</span>,
+    last_name            <span class="skw">VARCHAR</span>(50) <span class="skw">NOT NULL</span>,
+    gender               <span class="skw">ENUM</span>(<span class="sstr">'M'</span>, <span class="sstr">'F'</span>),
+    email_address        <span class="skw">VARCHAR</span>(100),
+    number_of_complaints <span class="skw">INT NOT NULL DEFAULT</span> 0,
+    <span class="skw">PRIMARY KEY</span> (customer_id),
+    <span class="skw">UNIQUE KEY</span> (email_address)
+);
+
+<span class="skw">CREATE TABLE</span> <span class="stbl">sales</span> (
+    purchase_number  <span class="skw">INT NOT NULL PRIMARY KEY AUTO_INCREMENT</span>,
+    date_of_purchase <span class="skw">DATE NOT NULL</span>,
+    customer_id      <span class="skw">INT</span>,
+    item_code        <span class="skw">VARCHAR</span>(10) <span class="skw">NOT NULL</span>,
+    <span class="skw">FOREIGN KEY</span> (customer_id)
+        <span class="skw">REFERENCES</span> <span class="stbl">customers</span> (customer_id)
+        <span class="skw">ON DELETE CASCADE</span>
+);
+
+<span class="skw">INSERT INTO</span> <span class="stbl">customers</span> (first_name, last_name, gender, email_address)
+<span class="skw">VALUES</span> (<span class="sstr">'Ali'</span>, <span class="sstr">'Khaled'</span>, <span class="sstr">'M'</span>, <span class="sstr">'ali.khaled@student.com'</span>);
+
+<span class="skw">INSERT INTO</span> <span class="stbl">sales</span> (date_of_purchase, customer_id, item_code)
+<span class="skw">VALUES</span> (<span class="sstr">'2026-12-15'</span>, 1, <span class="sstr">'A-10'</span>);
+
+<span class="skw">SELECT</span> * <span class="skw">FROM</span> <span class="stbl">sales.customers</span>;
+<span class="skw">SHOW CREATE TABLE</span> <span class="stbl">sales</span>;</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 LAB: INTERACTIVE DATA TYPE & CONSTRAINT SIMULATOR -->
+      <section id="sql2-lab" class="mt-10">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • LAB</span>
+            <span data-i18n="sql2LabTitle">مختبر MySQL التفاعلي: فاحص أنواع البيانات والبايتات ومحاكي القيود و CASCADE <span class="h-sub-pill">Interactive Workbench Lab</span></span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+
+          <!-- Lab Mode Switcher -->
+          <div class="flex items-center gap-2 flex-wrap mb-4" role="tablist" aria-label="SQL Module 02 Lab Modes">
+            <button type="button" role="tab" aria-selected="true" class="nb-btn active" id="sql2TabTypes" onclick="setSql2LabTab('types')" data-i18n="sql2TabTypes">1. فاحص أنواع البيانات والبايتات</button>
+            <button type="button" role="tab" aria-selected="false" class="nb-btn" id="sql2TabConstraints" onclick="setSql2LabTab('constraints')" data-i18n="sql2TabConstraints">2. محاكي القيود و ON DELETE CASCADE</button>
+          </div>
+
+          <!-- TAB 1: DATA TYPE & STORAGE INSPECTOR -->
+          <div id="sql2PanelTypes">
+            <p class="text-[0.85rem] text-[#475569] mb-3.5" data-i18n="sql2TypeHint">
+              اختر نوع بيانات <bdi dir="ltr">MySQL</bdi> واكتب قيمة (أو اضغط أحد الاختبارات السريعة) لترى فوراً هل يقبلها المحرك أم يرفضها، وكم بايت تستهلك، وما قاعدة التنصيص المطلوبة!
+            </p>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-5 white-sheet !p-4">
+                <label for="sql2TypeSelect" class="block text-xs font-extrabold text-[#0F172A] mb-1.5" data-i18n="sql2TypeLbl">نوع البيانات (Column Data Type):</label>
+                <select id="sql2TypeSelect" class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm mono font-bold text-[#0F172A]" onchange="evaluateSql2TypeLab()">
+                  <option value="char5">CHAR(5) — Fixed-Length Character</option>
+                  <option value="varchar5" selected>VARCHAR(5) — Variable-Length Character</option>
+                  <option value="enum_mf">ENUM('M', 'F') — Enumeration</option>
+                  <option value="tinyint_s">TINYINT SIGNED (-128 to 127)</option>
+                  <option value="tinyint_u">TINYINT UNSIGNED (0 to 255)</option>
+                  <option value="decimal62">DECIMAL(6, 2) — Fixed-Point Exact (Precision 6, Scale 2)</option>
+                  <option value="float32">FLOAT — 32-bit Floating-Point (Approximate)</option>
+                  <option value="date">DATE ('YYYY-MM-DD')</option>
+                  <option value="datetime">DATETIME ('YYYY-MM-DD HH:MM:SS' — No Time Zone)</option>
+                  <option value="timestamp">TIMESTAMP (UTC — Coordinated Universal Time, 1970–2038)</option>
+                </select>
+
+                <label for="sql2TypeInput" class="block text-xs font-extrabold text-[#0F172A] mt-3 mb-1.5" data-i18n="sql2ValLbl">القيمة المختبرة (Sample Value):</label>
+                <input id="sql2TypeInput" type="text" value="Ali" class="w-full rounded-lg border border-[#CBD5E1] bg-white px-3 py-2 text-sm mono text-[#0F172A]" dir="ltr" oninput="evaluateSql2TypeLab()">
+
+                <div class="mt-3 text-xs font-bold text-[#475569] mb-1.5" data-i18n="sql2QuickPresets">اختبارات سريعة:</div>
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('varchar5','Ali')">VARCHAR(5): Ali</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('varchar5','علي')">VARCHAR(5): علي (utf8mb4)</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('char5','Ali')">CHAR(5): Ali</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('enum_mf','X')">ENUM: 'X' (Error)</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('tinyint_s','200')">TINYINT: 200 (Error)</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('tinyint_u','200')">UNSIGNED: 200</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('decimal62','9999.99')">DECIMAL(6,2)</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('float32','0.1 + 0.2')">FLOAT Drift</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('date','2026-02-31')">DATE: Feb 31 (Error)</button>
+                  <button type="button" class="nb-btn !py-1 !px-2.5 text-xs mono" onclick="applySql2TypePreset('datetime','2026-12-15 14:30:00')">DATETIME</button>
+                </div>
+              </div>
+
+              <div class="lg:col-span-7 white-sheet !p-4 flex flex-col justify-between">
+                <div>
+                  <div class="sql-sim-status info !mt-0" id="sql2TypeStatus" role="status" aria-live="polite"></div>
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 text-xs">
+                    <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                      <div class="text-[#64748B] font-bold" data-i18n="sql2MetBytes">التخزين (Bytes)</div>
+                      <div id="sql2TypeBytes" class="mono text-sm font-extrabold text-[#0F766E] mt-1"></div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                      <div class="text-[#64748B] font-bold" data-i18n="sql2MetQuotes">قاعدة التنصيص</div>
+                      <div id="sql2TypeQuotes" class="mono text-sm font-extrabold text-[#1D4ED8] mt-1"></div>
+                    </div>
+                    <div class="p-3 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0]">
+                      <div class="text-[#64748B] font-bold" data-i18n="sql2MetNote">ملاحظة المحرك</div>
+                      <div id="sql2TypeNote" class="text-[0.76rem] font-bold text-[#334155] mt-1"></div>
+                    </div>
+                  </div>
+                </div>
+                <div class="mt-3">
+                  <div class="mono text-[0.72rem] font-bold text-[#0F766E]">GENERATED SQL — DDL (DATA DEFINITION LANGUAGE) + INSERT</div>
+                  <div class="sql-code-box !mt-1 !text-[0.74rem]" id="sql2TypeSql"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 2: LIVE CONSTRAINTS & ON DELETE CASCADE SANDBOX -->
+          <div id="sql2PanelConstraints" class="hidden">
+            <p class="text-[0.85rem] text-[#475569] mb-3" data-i18n="sql2ConLabHint">
+              فعّل أو عطّل القيود بالأسفل، ثم جرّب عمليات <bdi dir="ltr">INSERT</bdi> و<bdi dir="ltr">DELETE</bdi> وراقب سجل <strong><bdi dir="ltr">Action Output</bdi></strong> (مثل <bdi dir="ltr">MySQL Workbench</bdi> تماماً!) وكيف تتصرف خيارات <bdi dir="ltr">ON DELETE</bdi> الثلاثة (<bdi dir="ltr">CASCADE / RESTRICT / SET NULL</bdi>)!
+            </p>
+
+            <!-- Constraint Toggles -->
+            <div class="flex items-center justify-between flex-wrap gap-2.5 mb-4">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button type="button" class="sql2-toggle-btn is-on" id="sql2TogUnique" onclick="toggleSql2Constraint('unique')" aria-pressed="true">UNIQUE (email): ON</button>
+                <button type="button" class="sql2-toggle-btn is-on" id="sql2TogDefault" onclick="toggleSql2Constraint('default0')" aria-pressed="true">DEFAULT 0 (complaints): ON</button>
+                <button type="button" class="sql2-toggle-btn is-on" id="sql2TogNotNull" onclick="toggleSql2Constraint('notNull')" aria-pressed="true">NOT NULL (complaints): ON</button>
+                <button type="button" class="sql2-toggle-btn is-on" id="sql2TogCascade" onclick="cycleSql2FkAction()" aria-pressed="true">Foreign Key Action: ON DELETE CASCADE</button>
+              </div>
+              <button type="button" class="nb-btn !py-1.5 !px-3 text-xs" onclick="resetSql2ConstraintLab()" data-i18n="sql2LabReset">إعادة ضبط الجداول</button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2 mb-4">
+              <button type="button" class="btn-teal !py-2 !px-2.5 text-xs justify-center" onclick="runSql2ConstraintAction('insert_no_complaints')" data-i18n="sql2ActDef">INSERT بدون complaints (DEFAULT/1364)</button>
+              <button type="button" class="nb-btn !py-2 !px-2.5 text-xs justify-center" onclick="runSql2ConstraintAction('insert_dup_email')" data-i18n="sql2ActDup">INSERT بريد مكرر (UNIQUE)</button>
+              <button type="button" class="nb-btn !py-2 !px-2.5 text-xs justify-center" onclick="runSql2ConstraintAction('insert_null_email')" data-i18n="sql2ActNullUk">INSERT بريد NULL (UNIQUE)</button>
+              <button type="button" class="nb-btn !py-2 !px-2.5 text-xs justify-center" onclick="runSql2ConstraintAction('insert_orphan_sale')" data-i18n="sql2ActOrphan">INSERT فاتورة لعميل 999 (Error 1452)</button>
+              <button type="button" class="nb-btn !py-2 !px-2.5 text-xs justify-center !border-[#F43F5E] !text-[#9F1239]" onclick="runSql2ConstraintAction('delete_parent')" data-i18n="sql2ActDel">DELETE customer_id=1 (FK Action)</button>
+            </div>
+
+            <!-- Live Tables Side by Side -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+              <div class="white-sheet !p-3.5 overflow-x-auto">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="mono text-xs font-extrabold text-[#0F766E]">PARENT TABLE: customers</span>
+                  <span class="ktag ktag-pk">PRIMARY KEY: customer_id</span>
+                </div>
+                <div id="sql2LabCustomersTbl"></div>
+              </div>
+              <div class="white-sheet !p-3.5 overflow-x-auto">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="mono text-xs font-extrabold text-[#1D4ED8]">CHILD TABLE: sales</span>
+                  <span class="ktag ktag-fk">FOREIGN KEY: customer_id &rarr; customers</span>
+                </div>
+                <div id="sql2LabSalesTbl"></div>
+              </div>
+            </div>
+
+            <!-- Live Workbench Action Output Log + Live DDL -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7">
+                <div class="mono text-xs font-bold text-[#334155] mb-1.5">SIMULATED WORKBENCH ACTION OUTPUT</div>
+                <div class="sql2-wb-log" id="sql2LabLog"></div>
+              </div>
+              <div class="lg:col-span-5">
+                <div class="mono text-xs font-bold text-[#0F766E] mb-1.5">ACTIVE DDL (DATA DEFINITION LANGUAGE)</div>
+                <div class="sql-code-box !mt-0 !text-[0.72rem]" id="sql2LabDdl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SQL02 EXAM: 10-QUESTION APPLIED ASSESSMENT -->
+      <section id="sql2-exam" class="mt-11">
+        <div class="mb-4 flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-xl sm:text-[1.42rem] font-extrabold text-[var(--text-primary)] flex items-center gap-2.5 flex-wrap">
+            <span class="ch-num">SQL02 • EXAM</span>
+            <span data-i18n="sql2ExamSectionTitle">اختبار الوحدة الثانية في SQL (10 أسئلة تطبيقية)</span>
+          </h2>
+        </div>
+        <div class="notebook-card">
+          <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
+          <div class="nb-header">
+            <span class="nb-topic-tag flex items-center gap-2">
+              <svg class="w-4 h-4 text-[#0F766E] shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+              </svg>
+              <span data-i18n="sql2ExamTag">اختبار SQL Module 02 (10 أسئلة تطبيقية)</span>
+            </span>
+            <span id="sql2ExamCounter" class="font-extrabold text-sm text-[#0F766E] bg-[#CCFBF1] px-3 py-1 rounded-full" aria-live="polite"></span>
+          </div>
+          <div id="sql2ExamContainer"></div>
+          <div class="flex gap-3 flex-wrap mt-4">
+            <button type="button" class="btn-teal" onclick="submitExam('sql2')">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"/>
+              </svg>
+              <span data-i18n="btnSubmit">تصحيح الاختبار</span>
+            </button>
+            <button type="button" class="nb-btn" onclick="resetExam('sql2')">
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+              </svg>
+              <span data-i18n="btnReset">إعادة المحاولة</span>
+            </button>
+          </div>
+          <div id="sql2ExamBanner" role="status" aria-live="polite" class="hidden mt-5 bg-[#ECFDF5] border-2 border-[#059669] rounded-2xl p-5 text-center shadow-sm">
+            <div id="sql2ExamScore" class="mono text-3xl font-extrabold text-[#065F46]"></div>
+            <div id="sql2ExamMsg" class="font-extrabold text-[#0F172A] mt-1"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
   </main>
 
   <footer class="site-footer">
@@ -3543,6 +4759,7 @@
             <li><button type="button" class="footer-link" onclick="openModuleWorkspace('m2')"><span class="footer-link-code">ST02</span> <span data-i18n="footerModM2">التوزيعات و Z-Score</span></button></li>
             <li><button type="button" class="footer-link" onclick="openModuleWorkspace('m3')"><span class="footer-link-code">ST03</span> <span data-i18n="footerModM3">فترات الثقة ومقارنة متوسطين</span></button></li>
             <li><button type="button" class="footer-link" onclick="openModuleWorkspace('sql1')"><span class="footer-link-code">SQ01</span> <span data-i18n="footerModSql1">أساسيات SQL والمفاتيح</span></button></li>
+            <li><button type="button" class="footer-link" onclick="openModuleWorkspace('sql2')"><span class="footer-link-code">SQ02</span> <span data-i18n="footerModSql2">MySQL Workbench والأنواع والقيود</span></button></li>
           </ul>
         </div>
 
@@ -3684,6 +4901,17 @@
       <span id="aiTutorCharCounter" class="mono" aria-live="polite">0 / 300</span>
     </div>
   </section>
+
+  <!-- Workbench Screenshot Click-to-Zoom Lightbox -->
+  <div id="wbLightboxOverlay" class="wb-lightbox-overlay" role="dialog" aria-modal="true" aria-label="Screenshot Zoom Preview" aria-hidden="true" onclick="if(event.target===this) closeWbLightbox()">
+    <div class="wb-lightbox-box">
+      <div class="flex items-center justify-between gap-3 mb-2 pb-2 border-b border-[#E2E8F0]">
+        <span id="wbLightboxCaption" class="mono text-xs font-bold text-[#334155] truncate">MySQL Workbench Preview</span>
+        <button type="button" class="nb-btn !py-1 !px-2.5 text-xs" onclick="closeWbLightbox()" aria-label="Close zoom preview">Esc &times;</button>
+      </div>
+      <img id="wbLightboxImg" src="" alt="">
+    </div>
+  </div>
 
 </body>
 </html>

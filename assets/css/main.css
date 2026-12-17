@@ -1218,14 +1218,55 @@ table.calc-table tr.total-row td {
 }
 
 table.case-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+  background: #FFFFFF;
   min-width: 600px;
+  font-variant-numeric: tabular-nums;
 }
 
-table.case-table th, table.case-table td {
+table.case-table th {
+  background: #0F172A;
+  color: #F8FAFC;
+  padding: 0.68rem 0.85rem;
+  font-weight: 800;
+  text-align: start;
+  white-space: normal;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+  border-inline-end: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+table.case-table td {
+  border-bottom: 1px solid #E2E8F0;
+  border-inline-end: 1px solid #E2E8F0;
+  padding: 0.65rem 0.85rem;
+  color: #1E293B;
+  font-weight: 500;
+  vertical-align: top;
   white-space: normal;
   text-align: start;
   line-height: 1.6;
   overflow-wrap: break-word;
+}
+
+table.case-table th:last-child,
+table.case-table td:last-child {
+  border-inline-end: none;
+}
+
+table.case-table tbody tr:nth-child(even) { background-color: #F8FAFC; }
+table.case-table tbody tr:hover td { background-color: #F0FDFA; }
+
+table.case-table.sql2-mini-table {
+  min-width: 0;
+  font-size: 0.77rem;
+}
+table.case-table.sql2-mini-table th,
+table.case-table.sql2-mini-table td {
+  padding: 0.48rem 0.6rem;
+  line-height: 1.45;
 }
 
 table.case-table td.kbd-td {
@@ -2037,6 +2078,7 @@ table.sop-sheet-table td.sop-cell {
     order: 3;
     width: 100%;
     flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;
     scrollbar-width: none;
@@ -2125,27 +2167,31 @@ table.sop-sheet-table td.sop-cell {
     background-color: inherit;
   }
   table.case-table tbody td {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.22rem;
+    display: block;
     width: 100% !important;
     border-inline-end: none !important;
     border-bottom: 1px solid #E2E8F0;
-    padding: 0.6rem 0.85rem;
+    padding: 0.58rem 0.82rem;
     text-align: start !important;
-    font-size: 0.86rem;
+    font-size: 0.84rem;
+    line-height: 1.62;
   }
   table.case-table tbody td:last-child {
     border-bottom: none;
   }
   table.case-table tbody td::before {
     content: attr(data-label);
+    display: block;
+    margin-bottom: 0.2rem;
     font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
     font-size: 0.72rem;
     font-weight: 800;
     color: #0F766E;
-    letter-spacing: 0.02em;
+    letter-spacing: 0;
+  }
+  table.case-table tbody td[data-label=""]::before,
+  table.case-table tbody td:not([data-label])::before {
+    display: none;
   }
   table.case-table tbody td.kbd-td {
     direction: inherit;
@@ -2154,13 +2200,48 @@ table.sop-sheet-table td.sop-cell {
     width: 100%;
     justify-content: flex-start;
   }
+  /* Mobile stacked log cards for Simulated Workbench Action Output */
+  .sql2-wb-log {
+    overflow-x: visible;
+    border: none;
+    background: transparent;
+  }
+  .sql2-wb-log table {
+    min-width: 0;
+    display: block;
+  }
+  .sql2-wb-log thead {
+    display: none;
+  }
+  .sql2-wb-log tbody {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .sql2-wb-log tr {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #CBD5E1;
+    border-radius: 10px;
+    overflow: hidden;
+  }
+  .sql2-wb-log td {
+    display: block;
+    padding: 0.42rem 0.65rem;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.28);
+    overflow-wrap: anywhere;
+    font-size: 0.72rem;
+  }
+  .sql2-wb-log td:last-child {
+    border-bottom: none;
+  }
 }
 
 @media (max-width: 480px) {
   main#main-content {
     padding-inline: 0.75rem !important;
     padding-top: 1rem !important;
-    padding-bottom: 5rem !important;
+    padding-bottom: 6.5rem !important;
   }
   .directory-hero {
     padding: 1.2rem 1rem !important;
@@ -3013,6 +3094,184 @@ html[dir="rtl"] h3 {
 .sql-sim-status.ok { background: #ECFDF5; border-color: #10B981; color: #065F46; }
 .sql-sim-status.err { background: #FFF1F2; border-color: #F43F5E; color: #9F1239; }
 .sql-sim-status.info { background: #EFF6FF; border-color: #3B82F6; color: #1E3A8A; }
+
+/* SQL Module 02 — Real Workbench Screenshots, Token Anatomy & Live Lab */
+.wb-shot-frame {
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07);
+  align-self: start;
+}
+.wb-shot-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.45rem 0.75rem;
+  background: #F1F5F9;
+  border-bottom: 1px solid #CBD5E1;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #334155;
+  direction: ltr;
+}
+.wb-shot-canvas {
+  background: #F8FAFC;
+  padding: 0.65rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.wb-shot-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 6px;
+  cursor: zoom-in;
+}
+.wb-shot-img.wb-native-narrow {
+  width: auto;
+  max-width: min(100%, 224px);
+}
+.wb-shot-img.wb-native-wide {
+  width: 100%;
+  min-width: 560px;
+  max-width: 968px;
+}
+.wb-shot-img.wb-native-editor {
+  width: 100%;
+  min-width: 420px;
+  max-width: 560px;
+}
+.wb-shot-cap {
+  padding: 0.6rem 0.85rem;
+  background: #F8FAFC;
+  border-top: 1px solid #E2E8F0;
+  font-size: 0.8rem;
+  color: #475569;
+  line-height: 1.6;
+}
+.wb-flag-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 0.45rem;
+}
+.wb-flag-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.55rem;
+  border-radius: 7px;
+  background: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.73rem;
+  color: #334155;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+.sql-code-box.sql-code-wrap {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.wb-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(4px);
+}
+.wb-lightbox-overlay.open {
+  display: flex;
+}
+.wb-lightbox-box {
+  max-width: min(96vw, 1060px);
+  max-height: 90vh;
+  background: #FFFFFF;
+  border-radius: 14px;
+  border: 1.5px solid #CBD5E1;
+  overflow: auto;
+  padding: 0.75rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.wb-lightbox-box img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.sql2-token-card {
+  padding: 0.65rem 0.8rem;
+  border-radius: 10px;
+  border: 1px solid #CBD5E1;
+  background: #F8FAFC;
+}
+.sql2-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.42rem 0.72rem;
+  border-radius: 8px;
+  border: 1.5px solid #CBD5E1;
+  background: #FFFFFF;
+  color: #334155;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.sql2-toggle-btn:hover { background: #F1F5F9; }
+.sql2-toggle-btn.is-on {
+  background: #F0FDFA;
+  border-color: #0F766E;
+  color: #0F766E;
+}
+.sql2-wb-log {
+  direction: ltr;
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.74rem;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.sql2-wb-log table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+.sql2-wb-log th {
+  background: #F1F5F9;
+  color: #334155;
+  font-weight: 700;
+  padding: 0.42rem 0.6rem;
+  border-bottom: 1px solid #CBD5E1;
+  text-align: left;
+}
+.sql2-wb-log td {
+  padding: 0.45rem 0.6rem;
+  border-bottom: 1px solid #E2E8F0;
+  color: #0F172A;
+  vertical-align: top;
+}
+.sql2-wb-log tr:last-child td { border-bottom: 0; }
+.sql2-wb-log tr.row-err td { background: #FFF1F2; color: #9F1239; }
+.sql2-wb-log tr.row-ok td { background: #F0FDF4; color: #065F46; }
+.sql2-wb-log tr.row-warn td { background: #FFFBEB; color: #92400E; }
 
 @media (max-width: 520px) {
   #aiTutorFab {
