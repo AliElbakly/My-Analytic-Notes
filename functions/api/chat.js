@@ -526,129 +526,207 @@ export async function onRequestOptions(context) {
   });
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+async function parseAndValidateChatRequest(request, env) {
   if (!isOriginAllowed(request, env)) {
-    return jsonResponse(request, env, 403, {
-      error: 'Request origin is not allowed.',
-      errorAr: 'مصدر الطلب غير مصرح به.',
-      code: 'FORBIDDEN_ORIGIN'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 403, {
+        error: 'Request origin is not allowed.',
+        errorAr: 'مصدر الطلب غير مصرح به.',
+        code: 'FORBIDDEN_ORIGIN'
+      })
+    };
   }
 
   if (!isJsonContentType(request)) {
-    return jsonResponse(request, env, 415, {
-      error: 'Content-Type must be application/json.',
-      errorAr: 'يجب أن يكون نوع المحتوى application/json.',
-      code: 'UNSUPPORTED_MEDIA_TYPE'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 415, {
+        error: 'Content-Type must be application/json.',
+        errorAr: 'يجب أن يكون نوع المحتوى application/json.',
+        code: 'UNSUPPORTED_MEDIA_TYPE'
+      })
+    };
   }
 
   if (isRateLimited(getClientIp(request))) {
-    return jsonResponse(request, env, 429, {
-      error: 'Too many requests. Please wait a minute before asking another question.',
-      errorAr: 'عدد الطلبات مرتفع جداً. يرجى الانتظار دقيقة قبل إرسال سؤال جديد.',
-      code: 'CLIENT_RATE_LIMITED'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 429, {
+        error: 'Too many requests. Please wait a minute before asking another question.',
+        errorAr: 'عدد الطلبات مرتفع جداً. يرجى الانتظار دقيقة قبل إرسال سؤال جديد.',
+        code: 'CLIENT_RATE_LIMITED'
+      })
+    };
   }
 
   const contentLengthHeader = Number(request.headers.get('content-length') || 0);
   if (Number.isFinite(contentLengthHeader) && contentLengthHeader > MAX_BODY_BYTES) {
-    return jsonResponse(request, env, 413, {
-      error: 'Request payload is too large.',
-      errorAr: 'حجم بيانات الطلب كبير جداً.',
-      code: 'PAYLOAD_TOO_LARGE'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 413, {
+        error: 'Request payload is too large.',
+        errorAr: 'حجم بيانات الطلب كبير جداً.',
+        code: 'PAYLOAD_TOO_LARGE'
+      })
+    };
   }
 
   let rawBodyText;
   try {
     rawBodyText = await request.text();
   } catch {
-    return jsonResponse(request, env, 400, {
-      error: 'Could not read request body.',
-      errorAr: 'تعذر قراءة بيانات الطلب.',
-      code: 'INVALID_BODY'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 400, {
+        error: 'Could not read request body.',
+        errorAr: 'تعذر قراءة بيانات الطلب.',
+        code: 'INVALID_BODY'
+      })
+    };
   }
 
   if (TEXT_ENCODER.encode(rawBodyText).byteLength > MAX_BODY_BYTES) {
-    return jsonResponse(request, env, 413, {
-      error: 'Request payload is too large.',
-      errorAr: 'حجم بيانات الطلب كبير جداً.',
-      code: 'PAYLOAD_TOO_LARGE'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 413, {
+        error: 'Request payload is too large.',
+        errorAr: 'حجم بيانات الطلب كبير جداً.',
+        code: 'PAYLOAD_TOO_LARGE'
+      })
+    };
   }
 
   let body;
   try {
     body = JSON.parse(rawBodyText);
   } catch {
-    return jsonResponse(request, env, 400, {
-      error: 'Invalid JSON request body.',
-      errorAr: 'تنسيق بيانات الطلب (JSON) غير صالح.',
-      code: 'INVALID_JSON'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 400, {
+        error: 'Invalid JSON request body.',
+        errorAr: 'تنسيق بيانات الطلب (JSON) غير صالح.',
+        code: 'INVALID_JSON'
+      })
+    };
   }
 
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
-    return jsonResponse(request, env, 400, {
-      error: 'Request body must be a JSON object.',
-      errorAr: 'يجب أن يكون الطلب كائن JSON صالحاً.',
-      code: 'INVALID_BODY'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 400, {
+        error: 'Request body must be a JSON object.',
+        errorAr: 'يجب أن يكون الطلب كائن JSON صالحاً.',
+        code: 'INVALID_BODY'
+      })
+    };
   }
 
   const rawMessage = typeof body.message === 'string' ? body.message.trim() : '';
   if (!rawMessage) {
-    return jsonResponse(request, env, 400, {
-      error: 'Message cannot be empty.',
-      errorAr: 'يرجى كتابة سؤالك قبل الإرسال.',
-      code: 'EMPTY_MESSAGE'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 400, {
+        error: 'Message cannot be empty.',
+        errorAr: 'يرجى كتابة سؤالك قبل الإرسال.',
+        code: 'EMPTY_MESSAGE'
+      })
+    };
   }
 
   if (rawMessage.length > MAX_MESSAGE_CHARS) {
-    return jsonResponse(request, env, 400, {
-      error: `Message exceeds the ${MAX_MESSAGE_CHARS}-character limit.`,
-      errorAr: `الرسالة تتجاوز الحد الأقصى المسموح به (${MAX_MESSAGE_CHARS} حرف).`,
-      code: 'MESSAGE_TOO_LONG',
-      maxLength: MAX_MESSAGE_CHARS,
-      length: rawMessage.length
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 400, {
+        error: `Message exceeds the ${MAX_MESSAGE_CHARS}-character limit.`,
+        errorAr: `الرسالة تتجاوز الحد الأقصى المسموح به (${MAX_MESSAGE_CHARS} حرف).`,
+        code: 'MESSAGE_TOO_LONG',
+        maxLength: MAX_MESSAGE_CHARS,
+        length: rawMessage.length
+      })
+    };
   }
 
   const apiKey = env?.GEMINI_API_KEY;
   if (isPlaceholderOrMissingKey(apiKey)) {
     logApiEvent('error', 'chat.config_missing', { code: 'API_KEY_NOT_CONFIGURED' });
-    return jsonResponse(request, env, 500, {
-      error: 'AI Tutor service is not configured on the server.',
-      errorAr: 'خدمة المعلم الذكي غير مضبوطة على الخادم حالياً.',
-      code: 'API_KEY_NOT_CONFIGURED'
-    });
+    return {
+      errorResponse: jsonResponse(request, env, 500, {
+        error: 'AI Tutor service is not configured on the server.',
+        errorAr: 'خدمة المعلم الذكي غير مضبوطة على الخادم حالياً.',
+        code: 'API_KEY_NOT_CONFIGURED'
+      })
+    };
   }
 
+  return { body, rawMessage, apiKey: apiKey.trim() };
+}
+
+function buildPromptInjectionResponse(request, env, lang, wantsStream) {
+  logApiEvent('info', 'chat.prompt_injection_blocked', { lang });
+  const refusal = getGuardRefusalText(lang);
+  if (wantsStream) {
+    return new Response(refusal, {
+      status: 200,
+      headers: buildHeaders(request, env, {
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Tutor-Guard': 'prompt-injection'
+      })
+    });
+  }
+  return jsonResponse(request, env, 200, {
+    reply: refusal,
+    model: 'mizan-guard',
+    guarded: true
+  });
+}
+
+async function executeGeminiWithFallback(request, env, { apiKey, contents, systemInstruction, wantsStream }) {
+  const candidates = getModelCandidates(env);
+  let lastError = null;
+
+  for (let i = 0; i < candidates.length; i += 1) {
+    const modelName = candidates[i];
+    try {
+      if (wantsStream) {
+        const textStream = await callGeminiModelStream(apiKey, modelName, contents, systemInstruction);
+        return new Response(textStream, {
+          status: 200,
+          headers: buildHeaders(request, env, {
+            'Content-Type': 'text/plain; charset=utf-8',
+            'X-Tutor-Model': modelName
+          })
+        });
+      }
+
+      const replyText = await callGeminiModel(apiKey, modelName, contents, systemInstruction);
+      if (!replyText) {
+        lastError = new Error('Empty upstream response');
+        logApiEvent('error', 'chat.empty_reply', { model: modelName });
+        continue;
+      }
+
+      return jsonResponse(request, env, 200, { reply: replyText, model: modelName });
+    } catch (err) {
+      lastError = err;
+      logApiEvent('error', 'chat.upstream_error', {
+        model: modelName,
+        status: Number(err?.status || err?.statusCode || 0)
+      });
+      if (i < candidates.length - 1 && isRetryableModelError(err)) continue;
+      break;
+    }
+  }
+
+  const mapped = classifyUpstreamError(lastError);
+  return jsonResponse(request, env, mapped.statusCode, {
+    error: mapped.error,
+    errorAr: mapped.errorAr,
+    code: mapped.code
+  });
+}
+
+export async function onRequestPost(context) {
+  const { request, env } = context;
+  const validated = await parseAndValidateChatRequest(request, env);
+  if (validated.errorResponse) return validated.errorResponse;
+
+  const { body, rawMessage, apiKey } = validated;
   const lang = body.lang === 'en' ? 'en' : 'ar';
   const wantsStream = body.stream === true;
 
   if (detectPromptInjection(rawMessage)) {
-    logApiEvent('info', 'chat.prompt_injection_blocked', { lang });
-    const refusal = getGuardRefusalText(lang);
-    if (wantsStream) {
-      return new Response(refusal, {
-        status: 200,
-        headers: buildHeaders(request, env, {
-          'Content-Type': 'text/plain; charset=utf-8',
-          'X-Tutor-Guard': 'prompt-injection'
-        })
-      });
-    }
-    return jsonResponse(request, env, 200, {
-      reply: refusal,
-      model: 'mizan-guard',
-      guarded: true
-    });
+    return buildPromptInjectionResponse(request, env, lang, wantsStream);
   }
 
   const rawTrack = typeof body.track === 'string' ? body.track.trim().toLowerCase() : '';
@@ -660,60 +738,9 @@ export async function onRequestPost(context) {
   const userTurnText = lessonContext
     ? `[ACTIVE_LESSON_EXCERPT]\n${lessonContext}\n[/ACTIVE_LESSON_EXCERPT]\n\nLearner question: ${rawMessage}`
     : rawMessage;
-  const contents = [
-    ...history,
-    { role: 'user', parts: [{ text: userTurnText }] }
-  ];
+  const contents = [...history, { role: 'user', parts: [{ text: userTurnText }] }];
 
-  const candidates = getModelCandidates(env);
-  let lastError = null;
-
-  for (let i = 0; i < candidates.length; i += 1) {
-    const modelName = candidates[i];
-    try {
-      if (wantsStream) {
-        const textStream = await callGeminiModelStream(apiKey.trim(), modelName, contents, systemInstruction);
-        return new Response(textStream, {
-          status: 200,
-          headers: buildHeaders(request, env, {
-            'Content-Type': 'text/plain; charset=utf-8',
-            'X-Tutor-Model': modelName
-          })
-        });
-      }
-
-      const replyText = await callGeminiModel(apiKey.trim(), modelName, contents, systemInstruction);
-
-      if (!replyText) {
-        lastError = new Error('Empty upstream response');
-        logApiEvent('error', 'chat.empty_reply', { model: modelName });
-        continue;
-      }
-
-      return jsonResponse(request, env, 200, {
-        reply: replyText,
-        model: modelName
-      });
-    } catch (err) {
-      lastError = err;
-      logApiEvent('error', 'chat.upstream_error', {
-        model: modelName,
-        status: Number(err?.status || err?.statusCode || 0)
-      });
-      const hasNext = i < candidates.length - 1;
-      if (hasNext && isRetryableModelError(err)) {
-        continue;
-      }
-      break;
-    }
-  }
-
-  const mapped = classifyUpstreamError(lastError);
-  return jsonResponse(request, env, mapped.statusCode, {
-    error: mapped.error,
-    errorAr: mapped.errorAr,
-    code: mapped.code
-  });
+  return executeGeminiWithFallback(request, env, { apiKey, contents, systemInstruction, wantsStream });
 }
 
 export async function onRequest(context) {

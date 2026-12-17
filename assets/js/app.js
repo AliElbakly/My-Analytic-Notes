@@ -407,16 +407,31 @@ function ensureModuleRendered(modId, force = false) {
   moduleInitState[modId] = currentLang;
 }
 
+const TRACK_KEYS = Object.freeze(['excel', 'statistics', 'sql', 'cleaning']);
+
+function syncTrackNavButtons(activeTrack) {
+  TRACK_KEYS.forEach(trackKey => {
+    const btn = document.getElementById('nav-' + trackKey);
+    if (!btn) return;
+    const isActive = trackKey === activeTrack;
+    btn.classList.toggle('active', isActive);
+    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+}
+
+function resolveTrackForModule(modId) {
+  if (modId.startsWith('ex')) return 'excel';
+  if (modId.startsWith('sql')) return 'sql';
+  if (modId.startsWith('cl')) return 'cleaning';
+  if (/^m\d+$/.test(modId)) return 'statistics';
+  return currentTrack;
+}
+
 function openTrackDirectory(trackKey, opts = {}) {
   if (!tracksDirectory[trackKey]) trackKey = 'excel';
   currentTrack = trackKey;
   activeModuleId = null;
-  ['excel', 'statistics', 'sql', 'cleaning'].forEach(t => {
-    const btn = document.getElementById('nav-' + t);
-    const isActive = t === trackKey;
-    btn.classList.toggle('active', isActive);
-    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-  });
+  syncTrackNavButtons(trackKey);
 
   document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
   document.getElementById('directory-view').classList.add('active');
@@ -432,35 +447,22 @@ function openTrackDirectory(trackKey, opts = {}) {
 function openModuleWorkspace(modId, opts = {}) {
   document.querySelectorAll('.workspace-view').forEach(v => v.classList.remove('active'));
   const target = document.getElementById('workspace-' + modId);
-  if (target) {
-    target.classList.add('active');
-    activeModuleId = modId;
-    const trackForMod = modId.startsWith('ex')
-      ? 'excel'
-      : modId.startsWith('sql')
-        ? 'sql'
-        : modId.startsWith('cl')
-          ? 'cleaning'
-          : ((modId === 'm1' || modId === 'm2' || modId === 'm3') ? 'statistics' : currentTrack);
-    currentTrack = trackForMod;
-    ['excel', 'statistics', 'sql', 'cleaning'].forEach(t => {
-      const btn = document.getElementById('nav-' + t);
-      if (btn) {
-        const isActive = t === trackForMod;
-        btn.classList.toggle('active', isActive);
-        btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-      }
-    });
-    ensureModuleRendered(modId);
-    if (typeof ambientCanvasCtrl !== 'undefined') ambientCanvasCtrl.setTrack(trackForMod);
-    if (typeof aiTutorCtrl !== 'undefined') aiTutorCtrl.updateContextBadge();
-    if (modId === 'sql1' && typeof renderSqlSimulator === 'function') {
-      setTimeout(() => renderSqlSimulator(), 30);
-    }
-    if (!opts.skipHash) updateUrlHash(`${trackForMod}/${modId}`);
-    if (!opts.skipScroll) scrollToTopSmooth();
-    updateBackToTopUI();
+  if (!target) return;
+
+  target.classList.add('active');
+  activeModuleId = modId;
+  const trackForMod = resolveTrackForModule(modId);
+  currentTrack = trackForMod;
+  syncTrackNavButtons(trackForMod);
+  ensureModuleRendered(modId);
+  if (typeof ambientCanvasCtrl !== 'undefined') ambientCanvasCtrl.setTrack(trackForMod);
+  if (typeof aiTutorCtrl !== 'undefined') aiTutorCtrl.updateContextBadge();
+  if (modId === 'sql1' && typeof renderSqlSimulator === 'function') {
+    setTimeout(() => renderSqlSimulator(), 30);
   }
+  if (!opts.skipHash) updateUrlHash(`${trackForMod}/${modId}`);
+  if (!opts.skipScroll) scrollToTopSmooth();
+  updateBackToTopUI();
 }
 
 function renderDirectoryCards() {
@@ -3932,257 +3934,283 @@ function applySql2TypePreset(typeKey, val) {
   evaluateSql2TypeLab();
 }
 
-function evaluateSql2TypeLab() {
-  const sel = document.getElementById('sql2TypeSelect');
-  const inp = document.getElementById('sql2TypeInput');
-  const statusEl = document.getElementById('sql2TypeStatus');
-  const bytesEl = document.getElementById('sql2TypeBytes');
-  const quotesEl = document.getElementById('sql2TypeQuotes');
-  const noteEl = document.getElementById('sql2TypeNote');
-  const sqlEl = document.getElementById('sql2TypeSql');
-  if (!sel || !inp || !statusEl) return;
+const SQL2_MAX_LOG_ROWS = 6;
+const MYSQL_TIMESTAMP_MIN_MS = Date.UTC(1970, 0, 1, 0, 0, 1);
+const MYSQL_TIMESTAMP_MAX_MS = Date.UTC(2038, 0, 19, 3, 14, 7);
 
-  const isAr = currentLang === 'ar';
-  const typeKey = sel.value;
-  const raw = String(inp.value ?? '').trim();
-  const chars = [...raw].length;
-  const rawBytes = utf8ByteLength(raw);
+function quoteSqlLiteral(raw) {
+  return `'${String(raw).replace(/'/g, "''")}'`;
+}
 
-  let ok = true;
-  let kind = 'ok';
-  let statusMsg = '';
-  let bytesText = '';
-  let quotesText = '';
-  let noteText = '';
-  let colDef = '';
-  let insertVal = '';
+function isValidCalendarDate(yr, mo, dy) {
+  if (yr < 1000 || yr > 9999) return false;
+  const dt = new Date(Date.UTC(yr, mo - 1, dy));
+  return dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy;
+}
 
-  if (typeKey === 'char5') {
-    colDef = 'code CHAR(5) NOT NULL';
-    quotesText = isAr ? "إلزامي: '...'" : "Required: '...'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
-    if (chars > 5) {
-      ok = false; kind = 'err';
-      bytesText = `${rawBytes} B (Overflow)`;
-      noteText = isAr ? 'تجاوز الحد (5 أحرف)' : 'Exceeds 5 chars';
-      statusMsg = isAr
-        ? `مرفوض (Error 1406): النص "${raw}" طوله ${chars} أحرف، أكبر من CHAR(5)!`
-        : `REJECTED (Error 1406): "${raw}" is ${chars} chars, exceeding CHAR(5)!`;
-    } else {
-      const fixedBytes = Math.max(5, rawBytes + (5 - chars));
-      bytesText = `${fixedBytes} B (${isAr ? 'ثابت' : 'fixed'})`;
-      noteText = isAr ? `يحجز 5 خانات دائماً (+${5 - chars} فراغ)` : `Always reserves 5 slots (+${5 - chars} pad)`;
-      statusMsg = isAr
-        ? `مقبول: يخزّن "${raw}" في CHAR(5) مع حجز 5 خانات ثابتة دائماً.`
-        : `ACCEPTED: "${raw}" stored in CHAR(5) using 5 fixed character slots.`;
-    }
-  } else if (typeKey === 'varchar5') {
-    colDef = 'first_name VARCHAR(5) NOT NULL';
-    quotesText = isAr ? "إلزامي: '...'" : "Required: '...'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
-    if (chars > 5) {
-      ok = false; kind = 'err';
-      bytesText = `${rawBytes} B (Overflow)`;
-      noteText = isAr ? 'تجاوز الحد (5 أحرف)' : 'Exceeds 5 chars';
-      statusMsg = isAr
-        ? `مرفوض (Error 1406): النص "${raw}" طوله ${chars} أحرف، أكبر من VARCHAR(5)!`
-        : `REJECTED (Error 1406): "${raw}" is ${chars} chars, exceeding VARCHAR(5)!`;
-    } else {
-      bytesText = `${rawBytes} + 1 = ${rawBytes + 1} B`;
-      noteText = isAr ? `${rawBytes} بايت نص + 1 بايت للطول` : `${rawBytes} text B + 1 length B`;
-      statusMsg = isAr
-        ? `مقبول: يخزّن "${raw}" بمرونة في ${rawBytes} بايت + 1 بايت طول = ${rawBytes + 1} بايت فقط!`
-        : `ACCEPTED: "${raw}" stored flexibly in ${rawBytes} B + 1 length byte = ${rawBytes + 1} B!`;
-    }
-  } else if (typeKey === 'enum_mf') {
-    colDef = "gender ENUM('M', 'F') NOT NULL";
-    quotesText = isAr ? "إلزامي: 'M' أو 'F'" : "Required: 'M' or 'F'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
-    if (raw === 'M' || raw === 'F') {
-      bytesText = '1 B (index)';
-      noteText = isAr ? `مؤشر داخلي = ${raw === 'M' ? 1 : 2}` : `Internal index = ${raw === 'M' ? 1 : 2}`;
-      statusMsg = isAr
-        ? `مقبول: القيمة '${raw}' موجودة ضمن القائمة المسموحة ENUM('M','F').`
-        : `ACCEPTED: '${raw}' matches the allowed ENUM('M','F') list.`;
-    } else {
-      ok = false; kind = 'err';
-      bytesText = '0 B (Rejected)';
-      noteText = isAr ? 'خارج القائمة المسموحة' : 'Not in allowed list';
-      statusMsg = isAr
-        ? `مرفوض (Error 1265): القيمة '${raw}' ليست 'M' ولا 'F' — يرفضها ENUM في الوضع الصارم!`
-        : `REJECTED (Error 1265): '${raw}' is neither 'M' nor 'F' — rejected by ENUM in strict mode!`;
-    }
-  } else if (typeKey === 'tinyint_s' || typeKey === 'tinyint_u') {
-    const isUnsigned = typeKey === 'tinyint_u';
-    const min = isUnsigned ? 0 : -128;
-    const max = isUnsigned ? 255 : 127;
-    colDef = isUnsigned ? 'age TINYINT UNSIGNED' : 'temp_delta TINYINT';
-    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
-    insertVal = raw || '0';
-    const isIntStr = /^-?\d+$/.test(raw);
-    const num = Number(raw);
-    if (!isIntStr || !Number.isFinite(num)) {
-      ok = false; kind = 'err';
-      bytesText = '1 B';
-      noteText = isAr ? 'يجب إدخال عدد صحيح فقط' : 'Whole integer required';
-      statusMsg = isAr
+function isValidClockTime(hh, mm, ss) {
+  return hh >= 0 && hh <= 23 && mm >= 0 && mm <= 59 && ss >= 0 && ss <= 59;
+}
+
+function evalFixedOrVarString(ctx, { colDef, label, isFixed }) {
+  const { raw, chars, rawBytes, isAr } = ctx;
+  const quotesText = isAr ? "إلزامي: '...'" : "Required: '...'";
+  const insertVal = quoteSqlLiteral(raw);
+  if (chars > 5) {
+    return {
+      ok: false, kind: 'err', colDef, insertVal, quotesText,
+      bytesText: `${rawBytes} B (Overflow)`,
+      noteText: isAr ? 'تجاوز الحد (5 أحرف)' : 'Exceeds 5 chars',
+      statusMsg: isAr
+        ? `مرفوض (Error 1406): النص "${raw}" طوله ${chars} أحرف، أكبر من ${label}!`
+        : `REJECTED (Error 1406): "${raw}" is ${chars} chars, exceeding ${label}!`
+    };
+  }
+  if (isFixed) {
+    const fixedBytes = Math.max(5, rawBytes + (5 - chars));
+    return {
+      ok: true, kind: 'ok', colDef, insertVal, quotesText,
+      bytesText: `${fixedBytes} B (${isAr ? 'ثابت' : 'fixed'})`,
+      noteText: isAr ? `يحجز 5 خانات دائماً (+${5 - chars} فراغ)` : `Always reserves 5 slots (+${5 - chars} pad)`,
+      statusMsg: isAr
+        ? `مقبول: يخزّن "${raw}" في ${label} مع حجز 5 خانات ثابتة دائماً.`
+        : `ACCEPTED: "${raw}" stored in ${label} using 5 fixed character slots.`
+    };
+  }
+  return {
+    ok: true, kind: 'ok', colDef, insertVal, quotesText,
+    bytesText: `${rawBytes} + 1 = ${rawBytes + 1} B`,
+    noteText: isAr ? `${rawBytes} بايت نص + 1 بايت للطول` : `${rawBytes} text B + 1 length B`,
+    statusMsg: isAr
+      ? `مقبول: يخزّن "${raw}" بمرونة في ${rawBytes} بايت + 1 بايت طول = ${rawBytes + 1} بايت فقط!`
+      : `ACCEPTED: "${raw}" stored flexibly in ${rawBytes} B + 1 length byte = ${rawBytes + 1} B!`
+  };
+}
+
+function evalTinyInt(ctx, isUnsigned) {
+  const { raw, isAr } = ctx;
+  const min = isUnsigned ? 0 : -128;
+  const max = isUnsigned ? 255 : 127;
+  const rangeLabel = isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)';
+  const colDef = isUnsigned ? 'age TINYINT UNSIGNED' : 'temp_delta TINYINT';
+  const quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+  const insertVal = raw || '0';
+  const num = Number(raw);
+  if (!/^-?\d+$/.test(raw) || !Number.isFinite(num)) {
+    return {
+      ok: false, kind: 'err', colDef, insertVal, quotesText, bytesText: '1 B',
+      noteText: isAr ? 'يجب إدخال عدد صحيح فقط' : 'Whole integer required',
+      statusMsg: isAr
         ? `مرفوض (Error 1366): "${raw}" ليس عدداً صحيحاً (Integers لا تقبل نصوصاً ولا كسوراً عشرية)!`
-        : `REJECTED (Error 1366): "${raw}" is not a valid whole integer (no quotes or decimals)!`;
-    } else if (num < min || num > max) {
-      ok = false; kind = 'err';
-      bytesText = '1 B (Out of range)';
-      noteText = `Range: ${min} .. ${max}`;
-      statusMsg = isAr
-        ? `مرفوض (Error 1264 Out of Range): الرقم ${num} خارج نطاق TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'}!`
-        : `REJECTED (Error 1264 Out of Range): ${num} is outside TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'}!`;
-    } else {
-      bytesText = '1 B';
-      noteText = `Range: ${min} .. ${max}`;
-      statusMsg = isAr
-        ? `مقبول: الرقم ${num} داخل نطاق TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'} ويستهلك 1 بايت فقط.`
-        : `ACCEPTED: ${num} fits cleanly inside TINYINT ${isUnsigned ? 'UNSIGNED (0..255)' : 'SIGNED (-128..127)'} (1 byte).`;
+        : `REJECTED (Error 1366): "${raw}" is not a valid whole integer (no quotes or decimals)!`
+    };
+  }
+  if (num < min || num > max) {
+    return {
+      ok: false, kind: 'err', colDef, insertVal, quotesText,
+      bytesText: '1 B (Out of range)', noteText: `Range: ${min} .. ${max}`,
+      statusMsg: isAr
+        ? `مرفوض (Error 1264 Out of Range): الرقم ${num} خارج نطاق TINYINT ${rangeLabel}!`
+        : `REJECTED (Error 1264 Out of Range): ${num} is outside TINYINT ${rangeLabel}!`
+    };
+  }
+  return {
+    ok: true, kind: 'ok', colDef, insertVal, quotesText,
+    bytesText: '1 B', noteText: `Range: ${min} .. ${max}`,
+    statusMsg: isAr
+      ? `مقبول: الرقم ${num} داخل نطاق TINYINT ${rangeLabel} ويستهلك 1 بايت فقط.`
+      : `ACCEPTED: ${num} fits cleanly inside TINYINT ${rangeLabel} (1 byte).`
+  };
+}
+
+const SQL2_TYPE_EVALUATORS = {
+  char5: (ctx) => evalFixedOrVarString(ctx, { colDef: 'code CHAR(5) NOT NULL', label: 'CHAR(5)', isFixed: true }),
+  varchar5: (ctx) => evalFixedOrVarString(ctx, { colDef: 'first_name VARCHAR(5) NOT NULL', label: 'VARCHAR(5)', isFixed: false }),
+  enum_mf: ({ raw, isAr }) => {
+    const colDef = "gender ENUM('M', 'F') NOT NULL";
+    const quotesText = isAr ? "إلزامي: 'M' أو 'F'" : "Required: 'M' or 'F'";
+    const insertVal = quoteSqlLiteral(raw);
+    if (raw === 'M' || raw === 'F') {
+      return {
+        ok: true, kind: 'ok', colDef, insertVal, quotesText, bytesText: '1 B (index)',
+        noteText: isAr ? `مؤشر داخلي = ${raw === 'M' ? 1 : 2}` : `Internal index = ${raw === 'M' ? 1 : 2}`,
+        statusMsg: isAr
+          ? `مقبول: القيمة '${raw}' موجودة ضمن القائمة المسموحة ENUM('M','F').`
+          : `ACCEPTED: '${raw}' matches the allowed ENUM('M','F') list.`
+      };
     }
-  } else if (typeKey === 'decimal62') {
-    colDef = 'salary DECIMAL(6, 2) NOT NULL';
-    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
-    insertVal = raw || '0.00';
+    return {
+      ok: false, kind: 'err', colDef, insertVal, quotesText, bytesText: '0 B (Rejected)',
+      noteText: isAr ? 'خارج القائمة المسموحة' : 'Not in allowed list',
+      statusMsg: isAr
+        ? `مرفوض (Error 1265): القيمة '${raw}' ليست 'M' ولا 'F' — يرفضها ENUM في الوضع الصارم!`
+        : `REJECTED (Error 1265): '${raw}' is neither 'M' nor 'F' — rejected by ENUM in strict mode!`
+    };
+  },
+  tinyint_s: (ctx) => evalTinyInt(ctx, false),
+  tinyint_u: (ctx) => evalTinyInt(ctx, true),
+  decimal62: ({ raw, isAr }) => {
+    const colDef = 'salary DECIMAL(6, 2) NOT NULL';
+    const quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+    const insertVal = raw || '0.00';
     const match = /^-?(\d+)(?:\.(\d+))?$/.exec(raw);
     if (!match) {
-      ok = false; kind = 'err';
-      bytesText = '3 B (Fixed-Point)';
-      noteText = 'Max: 9999.99';
-      statusMsg = isAr
-        ? `مرفوض: "${raw}" ليس عدداً عشرياً صالحاً لـ DECIMAL(6, 2).`
-        : `REJECTED: "${raw}" is not a valid decimal number for DECIMAL(6, 2).`;
-    } else {
-      const intDigits = match[1].replace(/^0+(?=\d)/, '').length;
-      const fracDigits = match[2] ? match[2].length : 0;
-      if (intDigits > 4) {
-        ok = false; kind = 'err';
-        bytesText = '3 B (Overflow)';
-        noteText = isAr ? 'الحد الأقصى قبل الفاصلة 4 أرقام' : 'Max 4 digits before decimal';
-        statusMsg = isAr
+      return {
+        ok: false, kind: 'err', colDef, insertVal, quotesText,
+        bytesText: '3 B (Fixed-Point)', noteText: 'Max: 9999.99',
+        statusMsg: isAr
+          ? `مرفوض: "${raw}" ليس عدداً عشرياً صالحاً لـ DECIMAL(6, 2).`
+          : `REJECTED: "${raw}" is not a valid decimal number for DECIMAL(6, 2).`
+      };
+    }
+    const intDigits = match[1].replace(/^0+(?=\d)/, '').length;
+    const fracDigits = match[2] ? match[2].length : 0;
+    if (intDigits > 4) {
+      return {
+        ok: false, kind: 'err', colDef, insertVal, quotesText,
+        bytesText: '3 B (Overflow)',
+        noteText: isAr ? 'الحد الأقصى قبل الفاصلة 4 أرقام' : 'Max 4 digits before decimal',
+        statusMsg: isAr
           ? `مرفوض (Error 1264): في DECIMAL(6, 2) الحد الأقصى هو 9999.99 (Precision=6, Scale=2 → 4 أرقام قبل الفاصلة فقط)!`
-          : `REJECTED (Error 1264): DECIMAL(6, 2) allows max 9999.99 (Precision=6, Scale=2 → 4 integer digits max)!`;
-      } else {
-        bytesText = '3 B (Exact)';
-        noteText = fracDigits > 2
-          ? (isAr ? 'يُقرّب إلى خانتين عشريتين (Scale=2)' : 'Rounds to 2 decimal places (Scale=2)')
-          : (isAr ? 'تخزين مالي دقيق 100%' : '100% exact financial storage');
-        statusMsg = isAr
-          ? `مقبول بدقة تامة: يُخزّن ${Number(raw).toFixed(2)} في DECIMAL(6, 2) بدون أي انحراف ثنائي.`
-          : `ACCEPTED (Exact): Stores ${Number(raw).toFixed(2)} in DECIMAL(6, 2) with zero binary rounding drift.`;
-      }
+          : `REJECTED (Error 1264): DECIMAL(6, 2) allows max 9999.99 (Precision=6, Scale=2 → 4 integer digits max)!`
+      };
     }
-  } else if (typeKey === 'float32') {
-    colDef = 'sensor_val FLOAT';
-    quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
-    insertVal = raw === '0.1 + 0.2' ? '0.1 + 0.2' : (raw || '0.0');
-    bytesText = '4 Bytes (32-bit, ~7 digits)';
+    return {
+      ok: true, kind: 'ok', colDef, insertVal, quotesText, bytesText: '3 B (Exact)',
+      noteText: fracDigits > 2
+        ? (isAr ? 'يُقرّب إلى خانتين عشريتين (Scale=2)' : 'Rounds to 2 decimal places (Scale=2)')
+        : (isAr ? 'تخزين مالي دقيق 100%' : '100% exact financial storage'),
+      statusMsg: isAr
+        ? `مقبول بدقة تامة: يُخزّن ${Number(raw).toFixed(2)} في DECIMAL(6, 2) بدون أي انحراف ثنائي.`
+        : `ACCEPTED (Exact): Stores ${Number(raw).toFixed(2)} in DECIMAL(6, 2) with zero binary rounding drift.`
+    };
+  },
+  float32: ({ raw, isAr }) => {
+    const colDef = 'sensor_val FLOAT';
+    const quotesText = isAr ? 'بدون تنصيص (رقم)' : 'NO quotes (Numeric)';
+    const insertVal = raw === '0.1 + 0.2' ? '0.1 + 0.2' : (raw || '0.0');
+    const bytesText = '4 Bytes (32-bit, ~7 digits)';
     if (raw === '0.1 + 0.2') {
-      kind = 'info';
-      noteText = isAr ? 'انحراف تقريب صامت (No Warning!)' : 'Silent drift (No Warning!)';
-      statusMsg = isAr
-        ? 'تحذير Floating-Point: القيمة 0.1 + 0.2 تُخزّن تقريبياً كـ 0.3000000119 بدون أي تحذير! لا تستخدم FLOAT للأموال أبداً.'
-        : 'Floating-Point Warning: 0.1 + 0.2 stores approximately as 0.3000000119 with NO warning! Never use FLOAT for money.';
-    } else if (/^-?\d+(\.\d+)?$/.test(raw)) {
+      return {
+        ok: true, kind: 'info', colDef, insertVal, quotesText, bytesText,
+        noteText: isAr ? 'انحراف تقريب صامت (No Warning!)' : 'Silent drift (No Warning!)',
+        statusMsg: isAr
+          ? 'تحذير Floating-Point: القيمة 0.1 + 0.2 تُخزّن تقريبياً كـ 0.3000000119 بدون أي تحذير! لا تستخدم FLOAT للأموال أبداً.'
+          : 'Floating-Point Warning: 0.1 + 0.2 stores approximately as 0.3000000119 with NO warning! Never use FLOAT for money.'
+      };
+    }
+    if (/^-?\d+(\.\d+)?$/.test(raw)) {
       const f32 = Math.fround(Number(raw));
-      noteText = `32-bit ≈ ${f32}`;
-      statusMsg = isAr
-        ? `مقبول (تقريبي): يُخزّن في FLOAT (4 بايت) كقيمة تقريبية ${f32} دون تحذير تقريب.`
-        : `ACCEPTED (Approximate): Stored in 4-Byte FLOAT as ~${f32} with silent rounding.`;
-    } else {
-      ok = false; kind = 'err';
-      noteText = isAr ? 'قيمة رقمية مطلوبة' : 'Numeric value required';
-      statusMsg = isAr ? `مرفوض: "${raw}" ليس رقماً صالحاً لـ FLOAT.` : `REJECTED: "${raw}" is not a valid FLOAT literal.`;
+      return {
+        ok: true, kind: 'ok', colDef, insertVal, quotesText, bytesText, noteText: `32-bit ≈ ${f32}`,
+        statusMsg: isAr
+          ? `مقبول (تقريبي): يُخزّن في FLOAT (4 بايت) كقيمة تقريبية ${f32} دون تحذير تقريب.`
+          : `ACCEPTED (Approximate): Stored in 4-Byte FLOAT as ~${f32} with silent rounding.`
+      };
     }
-  } else if (typeKey === 'date') {
-    colDef = 'date_of_purchase DATE NOT NULL';
-    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD'" : "Required: 'YYYY-MM-DD'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    return {
+      ok: false, kind: 'err', colDef, insertVal, quotesText, bytesText,
+      noteText: isAr ? 'قيمة رقمية مطلوبة' : 'Numeric value required',
+      statusMsg: isAr ? `مرفوض: "${raw}" ليس رقماً صالحاً لـ FLOAT.` : `REJECTED: "${raw}" is not a valid FLOAT literal.`
+    };
+  },
+  date: ({ raw, isAr }) => {
+    const colDef = 'date_of_purchase DATE NOT NULL';
+    const quotesText = isAr ? "إلزامي: 'YYYY-MM-DD'" : "Required: 'YYYY-MM-DD'";
+    const insertVal = quoteSqlLiteral(raw);
     const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
-    let valid = false;
-    if (m) {
-      const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]);
-      const dt = new Date(Date.UTC(yr, mo - 1, dy));
-      valid = yr >= 1000 && yr <= 9999 && dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy;
-    }
-    bytesText = '3 Bytes';
-    if (valid) {
-      noteText = isAr ? 'تاريخ تقويمي صحيح بدون وقت' : 'Valid calendar date only';
-      statusMsg = isAr
-        ? `مقبول: التاريخ '${raw}' يطابق صيغة MySQL القياسية 'YYYY-MM-DD' داخل علامات تنصيص.`
-        : `ACCEPTED: '${raw}' is a valid MySQL DATE ('YYYY-MM-DD') inside single quotes.`;
-    } else {
-      ok = false; kind = 'err';
-      noteText = isAr ? 'تاريخ تقويمي غير صالح' : 'Invalid calendar DATE';
-      statusMsg = isAr
-        ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً بصيغة 'YYYY-MM-DD' (مثلاً فبراير لا يحتوي على 31 يوماً)!`
-        : `REJECTED (Error 1292): '${raw}' is not a valid calendar DATE in 'YYYY-MM-DD' (e.g., Feb 31 does not exist)!`;
-    }
-  } else if (typeKey === 'datetime') {
-    colDef = 'event_time DATETIME NOT NULL';
-    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    const valid = Boolean(m) && isValidCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]));
+    return {
+      ok: valid, kind: valid ? 'ok' : 'err', colDef, insertVal, quotesText, bytesText: '3 Bytes',
+      noteText: valid
+        ? (isAr ? 'تاريخ تقويمي صحيح بدون وقت' : 'Valid calendar date only')
+        : (isAr ? 'تاريخ تقويمي غير صالح' : 'Invalid calendar DATE'),
+      statusMsg: valid
+        ? (isAr
+          ? `مقبول: التاريخ '${raw}' يطابق صيغة MySQL القياسية 'YYYY-MM-DD' داخل علامات تنصيص.`
+          : `ACCEPTED: '${raw}' is a valid MySQL DATE ('YYYY-MM-DD') inside single quotes.`)
+        : (isAr
+          ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً بصيغة 'YYYY-MM-DD' (مثلاً فبراير لا يحتوي على 31 يوماً)!`
+          : `REJECTED (Error 1292): '${raw}' is not a valid calendar DATE in 'YYYY-MM-DD' (e.g., Feb 31 does not exist)!`)
+    };
+  },
+  datetime: ({ raw, isAr }) => {
+    const colDef = 'event_time DATETIME NOT NULL';
+    const quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
+    const insertVal = quoteSqlLiteral(raw);
     const m = /^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2}):(\d{2})$/.exec(raw);
-    let valid = false;
-    if (m) {
-      const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]), hh = Number(m[4]), mm = Number(m[5]), ss = Number(m[6]);
-      const dt = new Date(Date.UTC(yr, mo - 1, dy));
-      valid = yr >= 1000 && yr <= 9999 && dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy && hh <= 23 && mm <= 59 && ss <= 59;
-    }
-    bytesText = '5 Bytes (No Time Zone)';
-    if (valid) {
-      noteText = isAr ? 'ثابت بدون تحويل منطقة زمنية' : 'No time-zone conversion';
-      statusMsg = isAr
-        ? `مقبول: DATETIME يخزّن '${raw}' تماماً كما كُتب دون تحويل حسب المنطقة الزمنية (نطاق 1000–9999).`
-        : `ACCEPTED: DATETIME stores '${raw}' verbatim with no time-zone conversion (years 1000–9999).`;
-    } else {
-      ok = false; kind = 'err';
-      noteText = isAr ? 'الصيغة YYYY-MM-DD HH:MM:SS' : 'Format YYYY-MM-DD HH:MM:SS';
-      statusMsg = isAr
-        ? `مرفوض (Error 1292): '${raw}' لا يطابق صيغة DATETIME القياسية 'YYYY-MM-DD HH:MM:SS'.`
-        : `REJECTED (Error 1292): '${raw}' does not match DATETIME format 'YYYY-MM-DD HH:MM:SS'.`;
-    }
-  } else if (typeKey === 'timestamp') {
-    colDef = 'created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP';
-    quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
-    insertVal = `'${raw.replace(/'/g, "''")}'`;
+    const valid = Boolean(m)
+      && isValidCalendarDate(Number(m[1]), Number(m[2]), Number(m[3]))
+      && isValidClockTime(Number(m[4]), Number(m[5]), Number(m[6]));
+    return {
+      ok: valid, kind: valid ? 'ok' : 'err', colDef, insertVal, quotesText, bytesText: '5 Bytes (No Time Zone)',
+      noteText: valid
+        ? (isAr ? 'ثابت بدون تحويل منطقة زمنية' : 'No time-zone conversion')
+        : (isAr ? 'الصيغة YYYY-MM-DD HH:MM:SS' : 'Format YYYY-MM-DD HH:MM:SS'),
+      statusMsg: valid
+        ? (isAr
+          ? `مقبول: DATETIME يخزّن '${raw}' تماماً كما كُتب دون تحويل حسب المنطقة الزمنية (نطاق 1000–9999).`
+          : `ACCEPTED: DATETIME stores '${raw}' verbatim with no time-zone conversion (years 1000–9999).`)
+        : (isAr
+          ? `مرفوض (Error 1292): '${raw}' لا يطابق صيغة DATETIME القياسية 'YYYY-MM-DD HH:MM:SS'.`
+          : `REJECTED (Error 1292): '${raw}' does not match DATETIME format 'YYYY-MM-DD HH:MM:SS'.`)
+    };
+  },
+  timestamp: ({ raw, isAr }) => {
+    const colDef = 'created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP';
+    const quotesText = isAr ? "إلزامي: 'YYYY-MM-DD HH:MM:SS'" : "Required: 'YYYY-MM-DD HH:MM:SS'";
+    const insertVal = quoteSqlLiteral(raw);
     const m = /^(\d{4})-(\d{2})-(\d{2})(?: (\d{2}):(\d{2}):(\d{2}))?$/.exec(raw);
     let valid = false;
     if (m) {
       const yr = Number(m[1]), mo = Number(m[2]), dy = Number(m[3]);
       const hh = m[4] ? Number(m[4]) : 0, mm = m[5] ? Number(m[5]) : 0, ss = m[6] ? Number(m[6]) : 0;
-      const dt = new Date(Date.UTC(yr, mo - 1, dy, hh, mm, ss));
-      const calOk = dt.getUTCFullYear() === yr && (dt.getUTCMonth() + 1) === mo && dt.getUTCDate() === dy && hh <= 23 && mm <= 59 && ss <= 59;
-      const minTs = Date.UTC(1970, 0, 1, 0, 0, 1);
-      const maxTs = Date.UTC(2038, 0, 19, 3, 14, 7);
-      valid = calOk && dt.getTime() >= minTs && dt.getTime() <= maxTs;
+      if (isValidCalendarDate(yr, mo, dy) && isValidClockTime(hh, mm, ss)) {
+        const tsMs = Date.UTC(yr, mo - 1, dy, hh, mm, ss);
+        valid = tsMs >= MYSQL_TIMESTAMP_MIN_MS && tsMs <= MYSQL_TIMESTAMP_MAX_MS;
+      }
     }
-    bytesText = '4 Bytes (UTC)';
-    if (valid) {
-      noteText = isAr ? 'يتحول تلقائياً حسب Time Zone' : 'Auto-converts per Time Zone';
-      statusMsg = isAr
-        ? `مقبول: يُخزّن بتوقيت UTC (Coordinated Universal Time) ضمن النطاق الصحيح (1970-01-01 00:00:01 حتى 2038-01-19 03:14:07) ويتكيف مع المنطقة الزمنية.`
-        : `ACCEPTED: Stored in UTC (Coordinated Universal Time) within 1970-01-01 00:00:01 to 2038-01-19 03:14:07 and converts per session time zone.`;
-    } else {
-      ok = false; kind = 'err';
-      noteText = isAr ? 'تاريخ غير صالح أو خارج 1970–2038' : 'Invalid date or outside 1970–2038 UTC';
-      statusMsg = isAr
-        ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً داخل نطاق TIMESTAMP (من 1970-01-01 00:00:01 حتى 2038-01-19 03:14:07 UTC — استخدم DATETIME للسنوات الأبعد!).`
-        : `REJECTED (Error 1292): '${raw}' is not a valid calendar value inside TIMESTAMP's UTC range (1970-01-01 00:00:01 to 2038-01-19 03:14:07 — use DATETIME for wider years!).`;
-    }
+    return {
+      ok: valid, kind: valid ? 'ok' : 'err', colDef, insertVal, quotesText, bytesText: '4 Bytes (UTC)',
+      noteText: valid
+        ? (isAr ? 'يتحول تلقائياً حسب Time Zone' : 'Auto-converts per Time Zone')
+        : (isAr ? 'تاريخ غير صالح أو خارج 1970–2038' : 'Invalid date or outside 1970–2038 UTC'),
+      statusMsg: valid
+        ? (isAr
+          ? `مقبول: يُخزّن بتوقيت UTC (Coordinated Universal Time) ضمن النطاق الصحيح (1970-01-01 00:00:01 حتى 2038-01-19 03:14:07) ويتكيف مع المنطقة الزمنية.`
+          : `ACCEPTED: Stored in UTC (Coordinated Universal Time) within 1970-01-01 00:00:01 to 2038-01-19 03:14:07 and converts per session time zone.`)
+        : (isAr
+          ? `مرفوض (Error 1292): '${raw}' ليس تاريخاً تقويمياً صالحاً داخل نطاق TIMESTAMP (من 1970-01-01 00:00:01 حتى 2038-01-19 03:14:07 UTC — استخدم DATETIME للسنوات الأبعد!).`
+          : `REJECTED (Error 1292): '${raw}' is not a valid calendar value inside TIMESTAMP's UTC range (1970-01-01 00:00:01 to 2038-01-19 03:14:07 — use DATETIME for wider years!).`)
+    };
   }
+};
 
-  statusEl.className = `sql-sim-status ${kind} !mt-0`;
-  statusEl.textContent = statusMsg;
-  if (bytesEl) bytesEl.textContent = bytesText;
-  if (quotesEl) quotesEl.textContent = quotesText;
-  if (noteEl) noteEl.textContent = noteText;
+function evaluateSql2TypeLab() {
+  const sel = document.getElementById('sql2TypeSelect');
+  const inp = document.getElementById('sql2TypeInput');
+  const statusEl = document.getElementById('sql2TypeStatus');
+  if (!sel || !inp || !statusEl) return;
+
+  const evaluator = SQL2_TYPE_EVALUATORS[sel.value];
+  if (!evaluator) return;
+
+  const raw = String(inp.value ?? '').trim();
+  const res = evaluator({ raw, chars: [...raw].length, rawBytes: utf8ByteLength(raw), isAr: currentLang === 'ar' });
+
+  statusEl.className = `sql-sim-status ${res.kind} !mt-0`;
+  statusEl.textContent = res.statusMsg;
+  const bytesEl = document.getElementById('sql2TypeBytes');
+  const quotesEl = document.getElementById('sql2TypeQuotes');
+  const noteEl = document.getElementById('sql2TypeNote');
+  const sqlEl = document.getElementById('sql2TypeSql');
+  if (bytesEl) bytesEl.textContent = res.bytesText;
+  if (quotesEl) quotesEl.textContent = res.quotesText;
+  if (noteEl) noteEl.textContent = res.noteText;
   if (sqlEl) {
     sqlEl.textContent =
-      `CREATE TABLE demo_table (\n    ${colDef}\n);\n\n` +
-      `INSERT INTO demo_table VALUES (${insertVal});  -- ${ok ? 'OK' : 'ERROR'}`;
+      `CREATE TABLE demo_table (\n    ${res.colDef}\n);\n\n` +
+      `INSERT INTO demo_table VALUES (${res.insertVal});  -- ${res.ok ? 'OK' : 'ERROR'}`;
   }
 }
 
@@ -4226,120 +4254,96 @@ function cycleSql2FkAction() {
   renderSql2ConstraintLab();
 }
 
-function runSql2ConstraintAction(act) {
-  const isAr = currentLang === 'ar';
-  if (act === 'insert_no_complaints') {
+function pushSql2Log(kind, action, msg) {
+  sql2LabState.logs.unshift({ kind, action, msg });
+  if (sql2LabState.logs.length > SQL2_MAX_LOG_ROWS) {
+    sql2LabState.logs.length = SQL2_MAX_LOG_ROWS;
+  }
+}
+
+const SQL2_CONSTRAINT_ACTIONS = {
+  insert_no_complaints: (isAr) => {
     const id = sql2LabState.nextCustId;
     const email = `user${id}@mail.com`;
     const actionSql = `INSERT INTO customers (first_name, email_address) VALUES ('Omar #${id}', '${email}');`;
     if (sql2LabState.default0) {
       sql2LabState.customers.push({ id, name: `Omar #${id}`, email, complaints: 0 });
       sql2LabState.nextCustId += 1;
-      sql2LabState.logs.unshift({
-        kind: 'ok',
-        action: actionSql,
-        msg: isAr ? '1 row(s) affected — طبّق MySQL قيد DEFAULT 0 تلقائياً!' : '1 row(s) affected — MySQL auto-filled DEFAULT 0!'
-      });
-    } else if (sql2LabState.notNull) {
-      sql2LabState.logs.unshift({
-        kind: 'err',
-        action: actionSql,
-        msg: "Error Code: 1364. Field 'number_of_complaints' doesn't have a default value (NOT NULL + no DEFAULT!)"
-      });
-    } else {
-      sql2LabState.customers.push({ id, name: `Omar #${id}`, email, complaints: null });
-      sql2LabState.nextCustId += 1;
-      sql2LabState.logs.unshift({
-        kind: 'warn',
-        action: actionSql,
-        msg: isAr ? '1 row(s) affected — خُزّنت القيمة كـ NULL (لا يوجد DEFAULT ولا NOT NULL).' : '1 row(s) affected — Stored as NULL (no DEFAULT, no NOT NULL).'
-      });
+      pushSql2Log('ok', actionSql, isAr ? '1 row(s) affected — طبّق MySQL قيد DEFAULT 0 تلقائياً!' : '1 row(s) affected — MySQL auto-filled DEFAULT 0!');
+      return;
     }
-  } else if (act === 'insert_dup_email') {
+    if (sql2LabState.notNull) {
+      pushSql2Log('err', actionSql, "Error Code: 1364. Field 'number_of_complaints' doesn't have a default value (NOT NULL + no DEFAULT!)");
+      return;
+    }
+    sql2LabState.customers.push({ id, name: `Omar #${id}`, email, complaints: null });
+    sql2LabState.nextCustId += 1;
+    pushSql2Log('warn', actionSql, isAr ? '1 row(s) affected — خُزّنت القيمة كـ NULL (لا يوجد DEFAULT ولا NOT NULL).' : '1 row(s) affected — Stored as NULL (no DEFAULT, no NOT NULL).');
+  },
+  insert_dup_email: (isAr) => {
     const dupEmail = 'ali.khaled@student.com';
     const actionSql = `INSERT INTO customers (first_name, email_address, number_of_complaints) VALUES ('Duplicate', '${dupEmail}', 0);`;
     const exists = sql2LabState.customers.some(c => c.email === dupEmail);
     if (sql2LabState.unique && exists) {
-      sql2LabState.logs.unshift({
-        kind: 'err',
-        action: actionSql,
-        msg: `Error Code: 1062. Duplicate entry '${dupEmail}' for key 'customers.email_address' (UNIQUE KEY blocked!)`
-      });
-    } else {
-      const id = sql2LabState.nextCustId;
-      sql2LabState.customers.push({ id, name: 'Duplicate', email: dupEmail, complaints: 0 });
-      sql2LabState.nextCustId += 1;
-      sql2LabState.logs.unshift({
-        kind: 'warn',
-        action: actionSql,
-        msg: isAr ? '1 row(s) affected — سُمح بالتكرار لأن UNIQUE KEY معطّل!' : '1 row(s) affected — Duplicate allowed because UNIQUE KEY is OFF!'
-      });
+      pushSql2Log('err', actionSql, `Error Code: 1062. Duplicate entry '${dupEmail}' for key 'customers.email_address' (UNIQUE KEY blocked!)`);
+      return;
     }
-  } else if (act === 'insert_null_email') {
+    const id = sql2LabState.nextCustId;
+    sql2LabState.customers.push({ id, name: 'Duplicate', email: dupEmail, complaints: 0 });
+    sql2LabState.nextCustId += 1;
+    pushSql2Log('warn', actionSql, isAr ? '1 row(s) affected — سُمح بالتكرار لأن UNIQUE KEY معطّل!' : '1 row(s) affected — Duplicate allowed because UNIQUE KEY is OFF!');
+  },
+  insert_null_email: (isAr) => {
     const id = sql2LabState.nextCustId;
     const actionSql = `INSERT INTO customers (first_name, email_address, number_of_complaints) VALUES ('Guest #${id}', NULL, 0);`;
     sql2LabState.customers.push({ id, name: `Guest #${id}`, email: null, complaints: 0 });
     sql2LabState.nextCustId += 1;
-    sql2LabState.logs.unshift({
-      kind: 'ok',
-      action: actionSql,
-      msg: isAr
-        ? '1 row(s) affected — نجح حتى مع UNIQUE KEY لأن UNIQUE يسمح بـ NULL (مجهول ≠ مجهول)!'
-        : '1 row(s) affected — Succeeded even with UNIQUE ON because UNIQUE KEY allows NULLs in MySQL!'
-    });
-  } else if (act === 'insert_orphan_sale') {
+    pushSql2Log('ok', actionSql, isAr
+      ? '1 row(s) affected — نجح حتى مع UNIQUE KEY لأن UNIQUE يسمح بـ NULL (مجهول ≠ مجهول)!'
+      : '1 row(s) affected — Succeeded even with UNIQUE ON because UNIQUE KEY allows NULLs in MySQL!');
+  },
+  insert_orphan_sale: (isAr) => {
     const actionSql = "INSERT INTO sales (date_of_purchase, customer_id, item_code) VALUES ('2026-12-17', 999, 'C-30');";
-    sql2LabState.logs.unshift({
-      kind: 'err',
-      action: actionSql,
-      msg: isAr
-        ? 'Error Code: 1452. فشل قيد FOREIGN KEY — لا يوجد عميل برقم customer_id = 999 في جدول customers!'
-        : 'Error Code: 1452. Cannot add child row: a foreign key constraint fails (customer_id = 999 does not exist in customers!)'
-    });
-  } else if (act === 'delete_parent') {
+    pushSql2Log('err', actionSql, isAr
+      ? 'Error Code: 1452. فشل قيد FOREIGN KEY — لا يوجد عميل برقم customer_id = 999 في جدول customers!'
+      : 'Error Code: 1452. Cannot add child row: a foreign key constraint fails (customer_id = 999 does not exist in customers!)');
+  },
+  delete_parent: (isAr) => {
     const actionSql = 'DELETE FROM customers WHERE customer_id = 1;';
-    const hasParent = sql2LabState.customers.some(c => c.id === 1);
-    if (!hasParent) {
-      sql2LabState.logs.unshift({
-        kind: 'warn',
-        action: actionSql,
-        msg: isAr ? '0 row(s) affected — العميل #1 محذوف بالفعل (اضغط إعادة ضبط الجداول).' : '0 row(s) affected — Customer #1 already deleted (click Reset Tables).'
-      });
-    } else {
-      const childCount = sql2LabState.sales.filter(s => s.custId === 1).length;
-      if (sql2LabState.fkAction === 'cascade') {
-        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
-        sql2LabState.sales = sql2LabState.sales.filter(s => s.custId !== 1);
-        sql2LabState.logs.unshift({
-          kind: 'ok',
-          action: actionSql,
-          msg: isAr
-            ? `1 row(s) affected — ON DELETE CASCADE حذف تلقائياً ${childCount} فاتورة تابعة في sales!`
-            : `1 row(s) affected — ON DELETE CASCADE automatically deleted ${childCount} linked child row(s) in sales!`
-        });
-      } else if (sql2LabState.fkAction === 'set_null') {
-        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
-        sql2LabState.sales = sql2LabState.sales.map(s => s.custId === 1 ? { ...s, custId: null } : s);
-        sql2LabState.logs.unshift({
-          kind: 'warn',
-          action: actionSql,
-          msg: isAr
-            ? `1 row(s) affected — ON DELETE SET NULL أبقى الفواتير وحوّل customer_id فيها إلى NULL!`
-            : `1 row(s) affected — ON DELETE SET NULL kept ${childCount} sales row(s) and set their customer_id to NULL!`
-        });
-      } else if (childCount > 0) {
-        sql2LabState.logs.unshift({
-          kind: 'err',
-          action: actionSql,
-          msg: `Error Code: 1451. Cannot delete parent row: a foreign key constraint fails (RESTRICT blocked deleting ${childCount} child sales rows!)`
-        });
-      } else {
-        sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
-        sql2LabState.logs.unshift({ kind: 'ok', action: actionSql, msg: '1 row(s) affected' });
-      }
+    if (!sql2LabState.customers.some(c => c.id === 1)) {
+      pushSql2Log('warn', actionSql, isAr ? '0 row(s) affected — العميل #1 محذوف بالفعل (اضغط إعادة ضبط الجداول).' : '0 row(s) affected — Customer #1 already deleted (click Reset Tables).');
+      return;
     }
+    const childCount = sql2LabState.sales.filter(s => s.custId === 1).length;
+    if (sql2LabState.fkAction === 'cascade') {
+      sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+      sql2LabState.sales = sql2LabState.sales.filter(s => s.custId !== 1);
+      pushSql2Log('ok', actionSql, isAr
+        ? `1 row(s) affected — ON DELETE CASCADE حذف تلقائياً ${childCount} فاتورة تابعة في sales!`
+        : `1 row(s) affected — ON DELETE CASCADE automatically deleted ${childCount} linked child row(s) in sales!`);
+      return;
+    }
+    if (sql2LabState.fkAction === 'set_null') {
+      sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+      sql2LabState.sales = sql2LabState.sales.map(s => (s.custId === 1 ? { ...s, custId: null } : s));
+      pushSql2Log('warn', actionSql, isAr
+        ? `1 row(s) affected — ON DELETE SET NULL أبقى الفواتير وحوّل customer_id فيها إلى NULL!`
+        : `1 row(s) affected — ON DELETE SET NULL kept ${childCount} sales row(s) and set their customer_id to NULL!`);
+      return;
+    }
+    if (childCount > 0) {
+      pushSql2Log('err', actionSql, `Error Code: 1451. Cannot delete parent row: a foreign key constraint fails (RESTRICT blocked deleting ${childCount} child sales rows!)`);
+      return;
+    }
+    sql2LabState.customers = sql2LabState.customers.filter(c => c.id !== 1);
+    pushSql2Log('ok', actionSql, '1 row(s) affected');
   }
-  if (sql2LabState.logs.length > 6) sql2LabState.logs.length = 6;
+};
+
+function runSql2ConstraintAction(act) {
+  const handler = SQL2_CONSTRAINT_ACTIONS[act];
+  if (!handler) return;
+  handler(currentLang === 'ar');
   renderSql2ConstraintLab();
 }
 
@@ -4957,70 +4961,96 @@ const aiTutorCtrl = (() => {
     };
   }
 
-  function collectActiveLessonContext() {
-    const ex1 = document.getElementById('workspace-ex1');
-    const m1 = document.getElementById('workspace-m1');
-    const m2 = document.getElementById('workspace-m2');
-    const m3 = document.getElementById('workspace-m3');
-    const sql1 = document.getElementById('workspace-sql1');
-    const sql2 = document.getElementById('workspace-sql2');
-    let activeEl = document.getElementById('directory-view');
-    let moduleLabel = 'Track Directory';
-    let trackLabel = currentTrack;
-
-    if (ex1 && ex1.classList.contains('active')) {
-      activeEl = ex1;
-      moduleLabel = 'Excel Module 01: Interface, Navigation & Essential Shortcuts';
-      trackLabel = 'excel';
-    } else if (m1 && m1.classList.contains('active')) {
-      activeEl = m1;
-      moduleLabel = 'Module 01: Basics of Statistics';
-      trackLabel = 'statistics';
-    } else if (m2 && m2.classList.contains('active')) {
-      activeEl = m2;
-      moduleLabel = 'Module 02: Probability Distributions & Estimation';
-      trackLabel = 'statistics';
-    } else if (m3 && m3.classList.contains('active')) {
-      activeEl = m3;
-      moduleLabel = 'Module 03: Confidence Intervals & Comparing Two Means';
-      trackLabel = 'statistics';
-    } else if (sql1 && sql1.classList.contains('active')) {
-      activeEl = sql1;
-      moduleLabel = 'SQL Module 01: SQL Foundations, Relational Databases & Keys';
-      trackLabel = 'sql';
-    } else if (sql2 && sql2.classList.contains('active')) {
-      activeEl = sql2;
-      moduleLabel = 'SQL Module 02: MySQL Workbench, Data Types, Constraints & Clean SQL';
-      trackLabel = 'sql';
+  const CONTEXT_EXCERPT_LIMIT = 1600;
+  const SECTION_HEADER_OFFSET_PX = 110;
+  const MODULE_CONTEXT_META = Object.freeze([
+    {
+      id: 'workspace-ex1',
+      track: 'excel',
+      label: 'Excel Module 01: Interface, Navigation & Essential Shortcuts',
+      badgeAr: 'السياق: إكسل 01 • الواجهة والاختصارات',
+      badgeEn: 'Context: Excel 01 • Interface & Shortcuts'
+    },
+    {
+      id: 'workspace-m1',
+      track: 'statistics',
+      label: 'Module 01: Basics of Statistics',
+      badgeAr: 'السياق: الوحدة 01 • الإحصاء الوصفي',
+      badgeEn: 'Context: Module 01 • Descriptive Stats'
+    },
+    {
+      id: 'workspace-m2',
+      track: 'statistics',
+      label: 'Module 02: Probability Distributions & Estimation',
+      badgeAr: 'السياق: الوحدة 02 • التوزيعات والتقدير',
+      badgeEn: 'Context: Module 02 • Distributions & CI'
+    },
+    {
+      id: 'workspace-m3',
+      track: 'statistics',
+      label: 'Module 03: Confidence Intervals & Comparing Two Means',
+      badgeAr: 'السياق: الوحدة 03 • Confidence Intervals & Two Means',
+      badgeEn: 'Context: Module 03 • CI & Comparing Two Means'
+    },
+    {
+      id: 'workspace-sql1',
+      track: 'sql',
+      label: 'SQL Module 01: SQL Foundations, Relational Databases & Keys',
+      badgeAr: 'السياق: SQL 01 • الأساسيات والمفاتيح والعلاقات',
+      badgeEn: 'Context: SQL 01 • Foundations, RDBMS & Keys'
+    },
+    {
+      id: 'workspace-sql2',
+      track: 'sql',
+      label: 'SQL Module 02: MySQL Workbench, Data Types, Constraints & Clean SQL',
+      badgeAr: 'السياق: SQL 02 • MySQL Workbench والأنواع والقيود',
+      badgeEn: 'Context: SQL 02 • Workbench, Data Types & Constraints'
     }
+  ]);
+
+  function findActiveModuleWorkspace() {
+    for (const meta of MODULE_CONTEXT_META) {
+      const el = document.getElementById(meta.id);
+      if (el && el.classList.contains('active')) return { el, meta };
+    }
+    return null;
+  }
+
+  function findClosestVisibleSection(activeEl, fallbackTitle) {
+    let activeSection = fallbackTitle;
+    let closestSecEl = null;
+    if (!activeEl || typeof activeEl.querySelectorAll !== 'function') {
+      return { activeSection, closestSecEl };
+    }
+    let bestDist = Infinity;
+    activeEl.querySelectorAll('section[id]').forEach(sec => {
+      if (typeof sec.getBoundingClientRect !== 'function') return;
+      const dist = Math.abs(sec.getBoundingClientRect().top - SECTION_HEADER_OFFSET_PX);
+      if (dist < bestDist) {
+        bestDist = dist;
+        closestSecEl = sec;
+        const h2 = sec.querySelector('h2');
+        if (h2) activeSection = h2.textContent.trim();
+      }
+    });
+    return { activeSection, closestSecEl };
+  }
+
+  function collectActiveLessonContext() {
+    const active = findActiveModuleWorkspace();
+    const activeEl = active ? active.el : document.getElementById('directory-view');
+    const moduleLabel = active ? active.meta.label : 'Track Directory';
+    const trackLabel = active ? active.meta.track : currentTrack;
 
     const headingEl = activeEl && typeof activeEl.querySelector === 'function'
       ? activeEl.querySelector('h1')
       : null;
     const title = headingEl ? headingEl.textContent.trim() : moduleLabel;
-
-    // Pick closest visible chapter section to send lean, high-signal context (faster TTFT)
-    let activeSection = title;
-    let closestSecEl = null;
-    if (activeEl && typeof activeEl.querySelectorAll === 'function') {
-      const sections = activeEl.querySelectorAll('section[id]');
-      let bestDist = Infinity;
-      sections.forEach(sec => {
-        if (typeof sec.getBoundingClientRect !== 'function') return;
-        const rect = sec.getBoundingClientRect();
-        const dist = Math.abs(rect.top - 110);
-        if (dist < bestDist) {
-          bestDist = dist;
-          closestSecEl = sec;
-          const h2 = sec.querySelector('h2');
-          if (h2) activeSection = h2.textContent.trim();
-        }
-      });
-    }
+    const { activeSection, closestSecEl } = findClosestVisibleSection(activeEl, title);
 
     const primarySource = closestSecEl || activeEl;
     const rawText = primarySource ? (primarySource.innerText || primarySource.textContent || '') : '';
-    const cleanedText = rawText.replace(/\s+/g, ' ').trim().slice(0, 1600);
+    const cleanedText = rawText.replace(/\s+/g, ' ').trim().slice(0, CONTEXT_EXCERPT_LIMIT);
 
     return {
       track: trackLabel,
@@ -5034,28 +5064,13 @@ const aiTutorCtrl = (() => {
   function updateContextBadge() {
     const badge = document.getElementById('aiTutorContextBadge');
     if (!badge) return;
-    const ex1 = document.getElementById('workspace-ex1');
-    const m1 = document.getElementById('workspace-m1');
-    const m2 = document.getElementById('workspace-m2');
-    const m3 = document.getElementById('workspace-m3');
-    const sql1 = document.getElementById('workspace-sql1');
-    const sql2 = document.getElementById('workspace-sql2');
-    if (ex1 && ex1.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: إكسل 01 • الواجهة والاختصارات' : 'Context: Excel 01 • Interface & Shortcuts';
-    } else if (m1 && m1.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: الوحدة 01 • الإحصاء الوصفي' : 'Context: Module 01 • Descriptive Stats';
-    } else if (m2 && m2.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: الوحدة 02 • التوزيعات والتقدير' : 'Context: Module 02 • Distributions & CI';
-    } else if (m3 && m3.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: الوحدة 03 • Confidence Intervals & Two Means' : 'Context: Module 03 • CI & Comparing Two Means';
-    } else if (sql1 && sql1.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: SQL 01 • الأساسيات والمفاتيح والعلاقات' : 'Context: SQL 01 • Foundations, RDBMS & Keys';
-    } else if (sql2 && sql2.classList.contains('active')) {
-      badge.textContent = currentLang === 'ar' ? 'السياق: SQL 02 • MySQL Workbench والأنواع والقيود' : 'Context: SQL 02 • Workbench, Data Types & Constraints';
-    } else {
-      const t = tracksDirectory[currentTrack];
-      badge.textContent = t ? t.badge : 'TRACK 01 • MICROSOFT EXCEL';
+    const active = findActiveModuleWorkspace();
+    if (active) {
+      badge.textContent = currentLang === 'ar' ? active.meta.badgeAr : active.meta.badgeEn;
+      return;
     }
+    const track = tracksDirectory[currentTrack];
+    badge.textContent = track ? track.badge : 'TRACK 01 • MICROSOFT EXCEL';
   }
 
   const SAFE_HTML_TAGS = new Set([

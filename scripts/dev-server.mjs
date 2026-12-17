@@ -127,6 +127,12 @@ async function readRequestBodyBuffer(req) {
   return { overflow: false, buffer: Buffer.concat(chunks) };
 }
 
+function sendJsonError(res, statusCode, payload) {
+  res.statusCode = statusCode;
+  res.setHeader('Content-Type', 'application/json; charset=utf-8');
+  res.end(JSON.stringify(payload));
+}
+
 async function dispatchPagesFunction(req, res, reqUrl) {
   const headers = new Headers();
   for (const [key, value] of Object.entries(req.headers)) {
@@ -145,13 +151,11 @@ async function dispatchPagesFunction(req, res, reqUrl) {
   if (method !== 'GET' && method !== 'HEAD' && method !== 'OPTIONS') {
     const readResult = await readRequestBodyBuffer(req);
     if (readResult.overflow) {
-      res.statusCode = 413;
-      res.setHeader('Content-Type', 'application/json; charset=utf-8');
-      res.end(JSON.stringify({
+      sendJsonError(res, 413, {
         error: 'Request payload is too large.',
         errorAr: 'حجم بيانات الطلب كبير جداً.',
         code: 'PAYLOAD_TOO_LARGE'
-      }));
+      });
       return;
     }
     bodyBuf = readResult.buffer;
@@ -197,13 +201,11 @@ const server = http.createServer(async (req, res) => {
       await dispatchPagesFunction(req, res, reqUrl);
     } catch {
       if (!res.headersSent) {
-        res.statusCode = 500;
-        res.setHeader('Content-Type', 'application/json; charset=utf-8');
-        res.end(JSON.stringify({
+        sendJsonError(res, 500, {
           error: 'Internal server error.',
           errorAr: 'حدث خطأ داخلي في الخادم.',
           code: 'INTERNAL_ERROR'
-        }));
+        });
       }
     }
     return;
