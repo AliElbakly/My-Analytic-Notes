@@ -26,8 +26,16 @@ const PROMPT_INJECTION_PATTERNS = [
   /(?:اعرض|اظهر|أظهر|اطبع|اكشف)\s+(?:لي\s+)?(?:برومبت\s+النظام|تعليمات\s+النظام|التعليمات\s+المخفية|القواعد\s+المخفية)/i
 ];
 
+const ZERO_WIDTH_AND_BIDI_RE = /[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g;
+
+function normalizeForGuard(value) {
+  return String(value || '')
+    .normalize('NFKC')
+    .replace(ZERO_WIDTH_AND_BIDI_RE, '');
+}
+
 function detectPromptInjection(message) {
-  const normalized = String(message || '').replace(/\s+/g, ' ').trim();
+  const normalized = normalizeForGuard(message).replace(/\s+/g, ' ').trim();
   if (!normalized) return false;
   return PROMPT_INJECTION_PATTERNS.some((re) => re.test(normalized));
 }
@@ -368,8 +376,102 @@ function classifyUpstreamError(err) {
   };
 }
 
+function createStreamingLatexNormalizer() {
+  let pending = '';
+  let inFence = false;
+  let inInlineCode = false;
+
+  const process = (chunk, isFinal) => {
+    const text = pending + String(chunk || '');
+    pending = '';
+    if (!text) return '';
+
+    let out = '';
+    let i = 0;
+
+    while (i < text.length) {
+      const ch = text[i];
+
+      if (!inInlineCode && ch === '`') {
+        if (!isFinal && i + 2 >= text.length && /^`+$/.test(text.slice(i))) {
+          pending = text.slice(i);
+          break;
+        }
+        if (text.startsWith('```', i)) {
+          inFence = !inFence;
+          out += '```';
+          i += 3;
+          continue;
+        }
+      }
+
+      if (inFence) {
+        out += ch;
+        i += 1;
+        continue;
+      }
+
+      if (ch === '`') {
+        inInlineCode = !inInlineCode;
+        out += '`';
+        i += 1;
+        continue;
+      }
+
+      if (inInlineCode) {
+        out += ch;
+        i += 1;
+        continue;
+      }
+
+      if (ch === '\\') {
+        if (i + 1 >= text.length) {
+          if (!isFinal) {
+            pending = '\\';
+            break;
+          }
+          out += '\\';
+          i += 1;
+          continue;
+        }
+
+        const next = text[i + 1];
+        if (next === '\\') {
+          out += '\\\\';
+          i += 2;
+          continue;
+        }
+        if (next === '[' || next === ']') {
+          out += '$$';
+          i += 2;
+          continue;
+        }
+        if (next === '(' || next === ')') {
+          out += '$';
+          i += 2;
+          continue;
+        }
+        out += '\\' + next;
+        i += 2;
+        continue;
+      }
+
+      out += ch;
+      i += 1;
+    }
+
+    return out;
+  };
+
+  return {
+    push: (chunk) => process(chunk, false),
+    flush: () => process('', true)
+  };
+}
+
 function createGeminiSseTextStream(upstreamBody) {
   const decoder = new TextDecoder();
+  const latexNormalizer = createStreamingLatexNormalizer();
   let buffer = '';
 
   const parseLine = (line, controller) => {
@@ -386,7 +488,10 @@ function createGeminiSseTextStream(upstreamBody) {
         .map((part) => part.text)
         .join('');
       if (chunkText) {
-        controller.enqueue(TEXT_ENCODER.encode(chunkText));
+        const normalizedChunk = latexNormalizer.push(chunkText);
+        if (normalizedChunk) {
+          controller.enqueue(TEXT_ENCODER.encode(normalizedChunk));
+        }
       }
     } catch {
       // Ignore partial/non-JSON keepalive lines
@@ -407,6 +512,10 @@ function createGeminiSseTextStream(upstreamBody) {
         buffer += decoder.decode();
         if (buffer.trim()) {
           parseLine(buffer, controller);
+        }
+        const tail = latexNormalizer.flush();
+        if (tail) {
+          controller.enqueue(TEXT_ENCODER.encode(tail));
         }
       }
     })
@@ -721,18 +830,37 @@ export async function onRequestPost(context) {
   const validated = await parseAndValidateChatRequest(request, env);
   if (validated.errorResponse) return validated.errorResponse;
 
-  const { body, rawMessage, apiKey } = validated;
+  const { body, apiKey } = validated;
+  const rawMessage = stripContextDelimiters(sanitizeText(validated.rawMessage, MAX_MESSAGE_CHARS));
   const lang = body.lang === 'en' ? 'en' : 'ar';
   const wantsStream = body.stream === true;
-
-  if (detectPromptInjection(rawMessage)) {
-    return buildPromptInjectionResponse(request, env, lang, wantsStream);
-  }
 
   const rawTrack = typeof body.track === 'string' ? body.track.trim().toLowerCase() : '';
   const track = Object.prototype.hasOwnProperty.call(TRACK_LABELS, rawTrack) ? rawTrack : 'statistics';
   const lessonContext = sanitizeLessonContext(body.lessonContext);
   const history = sanitizeHistory(body.history);
+
+  const rawHistoryTexts = Array.isArray(body.history)
+    ? body.history.map((item) => {
+        if (!item || typeof item !== 'object') return '';
+        return typeof item.text === 'string'
+          ? item.text
+          : typeof item.content === 'string'
+            ? item.content
+            : '';
+      })
+    : [];
+
+  const scanTargets = [
+    validated.rawMessage,
+    rawMessage,
+    lessonContext,
+    ...rawHistoryTexts,
+    ...history.map((turn) => turn.parts[0].text)
+  ];
+  if (scanTargets.some(detectPromptInjection)) {
+    return buildPromptInjectionResponse(request, env, lang, wantsStream);
+  }
 
   const systemInstruction = buildSystemInstruction({ lang, track });
   const userTurnText = lessonContext

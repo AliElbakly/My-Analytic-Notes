@@ -870,15 +870,15 @@
               <span class="sim-action-kbd" id="kbdBadgeClrAll">Alt&rarr;H&rarr;E&rarr;A</span>
             </button>
             <button type="button" class="sim-action-btn" id="exSimUndoBtn" onclick="exSimUndo()">
-              <span data-i18n="ex1BtnUndo">Undo</span>
+              <span data-i18n="ex1BtnUndo">تراجع (Undo)</span>
               <span class="sim-action-kbd" id="kbdBadgeUndo">Ctrl+Z</span>
             </button>
             <button type="button" class="sim-action-btn" id="exSimRedoBtn" onclick="exSimRedo()">
-              <span data-i18n="ex1BtnRedo">Redo</span>
+              <span data-i18n="ex1BtnRedo">إعادة (Redo)</span>
               <span class="sim-action-kbd" id="kbdBadgeRedo">Ctrl+Y</span>
             </button>
             <button type="button" class="sim-action-btn !border-[#0F766E] !text-[#0F766E]" onclick="exSimReset()">
-              <span data-i18n="ex1BtnReset">Reset Grid</span>
+              <span data-i18n="ex1BtnReset">إعادة ضبط الشبكة</span>
               <span class="sim-action-kbd !bg-[#CCFBF1] !text-[#0F766E]">A1:E8</span>
             </button>
           </div>
@@ -1217,7 +1217,7 @@
               <svg class="w-4 h-4 shrink-0 text-[#2DD4BF]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="9" y="2" width="6" height="5" rx="1"/><rect x="2" y="17" width="6" height="5" rx="1"/><rect x="16" y="17" width="6" height="5" rx="1"/><path d="M12 7v5"/><path d="M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
               </svg>
-              <span data-i18n="m1TreeRoot">Types of Data &amp; Measurement Levels</span>
+              <span data-i18n="m1TreeRoot">أنواع البيانات ومستويات القياس (Types of Data &amp; Measurement Levels)</span>
             </button>
             <div class="t-stem" aria-hidden="true"></div>
             <div class="t-crossbar" aria-hidden="true"></div>
@@ -1522,7 +1522,7 @@
                 <div><span class="excel-pill">=STANDARDIZE(x, mean, std)</span></div>
               </div>
               <div class="white-sheet !p-3.5">
-                <strong class="text-[#0F172A] block mb-1" data-i18n="m2Cheat2">الخطأ المعياري (Standard Error)</strong>
+                <strong class="text-[#0F172A] block mb-1" data-i18n="m2Cheat2">الخطأ المعياري <span class="h-sub-pill">Standard Error</span></strong>
                 <div class="eq-block"><span>SE =</span><span class="frac"><span class="num">σ</span><span class="den"><span class="sqrt"><span>√</span><span class="sqrt-body">n</span></span></span></span><span>or</span><span class="frac"><span class="num">s</span><span class="den"><span class="sqrt"><span>√</span><span class="sqrt-body">n</span></span></span></span></div>
                 <div><span class="excel-pill">=STDEV.S(range)/SQRT(n)</span></div>
               </div>
@@ -1552,14 +1552,14 @@
         <div class="notebook-card">
           <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
           <div class="text-center">
-            <div class="t-root-node cursor-default" data-i18n="m2DistRoot">Probability Distributions (التوزيعات الاحتمالية)</div>
+            <div class="t-root-node cursor-default" data-i18n="m2DistRoot">التوزيعات الاحتمالية <span class="h-sub-pill">Probability Distributions</span></div>
             <div class="t-stem" aria-hidden="true"></div>
             <div class="t-crossbar" aria-hidden="true"></div>
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 max-w-[1000px] mx-auto">
               <div class="flex flex-col items-center">
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="t-dist-card active" id="dist-card-normal" aria-pressed="true" onclick="selectDist('normal')">
-                  <div class="font-black text-[#0F766E] text-[1rem]" data-i18n="m2NormH">1. التوزيع الطبيعي (Normal)</div>
+                  <div class="font-black text-[#0F766E] text-[1rem]" data-i18n="m2NormH">1. التوزيع الطبيعي <span class="h-sub-pill">Normal</span></div>
                   <div class="mono text-[0.76rem] text-[#475569] my-1">Bell Curve / Gaussian • N(μ, σ²)</div>
                   <svg viewBox="0 0 180 85" class="w-[155px] h-[75px] mx-auto mt-1" role="img" aria-label="Normal Bell Curve">
                     <line x1="15" y1="72" x2="165" y2="72" stroke="#64748B" stroke-width="2"/>
@@ -1571,7 +1571,7 @@
               <div class="flex flex-col items-center">
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="t-dist-card" id="dist-card-binomial" aria-pressed="false" onclick="selectDist('binomial')">
-                  <div class="font-black text-[#1D4ED8] text-[1rem]" data-i18n="m2BinH">2. توزيع ذي الحدين (Binomial)</div>
+                  <div class="font-black text-[#1D4ED8] text-[1rem]" data-i18n="m2BinH">2. توزيع ذي الحدين <span class="h-sub-pill">Binomial</span></div>
                   <div class="mono text-[0.76rem] text-[#475569] my-1">Two Outcomes (Success / Fail)</div>
                   <svg viewBox="0 0 180 85" class="w-[155px] h-[75px] mx-auto mt-1" role="img" aria-label="Binomial Distribution bars">
                     <line x1="15" y1="72" x2="165" y2="72" stroke="#64748B" stroke-width="2"/>
@@ -1586,7 +1586,7 @@
               <div class="flex flex-col items-center">
                 <div class="t-stem" aria-hidden="true"></div>
                 <button type="button" class="t-dist-card" id="dist-card-uniform" aria-pressed="false" onclick="selectDist('uniform')">
-                  <div class="font-black text-[#6D28D9] text-[1rem]" data-i18n="m2UniH">3. التوزيع المنتظم (Uniform)</div>
+                  <div class="font-black text-[#6D28D9] text-[1rem]" data-i18n="m2UniH">3. التوزيع المنتظم <span class="h-sub-pill">Uniform</span></div>
                   <div class="mono text-[0.76rem] text-[#475569] my-1">Discrete Uniform (Die 1..6)</div>
                   <svg viewBox="0 0 180 85" class="w-[155px] h-[75px] mx-auto mt-1" role="img" aria-label="Discrete Uniform Distribution bars">
                     <line x1="15" y1="72" x2="165" y2="72" stroke="#64748B" stroke-width="2"/>
@@ -1622,7 +1622,7 @@
           <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="white-sheet">
-              <h4 class="font-black text-[#0F172A] text-[1rem]" data-i18n="m2ZConceptH">تحويل N(μ, σ²) إلى التوزيع القياسي N(0, 1):</h4>
+              <h4 class="font-black text-[#0F172A] text-[1rem]" data-i18n="m2ZConceptH">تحويل <span class="mono">N(&mu;, &sigma;&sup2;)</span> إلى التوزيع القياسي <span class="mono">N(0, 1)</span>:</h4>
               <div class="eq-block mt-2">
                 <span>N(μ, σ²) → N(0, 1)</span><span>|</span><span>Z =</span><span class="frac"><span class="num">x − μ</span><span class="den">σ</span></span>
               </div>
@@ -2623,7 +2623,7 @@
           <div class="spiral-rings" aria-hidden="true"><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div><div class="ring"></div></div>
 
           <div class="white-sheet mb-5" style="border-inline-start: 5px solid #1D4ED8;">
-            <h4 class="font-black text-[#0F172A] text-[1rem]" data-i18n="m3CaseIntroH">سيناريو الشركة: <span class="mono">CartFlow</span> (منصة تجارة إلكترونية و <span class="mono">SaaS</span>)</h4>
+            <h4 class="font-black text-[#0F172A] text-[1rem]" data-i18n="m3CaseIntroH">سيناريو الشركة: <span class="mono">CartFlow</span> <span class="h-sub-pill">E-Commerce &amp; SaaS</span></h4>
             <p class="text-[0.88rem] text-[#334155] mt-1 leading-relaxed" data-i18n="m3CaseIntroP">
               قبل اعتماد خطة الربع القادم، طلب فريق المنتج والمالية من محلل البيانات الإجابة عن 3 أسئلة حاسمة باستخدام <span class="mono">95% Confidence Intervals</span>: تقدير متوسط قيمة سلة الشراء (<span class="mono">t-Student</span>)، قياس تحسّن سرعة إتمام المهمة لنفس المستخدمين <strong>قبل وبعد</strong> إعادة تصميم الواجهة (<span class="mono">Dependent Samples</span>)، ومقارنة إيراد التحويل بين صفحتي دفع مستقلتين (<span class="mono">Independent Samples &mdash; Welch's t</span>).
             </p>
@@ -4795,7 +4795,7 @@ tax_pct <span class="skw">NUMERIC</span>(5, 3)              <span class="scom">-
           <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
         </svg>
         <label id="cmdPaletteLabel" for="cmdPaletteInput" class="sr-only" data-i18n="cmdSearchBtn">بحث</label>
-        <input type="text" id="cmdPaletteInput" class="cmd-input" autocomplete="off" spellcheck="false" placeholder="ابحث عن درس، أداة تفاعلية، أو أمر..." />
+        <input type="text" id="cmdPaletteInput" class="cmd-input" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="cmdPaletteList" autocomplete="off" spellcheck="false" placeholder="ابحث عن درس، أداة تفاعلية، أو أمر..." />
         <button type="button" class="cmd-kbd cursor-pointer" onclick="closeCommandPalette()" aria-label="Close">Esc</button>
       </div>
       <div id="cmdPaletteList" class="cmd-list" role="listbox"></div>
@@ -4873,7 +4873,7 @@ tax_pct <span class="skw">NUMERIC</span>(5, 3)              <span class="scom">-
             <h2 id="aiTutorTitle" class="text-[0.95rem] font-extrabold text-[var(--text-primary)] leading-tight truncate" data-i18n="tutorTitle">ميزان • Mizan</h2>
             <span class="inline-flex items-center gap-1 text-[0.68rem] font-bold text-[var(--text-muted)] shrink-0">
               <span class="mizan-status-dot" aria-hidden="true"></span>
-              <span id="mizanMoodLabel" data-i18n="mizanReady">جاهز</span>
+              <span id="mizanMoodLabel" role="status" aria-live="polite" data-i18n="mizanReady">جاهز</span>
             </span>
           </div>
           <div id="aiTutorContextBadge" class="mono text-[0.7rem] font-bold text-[var(--brand-teal)] truncate mt-0.5">TRACK 01 • MICROSOFT EXCEL</div>
@@ -4893,6 +4893,7 @@ tax_pct <span class="skw">NUMERIC</span>(5, 3)              <span class="scom">-
       </div>
     </div>
     <div id="mizanLoadBar" class="mizan-load-bar" aria-hidden="true"></div>
+    <div id="aiTutorLive" class="sr-only" role="status" aria-live="polite"></div>
 
     <div id="aiTutorMount"></div>
 

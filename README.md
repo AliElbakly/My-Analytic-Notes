@@ -22,7 +22,7 @@ This is my personal bilingual study notebook for **Data Analytics**. Whenever I 
 | --- | --- |
 | **Microsoft Excel** | **Module 01:** Interface, Navigation & Essential Shortcuts (Windows & macOS)<br>**الوحدة الأولى:** واجهة إكسل (**Workbook vs. Worksheet**)، التنقل، واختصارات **Windows & macOS** والتنسيق الاحترافي |
 | **Statistics / الإحصاء** | **Module 01:** Descriptive Statistics (`Mean`, `Median`, `Variance`, `CV`, `Correlation`) — أساسيات الإحصاء الوصفي<br>**Module 02:** Probability Distributions & Estimation (`Normal`, `Z-Score`, `CLT`, `Standard Error`) — التوزيعات الاحتمالية والتقدير<br>**Module 03:** Confidence Intervals & Comparing Two Means (`Z` vs. `t-Student`, `Dependent` vs. `Independent`) — فترات الثقة ومقارنة متوسطين |
-| **SQL / قواعد البيانات** | **Module 01:** SQL Foundations, Relational Databases (`RDBMS`), `DDL / DML / DCL / TCL`, Keys (`PK`, `FK`, `UK`) & Relationships (`1:1`, `1:N`, `M:N`) — أساسيات SQL، قواعد البيانات العلائقية، والمفاتيح والعلاقات |
+| **SQL / قواعد البيانات** | **Module 01:** SQL Foundations, Relational Databases (`RDBMS`), `DDL / DML / DCL / TCL`, Keys (`PK`, `FK`, `UK`) & Relationships (`1:1`, `1:N`, `M:N`) — أساسيات SQL، قواعد البيانات العلائقية، والمفاتيح والعلاقات<br>**Module 02 (`#sql/sql2`):** MySQL Workbench, Data Types (`CHAR`, `VARCHAR`, `DECIMAL`, `DATE`), Constraints (`PK`, `FK`, `ON DELETE CASCADE`, `UNIQUE`, `DEFAULT`, `NOT NULL`) & Clean SQL — بيئة MySQL Workbench، أنواع البيانات، القيود، وقواعد كتابة SQL النظيفة |
 
 ---
 
@@ -75,3 +75,23 @@ This is my personal bilingual study notebook for **Data Analytics**. Whenever I 
 ### Mizan (`ميزان`) — AI Study Tutor | المساعد الدراسي الذكي
 
 ![Mizan AI Study Tutor drawer](assets/screenshots/08-ai-tutor-chat-widget.png)
+
+---
+
+## Local Development & Testing | التشغيل المحلي والاختبارات
+
+Requires **Node.js `>= 20.0.0`**. Install dependencies with `npm ci`, then copy `.dev.vars.example` to `.dev.vars` and set `GEMINI_API_KEY` to enable the `/api/chat` Mizan AI Tutor endpoint locally (never commit `.dev.vars` or `.env*` files).
+
+يتطلب **Node.js `>= 20.0.0`**. ثبّت الحزم عبر `npm ci`، ثم انسخ ملف `.dev.vars.example` إلى `.dev.vars` وأضف مفتاح `GEMINI_API_KEY` لتفعيل المساعد الذكي محلياً عبر `/api/chat` (لا ترفع ملفات `.dev.vars` أو `.env*` إلى Git أبداً).
+
+```bash
+cp .dev.vars.example .dev.vars   # Add GEMINI_API_KEY locally (git-ignored)
+npm run dev                      # Start local dev server (static SPA + /api/chat)
+npm run build:css                # Rebuild minified assets/css/tailwind.css
+npm test                         # Run API & frontend security/unit tests
+npm run security:check           # Run secret & static code hygiene checks
+```
+
+- **`npm run dev` vs. `npm run dev:wrangler`:** `npm run dev` runs the lightweight Node local server (`scripts/dev-server.mjs`), while `npm run dev:wrangler` emulates Cloudflare Pages Functions via Wrangler.
+- **Deployment Note | ملاحظة النشر:** Canonical production runs on **Cloudflare Pages** (`_headers` + `/api/chat` Function); static-only mirrors (such as GitHub Pages) serve the notebook UI without `/api/chat`.
+

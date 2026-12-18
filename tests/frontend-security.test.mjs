@@ -369,3 +369,45 @@ test('SQL Module 02 interactive lab validates data types, byte storage, Error 13
   assert.equal(appJs.includes('function syncTableMobileLabels('), true, 'Automatic mobile table data-label sync must exist');
   assert.equal(appJs.includes('function openWbLightbox('), true, 'Workbench screenshot click-to-zoom lightbox must exist');
 });
+
+test('Statistics exams (m1, m2, m3) distribute correct answers across at least 3 option indices and currency strings skip KaTeX', () => {
+  const examsStart = appJs.indexOf('const examsStore = {');
+  const examsEnd = appJs.indexOf('const SQL_SIM_PRESETS', examsStart);
+  assert.ok(examsStart > 0 && examsEnd > examsStart, 'Could not locate examsStore block');
+
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(`${appJs.slice(examsStart, examsEnd)}\nglobalThis.__exams = examsStore;`, sandbox);
+
+  for (const modKey of ['m1', 'm2', 'm3']) {
+    const questions = sandbox.__exams[modKey]?.questions || [];
+    assert.ok(questions.length >= 6, `Expected questions in examsStore.${modKey}`);
+    const ansIndices = questions.map((q) => q.ans);
+    assert.ok(
+      new Set(ansIndices).size >= 3,
+      `examsStore.${modKey} answers must span >= 3 distinct indices, got [${ansIndices.join(', ')}]`
+    );
+  }
+
+  // Verify client inline math guard skips currency ranges ($100 to $250) while rendering real math ($x + y$)
+  const kStart = appJs.indexOf('function escapeHtml(raw)');
+  const kEnd = appJs.indexOf('function updateCharCounter(len)');
+  const kSandbox = {
+    window: {},
+    sanitizeHtml: (html) => String(html)
+  };
+  vm.createContext(kSandbox);
+  vm.runInContext(
+    `${appJs.slice(kStart, kEnd)}\nglobalThis.__katexTest = { sanitizeAndRenderKatexHtml };`,
+    kSandbox
+  );
+
+  const currencyRendered = kSandbox.__katexTest.sanitizeAndRenderKatexHtml('Sales grew from $100 to $250 while $x + y$ held steady.');
+  assert.equal(currencyRendered.includes('$100 to $250'), true, 'Currency amounts must not be parsed as inline LaTeX');
+  assert.equal(currencyRendered.includes('<code class="mono">x + y</code>'), true, 'Valid inline math must still render');
+
+  // Verify ARIA combobox and tutor live regions (UI-2, UI-4)
+  assert.equal(appHtml.includes('id="cmdPaletteInput" class="cmd-input" role="combobox"'), true);
+  assert.equal(appHtml.includes('id="mizanMoodLabel" role="status" aria-live="polite"'), true);
+  assert.equal(appHtml.includes('id="aiTutorLive" class="sr-only" role="status" aria-live="polite"'), true);
+});

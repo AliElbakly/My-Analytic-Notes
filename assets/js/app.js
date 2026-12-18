@@ -334,23 +334,44 @@ function syncTableMobileLabels(rootEl) {
   });
 }
 
+function setBackgroundInert(isInert) {
+  if (typeof document === 'undefined' || typeof document.querySelectorAll !== 'function') return;
+  const hasOpenModal = !isInert && typeof document.querySelector === 'function'
+    ? Boolean(document.querySelector('#cmdPaletteOverlay.open, #wbLightboxOverlay.open'))
+    : false;
+  const nextInert = Boolean(isInert || hasOpenModal);
+  document.querySelectorAll('header, main, footer').forEach((el) => {
+    el.inert = nextInert;
+  });
+}
+
 function openWbLightbox(imgEl) {
   const overlay = document.getElementById('wbLightboxOverlay');
   const img = document.getElementById('wbLightboxImg');
   const cap = document.getElementById('wbLightboxCaption');
   if (!overlay || !img || !imgEl) return;
+  overlay._lastFocus = (document.activeElement && document.activeElement !== document.body)
+    ? document.activeElement
+    : imgEl;
   img.src = imgEl.getAttribute('src') || '';
   img.alt = imgEl.getAttribute('alt') || '';
   if (cap) cap.textContent = imgEl.getAttribute('alt') || 'MySQL Workbench Preview';
   overlay.classList.add('open');
   overlay.setAttribute('aria-hidden', 'false');
+  setBackgroundInert(true);
+  const closeBtn = overlay.querySelector('button');
+  if (closeBtn && typeof closeBtn.focus === 'function') closeBtn.focus();
 }
 
 function closeWbLightbox() {
   const overlay = document.getElementById('wbLightboxOverlay');
-  if (!overlay) return;
+  if (!overlay || !overlay.classList.contains('open')) return;
   overlay.classList.remove('open');
   overlay.setAttribute('aria-hidden', 'true');
+  setBackgroundInert(false);
+  const prevFocus = overlay._lastFocus;
+  overlay._lastFocus = null;
+  if (prevFocus && typeof prevFocus.focus === 'function') prevFocus.focus();
 }
 
 if (typeof document !== 'undefined' && typeof document.addEventListener === 'function') {
@@ -3034,9 +3055,9 @@ const examsStore = {
     answers: new Array(6).fill(null),
     questions: [
       {
-        ar: { q: '1. لحساب عرض الفئة (Interval Width) في المدرج التكراري نستخدم:', opts: ['(L − S) ÷ k', 'L + S', 'f ÷ ∑f', 's ÷ x̄'], why: 'عرض الفئة يساوي المدى مقسوماً على عدد الفئات المرغوب.' },
-        en: { q: '1. To compute Interval Width for a Histogram, we use:', opts: ['(L − S) / k', 'L + S', 'f / ∑f', 's / x̄'], why: 'Interval Width = (Largest − Smallest) / k.' },
-        ans: 0
+        ar: { q: '1. لحساب عرض الفئة (Interval Width) في المدرج التكراري نستخدم:', opts: ['f ÷ ∑f', 'L + S', '(L − S) ÷ k', 's ÷ x̄'], why: 'عرض الفئة يساوي المدى مقسوماً على عدد الفئات المرغوب.' },
+        en: { q: '1. To compute Interval Width for a Histogram, we use:', opts: ['f / ∑f', 'L + S', '(L − S) / k', 's / x̄'], why: 'Interval Width = (Largest − Smallest) / k.' },
+        ans: 2
       },
       {
         ar: { q: '2. أي مخطط يطبق قاعدة 80/20 بترتيب الأسباب تنازلياً؟', opts: ['Pie Chart', 'Pareto Diagram', 'Scatter Plot', 'Histogram'], why: 'مخطط باريتو يرتب المشاكل تنازلياً مع خط النسبة التراكمية.' },
@@ -3044,9 +3065,9 @@ const examsStore = {
         ans: 1
       },
       {
-        ar: { q: '3. لدراسة العلاقة بين متغيرين فئويين (مثل المدينة والباقة) نستخدم:', opts: ['Crosstable', 'Scatter Plot', 'Histogram', 'CORREL'], why: 'الجدول المتقاطع (Crosstable) مصمم للمتغيرات الفئوية.' },
-        en: { q: '3. To analyze two Categorical variables (City & Plan), we use:', opts: ['Crosstable', 'Scatter Plot', 'Histogram', 'CORREL'], why: 'Crosstable summarizes joint frequencies of categorical variables.' },
-        ans: 0
+        ar: { q: '3. لدراسة العلاقة بين متغيرين فئويين (مثل المدينة والباقة) نستخدم:', opts: ['CORREL', 'Scatter Plot', 'Histogram', 'Crosstable'], why: 'الجدول المتقاطع (Crosstable) مصمم للمتغيرات الفئوية.' },
+        en: { q: '3. To analyze two Categorical variables (City & Plan), we use:', opts: ['CORREL', 'Scatter Plot', 'Histogram', 'Crosstable'], why: 'Crosstable summarizes joint frequencies of categorical variables.' },
+        ans: 3
       },
       {
         ar: { q: '4. ما المقياس الذي يقارن التشتت النسبي بين مجموعتين مختلفتين في الوحدة أو الحجم؟', opts: ['Coefficient of Variation (CV)', 'Variance', 'Median', 'Mode'], why: 'CV = (s / x̄) × 100 يعطي نسبة مئوية مجردة من الوحدات.' },
@@ -3054,14 +3075,14 @@ const examsStore = {
         ans: 0
       },
       {
-        ar: { q: '5. معامل الارتباط (r) يحل مشكلة التغاير (Covariance) عبر حصر النتيجة بين:', opts: ['−1 و +1', '0 و 100', '−∞ و +∞', '0 و 1'], why: 'r = sₓᵧ / (sₓ · sᵧ) يحصر القيمة دائماً بين −1 و +1.' },
-        en: { q: '5. Correlation (r) fixes Covariance’s scale issue by bounding values between:', opts: ['−1 and +1', '0 and 100', '−∞ and +∞', '0 and 1'], why: 'r = sₓᵧ / (sₓ · sᵧ) is strictly bounded between −1 and +1.' },
-        ans: 0
+        ar: { q: '5. معامل الارتباط (r) يحل مشكلة التغاير (Covariance) عبر حصر النتيجة بين:', opts: ['−∞ و +∞', '0 و 100', '−1 و +1', '0 و 1'], why: 'r = sₓᵧ / (sₓ · sᵧ) يحصر القيمة دائماً بين −1 و +1.' },
+        en: { q: '5. Correlation (r) fixes Covariance’s scale issue by bounding values between:', opts: ['−∞ and +∞', '0 and 100', '−1 and +1', '0 and 1'], why: 'r = sₓᵧ / (sₓ · sᵧ) is strictly bounded between −1 and +1.' },
+        ans: 2
       },
       {
-        ar: { q: '6. عندما يكون المتوسط أكبر من الوسيط (Mean > Median) يكون التوزيع:', opts: ['Right-Skewed (ملتوي لليمين)', 'Left-Skewed', 'Symmetric', 'Uniform'], why: 'القيم المتطرفة المرتفعة تسحب المتوسط ناحية اليمين.' },
-        en: { q: '6. When Mean > Median, the distribution is:', opts: ['Right-Skewed', 'Left-Skewed', 'Symmetric', 'Uniform'], why: 'High outliers pull the Mean to the right above the Median.' },
-        ans: 0
+        ar: { q: '6. عندما يكون المتوسط أكبر من الوسيط (Mean > Median) يكون التوزيع:', opts: ['Uniform', 'Left-Skewed', 'Symmetric', 'Right-Skewed (ملتوي لليمين)'], why: 'القيم المتطرفة المرتفعة تسحب المتوسط ناحية اليمين.' },
+        en: { q: '6. When Mean > Median, the distribution is:', opts: ['Uniform', 'Left-Skewed', 'Symmetric', 'Right-Skewed'], why: 'High outliers pull the Mean to the right above the Median.' },
+        ans: 3
       }
     ]
   },
@@ -3070,14 +3091,14 @@ const examsStore = {
     answers: new Array(6).fill(null),
     questions: [
       {
-        ar: { q: '1. أي توزيع احتمالي يأخذ شكل الجرس المتماثل N(μ, σ²)؟', opts: ['Normal Distribution', 'Binomial Distribution', 'Discrete Uniform', 'Pareto'], why: 'التوزيع الطبيعي (Gaussian) يأخذ شكل الجرس المتماثل.' },
-        en: { q: '1. Which probability distribution forms a symmetric Bell Curve N(μ, σ²)?', opts: ['Normal Distribution', 'Binomial Distribution', 'Discrete Uniform', 'Pareto'], why: 'Normal (Gaussian) distribution is a symmetric bell curve.' },
-        ans: 0
+        ar: { q: '1. أي توزيع احتمالي يأخذ شكل الجرس المتماثل N(μ, σ²)؟', opts: ['Binomial Distribution', 'Normal Distribution', 'Discrete Uniform', 'Pareto'], why: 'التوزيع الطبيعي (Gaussian) يأخذ شكل الجرس المتماثل.' },
+        en: { q: '1. Which probability distribution forms a symmetric Bell Curve N(μ, σ²)?', opts: ['Binomial Distribution', 'Normal Distribution', 'Discrete Uniform', 'Pareto'], why: 'Normal (Gaussian) distribution is a symmetric bell curve.' },
+        ans: 1
       },
       {
-        ar: { q: '2. عند رمي حجر نرد عادل من 1 إلى 6 (احتمال متساوٍ 1/6)، فهذا مثال على:', opts: ['Discrete Uniform Distribution', 'Normal Distribution', 'Binomial Distribution', 'Right Skew'], why: 'تساوي احتمالات جميع النتائج هو تعريف التوزيع المنتظم.' },
-        en: { q: '2. Rolling a fair 6-sided die with equal probability (1/6) follows a:', opts: ['Discrete Uniform Distribution', 'Normal Distribution', 'Binomial Distribution', 'Right Skew'], why: 'Equal probability across discrete outcomes defines Discrete Uniform.' },
-        ans: 0
+        ar: { q: '2. عند رمي حجر نرد عادل من 1 إلى 6 (احتمال متساوٍ 1/6)، فهذا مثال على:', opts: ['Right Skew', 'Normal Distribution', 'Binomial Distribution', 'Discrete Uniform Distribution'], why: 'تساوي احتمالات جميع النتائج هو تعريف التوزيع المنتظم.' },
+        en: { q: '2. Rolling a fair 6-sided die with equal probability (1/6) follows a:', opts: ['Right Skew', 'Normal Distribution', 'Binomial Distribution', 'Discrete Uniform Distribution'], why: 'Equal probability across discrete outcomes defines Discrete Uniform.' },
+        ans: 3
       },
       {
         ar: { q: '3. عملية التوحيد القياسي (Standardization) تحول N(μ, σ²) إلى:', opts: ['N(0, 1)', 'N(1, 0)', 'N(100, 10)', 'Uniform'], why: 'Z = (x − μ) / σ يجعل المتوسط 0 والانحراف المعياري 1.' },
@@ -3085,19 +3106,19 @@ const examsStore = {
         ans: 0
       },
       {
-        ar: { q: '4. إذا كان μ = 70 و σ = 10 وحصل طالب على x = 85، فكم تساوي Z-Score؟', opts: ['+1.5', '−1.5', '+15', '+0.5'], why: 'Z = (85 − 70) / 10 = +1.5.' },
-        en: { q: '4. If μ = 70, σ = 10, and x = 85, what is the Z-Score?', opts: ['+1.5', '−1.5', '+15', '+0.5'], why: 'Z = (85 − 70) / 10 = +1.5.' },
-        ans: 0
+        ar: { q: '4. إذا كان μ = 70 و σ = 10 وحصل طالب على x = 85، فكم تساوي Z-Score؟', opts: ['+15', '−1.5', '+1.5', '+0.5'], why: 'Z = (85 − 70) / 10 = +1.5.' },
+        en: { q: '4. If μ = 70, σ = 10, and x = 85, what is the Z-Score?', opts: ['+15', '−1.5', '+1.5', '+0.5'], why: 'Z = (85 − 70) / 10 = +1.5.' },
+        ans: 2
       },
       {
-        ar: { q: '5. ماذا يحدث للخطأ المعياري (SE = s / √n) عند زيادة حجم العينة (n)؟', opts: ['يقل الخطأ المعياري وتزداد الدقة', 'يزداد الخطأ المعياري', 'لا يتغير', 'يصبح سالباً'], why: 'زيادة √n في المقام تقلل الخطأ المعياري.' },
-        en: { q: '5. What happens to Standard Error (SE = s / √n) as sample size (n) increases?', opts: ['SE decreases and precision improves', 'SE increases', 'Unchanged', 'Becomes negative'], why: 'Larger √n in the denominator reduces SE.' },
-        ans: 0
+        ar: { q: '5. ماذا يحدث للخطأ المعياري (SE = s / √n) عند زيادة حجم العينة (n)؟', opts: ['يزداد الخطأ المعياري', 'يقل الخطأ المعياري وتزداد الدقة', 'لا يتغير', 'يصبح سالباً'], why: 'زيادة √n في المقام تقلل الخطأ المعياري.' },
+        en: { q: '5. What happens to Standard Error (SE = s / √n) as sample size (n) increases?', opts: ['SE increases', 'SE decreases and precision improves', 'Unchanged', 'Becomes negative'], why: 'Larger √n in the denominator reduces SE.' },
+        ans: 1
       },
       {
-        ar: { q: '6. المقدِّر الإحصائي الكفء (Efficient) هو المقدِّر غير المتحيز الذي يمتلك:', opts: ['أقل تباين (Variance) ممكن', 'أكبر تباين ممكن', 'عينة حجمها 2', 'المنوال فقط'], why: 'الكفاءة تعني أقل تباين وتشتت حول معلمة المجتمع.' },
-        en: { q: '6. An unbiased estimator is "Efficient" when it has:', opts: ['The smallest possible variance', 'The largest variance', 'n = 2', 'Only the Mode'], why: 'Efficiency means minimum variance around the true parameter.' },
-        ans: 0
+        ar: { q: '6. المقدِّر الإحصائي الكفء (Efficient) هو المقدِّر غير المتحيز الذي يمتلك:', opts: ['المنوال فقط', 'أكبر تباين ممكن', 'عينة حجمها 2', 'أقل تباين (Variance) ممكن'], why: 'الكفاءة تعني أقل تباين وتشتت حول معلمة المجتمع.' },
+        en: { q: '6. An unbiased estimator is "Efficient" when it has:', opts: ['Only the Mode', 'The largest variance', 'n = 2', 'The smallest possible variance'], why: 'Efficiency means minimum variance around the true parameter.' },
+        ans: 3
       }
     ]
   },
@@ -3106,9 +3127,9 @@ const examsStore = {
     answers: new Array(8).fill(null),
     questions: [
       {
-        ar: { q: '1. إذا كان Confidence Level (1 − α) = 95%، فما قيمة α (Alpha) وما مساحة كل ذيل (α/2)؟', opts: ['α = 5% و α/2 = 2.5% في كل طرف', 'α = 95% و α/2 = 47.5%', 'α = 10% و α/2 = 5%', 'α = 1% و α/2 = 0.5%'], why: 'عند 1 − α = 0.95 تكون α = 0.05 (5%)، وتُقسم بالتساوي على الذيلين فتصبح α/2 = 0.025 (2.5%) في اليسار و 2.5% في اليمين.' },
-        en: { q: '1. If Confidence Level (1 − α) = 95%, what are α (Alpha) and each tail area (α/2)?', opts: ['α = 5% and α/2 = 2.5% per tail', 'α = 95% and α/2 = 47.5%', 'α = 10% and α/2 = 5%', 'α = 1% and α/2 = 0.5%'], why: 'With 1 − α = 0.95, α = 0.05 (5%), split evenly into α/2 = 0.025 (2.5%) on the left tail and 2.5% on the right tail.' },
-        ans: 0
+        ar: { q: '1. إذا كان Confidence Level (1 − α) = 95%، فما قيمة α (Alpha) وما مساحة كل ذيل (α/2)؟', opts: ['α = 10% و α/2 = 5%', 'α = 95% و α/2 = 47.5%', 'α = 5% و α/2 = 2.5% في كل طرف', 'α = 1% و α/2 = 0.5%'], why: 'عند 1 − α = 0.95 تكون α = 0.05 (5%)، وتُقسم بالتساوي على الذيلين فتصبح α/2 = 0.025 (2.5%) في اليسار و 2.5% في اليمين.' },
+        en: { q: '1. If Confidence Level (1 − α) = 95%, what are α (Alpha) and each tail area (α/2)?', opts: ['α = 10% and α/2 = 5%', 'α = 95% and α/2 = 47.5%', 'α = 5% and α/2 = 2.5% per tail', 'α = 1% and α/2 = 0.5%'], why: 'With 1 − α = 0.95, α = 0.05 (5%), split evenly into α/2 = 0.025 (2.5%) on the left tail and 2.5% on the right tail.' },
+        ans: 2
       },
       {
         ar: { q: '2. في الصيغة [Lower Bound , Upper Bound] = [PE − ME , PE + ME]، كيف نحسب Margin of Error (ME)؟', opts: ['Reliability Factor × Standard Error', 'Point Estimate ÷ Sample Size', 'Sample Mean + Variance', 'Alpha × Degrees of Freedom'], why: 'هامش الخطأ هو المقدار المضاف والمطروح حول المتوسط ويساوي ME = Reliability Factor (Z أو t) × Standard Error.' },
@@ -3116,9 +3137,9 @@ const examsStore = {
         ans: 0
       },
       {
-        ar: { q: '3. متى نستخدم t-Student Distribution بدلاً من Z-Score عند بناء Confidence Interval لمتوسط واحد؟', opts: ['عندما يكون Population Variance (σ²) معلوماً', 'عندما يكون Population Variance (σ²) مجهولاً ونستخدم انحراف العينة s', 'فقط عندما يكون Confidence Level = 99%', 'عندما يكون n أكبر من 10,000'], why: 'نستخدم Z عندما يكون σ معروفاً، وننتقل إلى t-Student عند جهل σ والاعتماد على s للتعويض عن عدم اليقين الإضافي.' },
-        en: { q: '3. When should you use the t-Student Distribution instead of Z-Score for a single-mean Confidence Interval?', opts: ['When Population Variance (σ²) is known', 'When Population Variance (σ²) is unknown and we estimate it with sample s', 'Only when Confidence Level = 99%', 'Only when n > 10,000'], why: 'Use Z when population σ is known; switch to t-Student whenever σ is unknown and estimated by s.' },
-        ans: 1
+        ar: { q: '3. متى نستخدم t-Student Distribution بدلاً من Z-Score عند بناء Confidence Interval لمتوسط واحد؟', opts: ['عندما يكون Population Variance (σ²) معلوماً', 'عندما يكون n أكبر من 10,000', 'فقط عندما يكون Confidence Level = 99%', 'عندما يكون Population Variance (σ²) مجهولاً ونستخدم انحراف العينة s'], why: 'نستخدم Z عندما يكون σ معروفاً، وننتقل إلى t-Student عند جهل σ والاعتماد على s للتعويض عن عدم اليقين الإضافي.' },
+        en: { q: '3. When should you use the t-Student Distribution instead of Z-Score for a single-mean Confidence Interval?', opts: ['When Population Variance (σ²) is known', 'Only when n > 10,000', 'Only when Confidence Level = 99%', 'When Population Variance (σ²) is unknown and we estimate it with sample s'], why: 'Use Z when population σ is known; switch to t-Student whenever σ is unknown and estimated by s.' },
+        ans: 3
       },
       {
         ar: { q: '4. في عينة حجمها n = 20 مع تباين مجتمع مجهول، كم تساوي Degrees of Freedom (df)؟ ولماذا أذيال t-Student أثقل من Z؟', opts: ['df = 20، وأذيال t أخف من Z', 'df = 19، والأذيال الأثقل تعوّض عدم اليقين الإضافي من تقدير σ بـ s', 'df = 21، ولا يوجد فرق عن Z', 'df = 10، لأننا نقسم العينة على 2'], why: 'لقيمة عينة واحدة df = n − 1 = 19، وتمتلك t-Student أذيالاً أثقل لتوسيع فترة الثقة قليلاً تعويضاً عن جهل σ.' },
@@ -3126,24 +3147,24 @@ const examsStore = {
         ans: 1
       },
       {
-        ar: { q: '5. أي العوامل التالية تجعل Margin of Error أصغر وتجعل Confidence Interval أضيق وأكثر دقة؟', opts: ['زيادة Sample Size (n) أو انخفاض Standard Deviation (σ / s)', 'رفع Confidence Level من 90% إلى 99% مع ثبات n', 'تقليل Sample Size (n) وزيادة Standard Deviation', 'لا يوجد عامل يؤثر في عرض الفترة'], why: 'زيادة n تصغّر المقام (√n)، وانخفاض الانحراف المعياري يعني تمركز البيانات حول المتوسط، وكلاهما يصغّر ME ويضيّق CI.' },
-        en: { q: '5. Which changes reduce the Margin of Error and make the Confidence Interval narrower?', opts: ['Increasing Sample Size (n) or having a smaller Standard Deviation (σ / s)', 'Raising Confidence Level from 90% to 99% with fixed n', 'Decreasing Sample Size (n) while raising Standard Deviation', 'Nothing changes the width of a CI'], why: 'A smaller standard deviation (tighter data) and a larger sample size (larger √n) both reduce Margin of Error and narrow the CI.' },
+        ar: { q: '5. أي العوامل التالية تجعل Margin of Error أصغر وتجعل Confidence Interval أضيق وأكثر دقة؟', opts: ['تقليل Sample Size (n) وزيادة Standard Deviation', 'رفع Confidence Level من 90% إلى 99% مع ثبات n', 'زيادة Sample Size (n) أو انخفاض Standard Deviation (σ / s)', 'لا يوجد عامل يؤثر في عرض الفترة'], why: 'زيادة n تصغّر المقام (√n)، وانخفاض الانحراف المعياري يعني تمركز البيانات حول المتوسط، وكلاهما يصغّر ME ويضيّق CI.' },
+        en: { q: '5. Which changes reduce the Margin of Error and make the Confidence Interval narrower?', opts: ['Decreasing Sample Size (n) while raising Standard Deviation', 'Raising Confidence Level from 90% to 99% with fixed n', 'Increasing Sample Size (n) or having a smaller Standard Deviation (σ / s)', 'Nothing changes the width of a CI'], why: 'A smaller standard deviation (tighter data) and a larger sample size (larger √n) both reduce Margin of Error and narrow the CI.' },
+        ans: 2
+      },
+      {
+        ar: { q: '6. قياس سرعة إتمام المهمة لنفس 25 مستخدماً Before vs. After تحديث واجهة SaaS هو مثال على:', opts: ['Independent Samples بتباين معلوم', 'Discrete Uniform Distribution', 'Pooled Variance لمجموعتين منفصلتين', 'Dependent (Paired) Samples نطرح فيها الفروق d = x_after − x_before'], why: 'لأن القياس تم على نفس الأشخاص مرتين (Before vs. After)، فهي Dependent (Paired) Samples نعمل فيها على الفروق d.' },
+        en: { q: '6. Measuring task completion time for the exact same 25 SaaS users Before vs. After a UI redesign is an example of:', opts: ['Independent Samples with known variance', 'Discrete Uniform Distribution', 'Pooled Variance across separate groups', 'Dependent (Paired) Samples using differences d = x_after − x_before'], why: 'Measuring the exact same subjects twice (Before vs. After) produces Dependent (Paired) Samples analyzed via d.' },
+        ans: 3
+      },
+      {
+        ar: { q: '7. عند مقارنة Independent Samples (Group A vs. Group B) بتباينين مجهولين ومختلفين، أي منهج نختار؟', opts: ["Welch's t بدون دمج التباينين: SE_diff = √(s₁²/n₁ + s₂²/n₂)", 'Pooled Variance (s_p²) بدمج التباينين', 'Z-Score مع σ = 1', 'Paired t-interval'], why: 'عند عدم تساوي التباينين نستخدم Welch’s t بدون Pooling حتى لا نُشوّه تقدير الخطأ المعياري.' },
+        en: { q: '7. When comparing Independent Samples (Group A vs. B) with unknown and UNEQUAL variances, which approach is correct?', opts: ["Welch's t without pooling: SE_diff = √(s₁²/n₁ + s₂²/n₂)", 'Pooled Variance (s_p²) combining both variances', 'Z-Score with σ = 1', 'Paired t-interval'], why: 'With unequal unknown variances, Welch’s t keeps s₁²/n₁ and s₂²/n₂ separate without pooling.' },
         ans: 0
       },
       {
-        ar: { q: '6. قياس سرعة إتمام المهمة لنفس 25 مستخدماً Before vs. After تحديث واجهة SaaS هو مثال على:', opts: ['Independent Samples بتباين معلوم', 'Dependent (Paired) Samples نطرح فيها الفروق d = x_after − x_before', 'Pooled Variance لمجموعتين منفصلتين', 'Discrete Uniform Distribution'], why: 'لأن القياس تم على نفس الأشخاص مرتين (Before vs. After)، فهي Dependent (Paired) Samples نعمل فيها على الفروق d.' },
-        en: { q: '6. Measuring task completion time for the exact same 25 SaaS users Before vs. After a UI redesign is an example of:', opts: ['Independent Samples with known variance', 'Dependent (Paired) Samples using differences d = x_after − x_before', 'Pooled Variance across separate groups', 'Discrete Uniform Distribution'], why: 'Measuring the exact same subjects twice (Before vs. After) produces Dependent (Paired) Samples analyzed via d.' },
+        ar: { q: '8. ما الفرق الصحيح بين دالتي Excel: =CONFIDENCE.NORM() مقابل =CONFIDENCE.T()؟', opts: ['كلاهما يحسبان المتوسط الحسابي فقط', 'NORM للتباين المعلوم σ (Z)، و T للتباين المجهول s (t-Student)', 'NORM للمجموعات المترابطة فقط و T للنسب المئوية', 'T للتباين المعلوم σ و NORM للتباين المجهول'], why: '=CONFIDENCE.NORM(alpha, sigma, n) تستخدم Z عند معرفة σ، بينما =CONFIDENCE.T(alpha, s, n) تستخدم t-Student عند جهل σ.' },
+        en: { q: '8. What is the exact difference between Excel’s =CONFIDENCE.NORM() and =CONFIDENCE.T()?', opts: ['Both only compute the arithmetic mean', 'NORM is for known population σ (Z); T is for unknown σ using sample s (t-Student)', 'NORM is for paired data only; T is for percentages', 'T is for known σ and NORM is for unknown σ'], why: '=CONFIDENCE.NORM() uses the Normal Z distribution (known σ), while =CONFIDENCE.T() uses the t-Student distribution (unknown σ).' },
         ans: 1
-      },
-      {
-        ar: { q: '7. عند مقارنة Independent Samples (Group A vs. Group B) بتباينين مجهولين ومختلفين، أي منهج نختار؟', opts: ['Pooled Variance (s_p²) بدمج التباينين', "Welch's t بدون دمج التباينين: SE_diff = √(s₁²/n₁ + s₂²/n₂)", 'Z-Score مع σ = 1', 'Paired t-interval'], why: 'عند عدم تساوي التباينين نستخدم Welch’s t بدون Pooling حتى لا نُشوّه تقدير الخطأ المعياري.' },
-        en: { q: '7. When comparing Independent Samples (Group A vs. B) with unknown and UNEQUAL variances, which approach is correct?', opts: ['Pooled Variance (s_p²) combining both variances', "Welch's t without pooling: SE_diff = √(s₁²/n₁ + s₂²/n₂)", 'Z-Score with σ = 1', 'Paired t-interval'], why: 'With unequal unknown variances, Welch’s t keeps s₁²/n₁ and s₂²/n₂ separate without pooling.' },
-        ans: 1
-      },
-      {
-        ar: { q: '8. ما الفرق الصحيح بين دالتي Excel: =CONFIDENCE.NORM() مقابل =CONFIDENCE.T()؟', opts: ['NORM للتباين المعلوم σ (Z)، و T للتباين المجهول s (t-Student)', 'كلاهما يحسبان المتوسط الحسابي فقط', 'NORM للمجموعات المترابطة فقط و T للنسب المئوية', 'T للتباين المعلوم σ و NORM للتباين المجهول'], why: '=CONFIDENCE.NORM(alpha, sigma, n) تستخدم Z عند معرفة σ، بينما =CONFIDENCE.T(alpha, s, n) تستخدم t-Student عند جهل σ.' },
-        en: { q: '8. What is the exact difference between Excel’s =CONFIDENCE.NORM() and =CONFIDENCE.T()?', opts: ['NORM is for known population σ (Z); T is for unknown σ using sample s (t-Student)', 'Both only compute the arithmetic mean', 'NORM is for paired data only; T is for percentages', 'T is for known σ and NORM is for unknown σ'], why: '=CONFIDENCE.NORM() uses the Normal Z distribution (known σ), while =CONFIDENCE.T() uses the t-Student distribution (unknown σ).' },
-        ans: 0
       }
     ]
   },
@@ -4875,6 +4896,17 @@ const aiTutorCtrl = (() => {
   let mounted = false;
   let currentMood = 'idle';
   let typingTimer = null;
+  let activeAbortCtrl = null;
+  let moodResetTimer = null;
+  let listenersBound = false;
+
+  function scheduleMoodReset(delayMs) {
+    if (moodResetTimer) clearTimeout(moodResetTimer);
+    moodResetTimer = setTimeout(() => {
+      moodResetTimer = null;
+      setMood('idle');
+    }, delayMs);
+  }
 
   function setMood(nextMood) {
     currentMood = nextMood || 'idle';
@@ -5254,7 +5286,7 @@ const aiTutorCtrl = (() => {
     safe = safe.replace(/\$\$([\s\S]+?)\$\$/g, (_, expr) => renderKatexFragment(expr, true));
     safe = safe.replace(/\\\[([\s\S]+?)\\\]/g, (_, expr) => renderKatexFragment(expr, true));
     safe = safe.replace(/\\\(([\s\S]+?)\\\)/g, (_, expr) => renderKatexFragment(expr, false));
-    safe = safe.replace(/(^|[^\\$])\$([^\n$]+?)\$/g, (m, lead, expr) => {
+    safe = safe.replace(/(^|[^\\$])\$(?!\s)(?!\d[\d,.\s]*\$)([^\n$]*?[^\n$\s])\$(?!\d)/g, (m, lead, expr) => {
       if (!expr.trim()) return m;
       return lead + renderKatexFragment(expr, false);
     });
@@ -5288,8 +5320,10 @@ const aiTutorCtrl = (() => {
   }
 
   function attachComposerListeners() {
+    if (listenersBound) return;
     const mountEl = document.getElementById('aiTutorMount');
     if (!mountEl || typeof mountEl.addEventListener !== 'function') return;
+    listenersBound = true;
 
     const syncInput = (e) => {
       const target = e.target;
@@ -5331,7 +5365,16 @@ const aiTutorCtrl = (() => {
   }
 
   function formatTutorNotice(message) {
-    const label = currentLang === 'ar' ? '**تنبيه ميزان:** ' : '**Mizan Notice:** ';
+    const isAr = currentLang === 'ar';
+    const liveEl = (typeof document !== 'undefined' && typeof document.getElementById === 'function')
+      ? document.getElementById('aiTutorLive')
+      : null;
+    if (liveEl) {
+      const plainPrefix = isAr ? 'تنبيه ميزان: ' : 'Mizan Notice: ';
+      const cleanMsg = String(message || '').replace(/[`*]+/g, '').replace(/\s+/g, ' ').trim();
+      liveEl.textContent = cleanMsg ? `${plainPrefix}${cleanMsg}` : '';
+    }
+    const label = isAr ? '**تنبيه ميزان:** ' : '**Mizan Notice:** ';
     return `${label}${message}`;
   }
 
@@ -5366,124 +5409,147 @@ const aiTutorCtrl = (() => {
           text: String(item.message || '').slice(-1200)
         }));
 
+        if (moodResetTimer) {
+          clearTimeout(moodResetTimer);
+          moodResetTimer = null;
+        }
         setMood('thinking');
         updateCharCounter(0);
 
         const controller = typeof AbortController === 'function' ? new AbortController() : null;
+        if (activeAbortCtrl) {
+          try { activeAbortCtrl.abort(); } catch (_) {}
+        }
+        activeAbortCtrl = controller;
         const timeoutId = controller ? setTimeout(() => controller.abort(), 24000) : null;
 
-        let response;
         try {
-          response = await fetch(apiUrl, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            signal: controller ? controller.signal : undefined,
-            body: JSON.stringify({
-              message: trimmed,
-              lessonContext: collectActiveLessonContext(),
-              history,
-              lang: currentLang,
-              track: currentTrack,
-              stream: true
-            })
-          });
-        } catch (err) {
-          setMood('idle');
-          if (err && err.name === 'AbortError') {
-            observer.next(formatTutorNotice(loc.errTimeout));
-          } else {
-            observer.next(formatTutorNotice(loc.errUnavailable));
+          let response;
+          try {
+            response = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              signal: controller ? controller.signal : undefined,
+              body: JSON.stringify({
+                message: trimmed,
+                lessonContext: collectActiveLessonContext(),
+                history,
+                lang: currentLang,
+                track: currentTrack,
+                stream: true
+              })
+            });
+          } catch (err) {
+            setMood('idle');
+            if (err && err.name === 'AbortError') {
+              observer.next(formatTutorNotice(loc.errTimeout));
+            } else {
+              observer.next(formatTutorNotice(loc.errUnavailable));
+            }
+            observer.complete();
+            return;
           }
-          observer.complete();
-          return;
-        } finally {
-          if (timeoutId) clearTimeout(timeoutId);
-        }
 
-        if (!response.ok) {
-          setMood('idle');
-          let data = null;
-          try { data = await response.json(); } catch (_) { data = null; }
-          if (response.status === 404 || response.status === 405) {
-            observer.next(formatTutorNotice(loc.errStaticHost));
-          } else {
-            const serverMsg = data && (currentLang === 'ar' ? (data.errorAr || data.error) : (data.error || data.errorAr));
-            observer.next(formatTutorNotice(serverMsg || loc.errUnavailable));
+          if (!response.ok) {
+            setMood('idle');
+            let data = null;
+            try { data = await response.json(); } catch (_) { data = null; }
+            if (response.status === 404 || response.status === 405) {
+              observer.next(formatTutorNotice(loc.errStaticHost));
+            } else {
+              const serverMsg = data && (currentLang === 'ar' ? (data.errorAr || data.error) : (data.error || data.errorAr));
+              observer.next(formatTutorNotice(serverMsg || loc.errUnavailable));
+            }
+            observer.complete();
+            return;
           }
-          observer.complete();
-          return;
-        }
 
-        const modelHdr = response.headers.get('x-tutor-model');
-        const guardHdr = response.headers.get('x-tutor-guard');
-        if (modelHdr) {
-          const foot = document.getElementById('aiTutorFootnote');
-          if (foot) {
-            const prefix = currentLang === 'ar' ? 'ميزان مرتبط بالدرس' : 'Mizan • Active lesson';
-            foot.textContent = `${prefix} • ${modelHdr.trim()}`;
-          }
-        }
-        if (guardHdr === 'prompt-injection') {
-          setMood('guard');
-        }
-
-        const ct = (response.headers.get('content-type') || '').toLowerCase();
-        if (ct.includes('application/json')) {
-          const data = await response.json().catch(() => null);
-          const rawReply = (data && typeof data.reply === 'string') ? data.reply : '';
-          observer.next(rawReply.trim() ? normalizeLatexDelimiters(rawReply) : formatTutorNotice(loc.errUnavailable));
-          observer.complete();
-          setTimeout(() => setMood('idle'), guardHdr ? 2400 : 300);
-          return;
-        }
-
-        if (!response.body || typeof response.body.getReader !== 'function') {
-          const fullText = await response.text().catch(() => '');
-          observer.next(fullText.trim() ? normalizeLatexDelimiters(fullText) : formatTutorNotice(loc.errUnavailable));
-          observer.complete();
-          setTimeout(() => setMood('idle'), guardHdr ? 2400 : 300);
-          return;
-        }
-
-        const reader = response.body.getReader();
-        const decoder = new TextDecoder();
-        let receivedAny = false;
-
-        try {
-          while (true) {
-            const { value, done } = await reader.read();
-            if (done) break;
-            const chunk = decoder.decode(value, { stream: true });
-            if (chunk) {
-              if (!receivedAny) {
-                receivedAny = true;
-                if (guardHdr !== 'prompt-injection') setMood('speaking');
-              }
-              observer.next(chunk);
+          const modelHdr = response.headers.get('x-tutor-model');
+          const guardHdr = response.headers.get('x-tutor-guard');
+          if (modelHdr) {
+            const foot = document.getElementById('aiTutorFootnote');
+            if (foot) {
+              const prefix = currentLang === 'ar' ? 'ميزان مرتبط بالدرس' : 'Mizan • Active lesson';
+              foot.textContent = `${prefix} • ${modelHdr.trim()}`;
             }
           }
-          const tail = decoder.decode();
-          if (tail) {
-            receivedAny = true;
-            observer.next(tail);
+          if (guardHdr === 'prompt-injection') {
+            setMood('guard');
           }
-          if (!receivedAny) {
-            observer.next(formatTutorNotice(loc.errUnavailable));
+
+          const ct = (response.headers.get('content-type') || '').toLowerCase();
+          if (ct.includes('application/json')) {
+            const data = await response.json().catch(() => null);
+            const rawReply = (data && typeof data.reply === 'string') ? data.reply : '';
+            observer.next(rawReply.trim() ? normalizeLatexDelimiters(rawReply) : formatTutorNotice(loc.errUnavailable));
+            observer.complete();
+            scheduleMoodReset(guardHdr ? 2400 : 300);
+            return;
           }
-          observer.complete();
-        } catch (_) {
-          if (!receivedAny) {
-            observer.next(formatTutorNotice(loc.errUnavailable));
+
+          if (!response.body || typeof response.body.getReader !== 'function') {
+            const fullText = await response.text().catch(() => '');
+            observer.next(fullText.trim() ? normalizeLatexDelimiters(fullText) : formatTutorNotice(loc.errUnavailable));
+            observer.complete();
+            scheduleMoodReset(guardHdr ? 2400 : 300);
+            return;
           }
-          observer.complete();
+
+          const reader = response.body.getReader();
+          const decoder = new TextDecoder();
+          let receivedAny = false;
+
+          try {
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              const chunk = decoder.decode(value, { stream: true });
+              if (chunk) {
+                if (!receivedAny) {
+                  receivedAny = true;
+                  if (guardHdr !== 'prompt-injection') setMood('speaking');
+                }
+                observer.next(chunk);
+              }
+            }
+            const tail = decoder.decode();
+            if (tail) {
+              receivedAny = true;
+              observer.next(tail);
+            }
+            if (!receivedAny) {
+              observer.next(formatTutorNotice(loc.errUnavailable));
+            }
+            observer.complete();
+          } catch (err) {
+            if (!receivedAny) {
+              observer.next(formatTutorNotice(err && err.name === 'AbortError' ? loc.errTimeout : loc.errUnavailable));
+            }
+            observer.complete();
+          } finally {
+            scheduleMoodReset(guardHdr === 'prompt-injection' ? 2400 : 450);
+          }
         } finally {
-          setTimeout(() => setMood('idle'), guardHdr === 'prompt-injection' ? 2400 : 450);
+          if (timeoutId) clearTimeout(timeoutId);
+          if (activeAbortCtrl === controller) activeAbortCtrl = null;
         }
       }
     };
   }
 
   function resetChat() {
+    if (activeAbortCtrl) {
+      try { activeAbortCtrl.abort(); } catch (_) {}
+      activeAbortCtrl = null;
+    }
+    if (moodResetTimer) {
+      clearTimeout(moodResetTimer);
+      moodResetTimer = null;
+    }
+    if (typingTimer) {
+      clearTimeout(typingTimer);
+      typingTimer = null;
+    }
     const mountEl = document.getElementById('aiTutorMount');
     if (chatInstance && typeof chatInstance.unmount === 'function') {
       try { chatInstance.unmount(); } catch (_) {}
@@ -5778,6 +5844,7 @@ const cmdPaletteCtrl = (() => {
   function renderList(query) {
     const listEl = document.getElementById('cmdPaletteList');
     const countEl = document.getElementById('cmdFootCount');
+    const inputEl = document.getElementById('cmdPaletteInput');
     if (!listEl) return;
 
     const q = String(query || '').trim().toLowerCase();
@@ -5795,7 +5862,8 @@ const cmdPaletteCtrl = (() => {
     }
 
     if (filtered.length === 0) {
-      listEl.innerHTML = `<div class="cmd-empty">${currentLang === 'ar' ? 'لا توجد نتائج مطابقة لبحثك.' : 'No matching lessons, modules, or actions.'}</div>`;
+      listEl.innerHTML = `<div class="cmd-empty" role="presentation">${currentLang === 'ar' ? 'لا توجد نتائج مطابقة لبحثك.' : 'No matching lessons, modules, or actions.'}</div>`;
+      if (inputEl) inputEl.removeAttribute('aria-activedescendant');
       return;
     }
 
@@ -5804,9 +5872,9 @@ const cmdPaletteCtrl = (() => {
     filtered.forEach((item, idx) => {
       if (item.group !== lastGroup) {
         lastGroup = item.group;
-        parts.push(`<div class="cmd-group-label">${escapeCmdText(item.group)}</div>`);
+        parts.push(`<div class="cmd-group-label" role="presentation">${escapeCmdText(item.group)}</div>`);
       }
-      parts.push(`<button type="button" role="option" aria-selected="${idx === activeIdx ? 'true' : 'false'}" class="cmd-item ${idx === activeIdx ? 'active' : ''}" data-cmd-idx="${idx}" onclick="runCommandPaletteItem(${idx})">
+      parts.push(`<button type="button" id="cmd-opt-${idx}" tabindex="-1" role="option" aria-selected="${idx === activeIdx ? 'true' : 'false'}" class="cmd-item ${idx === activeIdx ? 'active' : ''}" data-cmd-idx="${idx}" onclick="runCommandPaletteItem(${idx})">
         <span class="min-w-0">
           <span class="cmd-item-title truncate">${escapeCmdText(item.title)}</span>
           <span class="cmd-item-sub truncate">${escapeCmdText(item.sub)}</span>
@@ -5815,6 +5883,7 @@ const cmdPaletteCtrl = (() => {
       </button>`);
     });
     listEl.innerHTML = parts.join('');
+    if (inputEl) inputEl.setAttribute('aria-activedescendant', `cmd-opt-${activeIdx}`);
   }
 
   function open() {
@@ -5830,6 +5899,8 @@ const cmdPaletteCtrl = (() => {
       : 'Search lessons, simulators, formulas, or actions...';
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
+    input.setAttribute('aria-expanded', 'true');
+    setBackgroundInert(true);
     renderList('');
     setTimeout(() => input.focus(), 20);
   }
@@ -5837,10 +5908,21 @@ const cmdPaletteCtrl = (() => {
   function close() {
     const overlay = document.getElementById('cmdPaletteOverlay');
     if (!overlay) return;
+    const wasOpen = isOpen || overlay.classList.contains('open');
     isOpen = false;
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
-    if (lastFocus && typeof lastFocus.focus === 'function') lastFocus.focus();
+    const input = document.getElementById('cmdPaletteInput');
+    if (input) {
+      input.setAttribute('aria-expanded', 'false');
+      input.removeAttribute('aria-activedescendant');
+    }
+    setBackgroundInert(false);
+    if (wasOpen && lastFocus && typeof lastFocus.focus === 'function') {
+      const prevFocus = lastFocus;
+      lastFocus = null;
+      prevFocus.focus();
+    }
   }
 
   function runItem(idx) {
@@ -5969,11 +6051,6 @@ if (savedPrefs && typeof savedPrefs.ambient === 'boolean') {
   ambientCanvasCtrl.setEnabled(savedPrefs.ambient);
 }
 
-if (savedPrefs && savedPrefs.lang === 'en') {
-  applyLanguage('en', { skipSave: true });
-} else {
-  updateThemeToggleLabel();
-  syncBilingualControls();
-}
+applyLanguage(savedPrefs && savedPrefs.lang === 'en' ? 'en' : 'ar', { skipSave: true });
 routeFromHash({ skipScroll: true });
 updateBackToTopUI();
